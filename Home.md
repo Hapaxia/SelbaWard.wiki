@@ -1,0 +1,28 @@
+# Welcome to the Selba Ward wiki!
+
+## Introduction
+Selba Ward is a colleciton of drawable C++ objects for use with [SFML].  
+Complete examples on using the specific objects are also available.
+
+## 
+
+## Drawables
+- Line
+- Sprite 3D
+- Spinning Card
+
+## Still to come
+- Bitmap Text and Bitmap Font
+- Spline (Bezier)
+- Console Screen
+- Flexible Layered Object
+- + more!
+
+## Note
+<sub>
+These objects require C++ and [SFML] version 2.  
+Some objects may require C++11 or later.  
+All examples are likely to require C++11; this does not indicate that the object itself also requires it.
+</sub>
+
+[SFML]: http://sfml-dev.org
