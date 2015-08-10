@@ -21,7 +21,7 @@ colour, thickness and positions as specified by parameters:
 ### Drawing
 This class inherits from [sf::Drawable] so it's drawn in the same way as all SFML drawables:  
 `window.draw(line);`  
-where **window** is a [sf::RenderWindow].
+where **window** is an [sf::RenderWindow].
 
 ### Manipulation
 **`setColor()`** changes the colour of the line, regardless of whether it's a so-called thick line or infinitely thin line.
@@ -46,7 +46,7 @@ The examples will use the first option.
 
 ### Bounds
 This class inherits from [sf::Transformable] so all the usual [SFML] transformations (setPosition, move, rotate, setOrigin, scale etc.) can be applied to the line.
-Local and global bounds can also be retrieved from the line via methods that similarly named to [SFML]'s methods.  
+Local and global bounds can also be retrieved from the line via methods that are similarly named to [SFML]'s methods.  
 They are: **`getLocalBounds()`** and **`getGlobalBounds()`**.  
 Local bounds form the bounding rectangle of the line _before_ [SFML]'s transformations have been applied.  
 Global bounds form the bounding rectangle of the line _after_ [SFML]'s transformations have been applied.  
