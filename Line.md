@@ -1,11 +1,9 @@
-# Line
-
-## Introduction
+# Introduction
 Simple and small class to draw lines of any thickness from one point to another.
 
-## Usage
+# Usage
 
-### Declaration
+## Declaration
 white colour, zero thickness, both positions at (0, 0):  
 `sw::Line line;`
 
@@ -18,12 +16,12 @@ white colour, thickness and positions as specified by parameters:
 colour, thickness and positions as specified by parameters:  
 `sw::Line line(startPosition, endPosition, thickness, color);`
 
-### Drawing
+## Drawing
 This class inherits from [sf::Drawable] so it's drawn in the same way as all SFML drawables:  
 `window.draw(line);`  
 where **window** is an [sf::RenderWindow].
 
-### Manipulation
+## Manipulation
 **`setColor()`** changes the colour of the line, regardless of whether it's a so-called thick line or infinitely thin line.
 
 **`setThickness()`** changes the width of the line. If the value passed to this method is zero, the line becomes "infinitely thin" and is rendered as a pixel-wide line, otherwise it's rendered as a transformed [sf::RectangleShape] with the given thickness.
@@ -44,7 +42,7 @@ Similarly, the end point ID can be specified as:
 
 The examples will use the first option.
 
-### Bounds
+## Bounds
 This class inherits from [sf::Transformable] so all the usual [SFML] transformations (setPosition, move, rotate, setOrigin, scale etc.) can be applied to the line.
 Local and global bounds can also be retrieved from the line via methods that are similarly named to [SFML]'s methods.  
 They are: **`getLocalBounds()`** and **`getGlobalBounds()`**.  
@@ -54,10 +52,10 @@ The [SFML] transformations are based on the origin and may cause unexpected effe
 
 **Note: the bounds form the bounding rectangle of the line's "points" and therefore _do not_ take into account the width of the line.**
 
-### Other
+## Other
 The position ([sf::Vector2f]) of an individual point can be retrieved using **`getPoint()`** which takes the point index ID as its parameter. The same options are available for specifying this ID as for `setPoint()`.
 
-## Simple Example
+# Simple Example
 ```c++
 #include <SFML/Graphics.hpp>
 #include <SelbaWard/Line.hpp>
