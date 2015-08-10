@@ -1,13 +1,13 @@
 # Welcome to the Selba Ward wiki!
 
 ## Introduction
-Selba Ward is a colleciton of drawable C++ objects for use with [SFML].  
+Selba Ward is a collection of drawable C++ objects for use with [SFML].  
 Complete examples on using the specific objects are also available.
 
 ## 
 
 ## Drawables
-- Line
+- [[Line|Line]]
 - Sprite 3D
 - Spinning Card
 
