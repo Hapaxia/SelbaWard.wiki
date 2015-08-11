@@ -1,10 +1,10 @@
-# Welcome to the Selba Ward wiki!
+# Welcome to Selba Ward!
 
 ## Introduction
 Selba Ward is a collection of drawable C++ objects for use with [SFML].  
 Complete examples on using the specific objects are also available.
 
-## 
+Before using using these classes, make sure you first read: [[Setup|Setup]]
 
 ## Drawables
 - [[Line|Line]]
@@ -19,10 +19,10 @@ Complete examples on using the specific objects are also available.
 - + more!
 
 ## Note
-<sub>
+<sup>
 These objects require C++ and [SFML] version 2.  
 Some objects may require C++11 or later.  
 All examples are likely to require C++11; this does not indicate that the object itself also requires it.
-</sub>
+</sup>
 
 [SFML]: http://sfml-dev.org
