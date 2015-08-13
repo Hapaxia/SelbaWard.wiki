@@ -8,7 +8,7 @@ Before using using these classes, make sure you first read: [[Setup|Setup]]
 
 ## Drawables
 - [[Line|Line]]
-- Sprite 3D
+- [[Sprite 3D|Sprite-3D]]
 - Spinning Card
 
 ## Still to come
