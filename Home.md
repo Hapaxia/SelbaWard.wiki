@@ -10,9 +10,10 @@ Before using using these classes, make sure you first read: [[Setup|Setup]]
 - [[Line|Line]]
 - [[Sprite 3D|Sprite-3D]]
 - Spinning Card
+- Bitmap Font
 
-## Still to come
-- Bitmap Text and Bitmap Font
+## Still To Come
+- Bitmap Text (uses Bitmap Font)
 - Spline (Bezier)
 - Console Screen
 - Flexible Layered Object
