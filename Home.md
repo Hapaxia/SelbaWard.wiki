@@ -11,9 +11,9 @@ Before using using these classes, make sure you first read: [[Setup|Setup]]
 - [[Sprite 3D|Sprite-3D]]
 - Spinning Card
 - Bitmap Font
+- Bitmap Text (uses Bitmap Font)
 
 ## Still To Come
-- Bitmap Text (uses Bitmap Font)
 - Spline (Bezier)
 - Console Screen
 - Flexible Layered Object
