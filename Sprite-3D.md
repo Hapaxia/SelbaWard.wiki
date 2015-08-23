@@ -181,7 +181,7 @@ int main()
 ```
 The code above displays a playing card (with an SFML design) rotating around all three axes:  
 ![Simple Example](http://i.imgur.com/A4869Z3.png)  
-Note: the textures for this example are available, along with more examples, in [the examples folder](../../tree/master/examples), although you can use your own images. It works better if both images are of equal size and you may have to adjust the window size and/or the sprite's scale if you use larger images.
+Note: the textures for this example are available, along with more examples, in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples), although you can use your own images. It works better if both images are of equal size and you may have to adjust the window size and/or the sprite's scale if you use larger images.
 
 
 
