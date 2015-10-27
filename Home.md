@@ -10,7 +10,7 @@ Before using using these classes, make sure you first read: [[Setup|Setup]]
 - [[Line|Line]]
 - [[Sprite 3D|Sprite-3D]]
 - Spinning Card
-- Bitmap Font
+- [[Bitmap Font|Bitmap-Font]]
 - Bitmap Text (uses Bitmap Font)
 
 ## Still To Come
