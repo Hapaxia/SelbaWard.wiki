@@ -106,7 +106,7 @@ sets the attributes for the glyphs starting from the initial index - one attribu
 sets the attribute for all glyphs represented by a character in the string
 
 ## Displaying
-This is a font class, not a text class, so it cannot be drawn directly. It returns a pointer to the texture that it is set up to use and returns information about its glyphs. You can use this information to display the correct part of the texture based on the text you would like to display.
+This is a font class, not a text class, so it cannot be drawn directly. It returns a pointer to the texture that it is set up to use and returns information about its glyphs. You can use this information to display the correct part of the texture based on the text you would like to display.  
 Selba Ward also includes Bitmap Text that is a drawable text class that uses a Bitmap Font to provide the font.
 
 # Simple Example
@@ -116,34 +116,34 @@ Selba Ward also includes Bitmap Text that is a drawable text class that uses a B
 #include <iostream>
 int main()
 {
-	sf::RenderWindow window(sf::VideoMode(800, 600), "Bitmap Font/Bitmap Text simple example", sf::Style::Default);
-	sw::BitmapFont font;
-	sw::BitmapText text;
-	sf::Texture fontTexture;
-	if (!fontTexture.loadFromFile("resources/Selba Ward Bitmap Font 0001.png")) // available from https://github.com/Hapaxia/SelbaWard/tree/master/examples/resources
-	{
-		std::cout << "Could not load font texture." << std::endl;
-		return EXIT_FAILURE;
-	}
-	font.setExternalTexture(fontTexture);
-	font.setNumberOfTilesPerRow(16);
-	font.setDefaultTextureRect({ 0, 0, 8, 8 });
-	text.setBitmapFont(font);
-	text.setString("This is a bitmap font.");
-	text.setPosition({ 10, 20 });
-	while (window.isOpen())
-	{
-		sf::Event event;
-		while (window.pollEvent(event))
-		{
-			if (event.type == sf::Event::Closed)
-				window.close();
-		}
-		window.clear();
-		window.draw(text);
-		window.display();
-	}
-	return EXIT_SUCCESS;
+    sf::RenderWindow window(sf::VideoMode(800, 600), "Bitmap Font/Bitmap Text simple example", sf::Style::Default);
+    sw::BitmapFont font;
+    sw::BitmapText text;
+    sf::Texture fontTexture;
+    if (!fontTexture.loadFromFile("resources/Selba Ward Bitmap Font 0001.png")) // available from https://github.com/Hapaxia/SelbaWard/tree/master/examples/resources
+    {
+        std::cout << "Could not load font texture." << std::endl;
+        return EXIT_FAILURE;
+    }
+    font.setExternalTexture(fontTexture);
+    font.setNumberOfTilesPerRow(16);
+    font.setDefaultTextureRect({ 0, 0, 8, 8 });
+    text.setBitmapFont(font);
+    text.setString("This is a bitmap font.");
+    text.setPosition({ 10, 20 });
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(text);
+        window.display();
+    }
+    return EXIT_SUCCESS;
 }
 ```
 The code above displays a single string displayed using a bitmap font:  
