@@ -164,6 +164,6 @@ Note: the texture for this example is available, along with more examples, in [t
 
 [SFML]: http://www.sfml-dev.org
 
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.3.1/classsf_1_1Texture.php
-[sf::Rect]: http://www.sfml-dev.org/documentation/2.3.1/classsf_1_1Rect.php
+[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
+[sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [Selba Ward Setup]: https://github.com/Hapaxia/SelbaWard/wiki/Setup
