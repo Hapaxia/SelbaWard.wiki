@@ -1,5 +1,5 @@
 # Introduction
-A bitmap font resource designed for use with Selba Ward's Bitmap Text.
+A bitmap font resource designed for use with Selba Ward's [[Bitmap Text|Bitmap-Text]].
 
 # Usage
 
@@ -107,7 +107,7 @@ sets the attribute for all glyphs represented by a character in the string
 
 ## Displaying
 This is a font class, not a text class, so it cannot be drawn directly. It returns a pointer to the texture that it is set up to use and returns information about its glyphs. You can use this information to display the correct part of the texture based on the text you would like to display.  
-Selba Ward also includes Bitmap Text that is a drawable text class that uses a Bitmap Font to provide the font.
+Selba Ward also includes [[Bitmap Text|Bitmap-Text]] that is a drawable text class that uses a Bitmap Font to provide the font.
 
 # Simple Example
 ```c++
