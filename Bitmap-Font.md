@@ -30,7 +30,7 @@ By default, a Bitmap Font will throw exceptions (of type sw::Exception - see [Se
 ## Output
 Bitmap Font provides ways of outputting information about the font.
 
-There are four ways to return something from a font:
+There are five ways to return something from a font:
 
 - `getThrowExceptions(bool)`  
 returns a boolean that is true if the font has exceptions enabled (see **Exceptions** above)
@@ -42,7 +42,10 @@ returns a pointer to the sf::Texture that it is using, which could be either an 
 returns a glyph (type BitmapFont::Glyph) copied from the glyph specified by the glyphIndex. If the parameter is omitted, the index used is zero
 
 - `getNumberOfGlyphs()`  
-return an unsigned int representing the number of glyphs in the font (currently set to 256 and unchangable)
+returns an unsigned int representing the number of glyphs in the font (currently set to 256 and unchangable)
+
+- `getKerning(std::string)`  
+returns an unsigned int representing the required kerning for the given glyph pair, which is provided via an std::string with a length of two
 
 ## Customising
 Glyphs' texture rect, baselines, widths and starting x position can be customised per glyph. This can be done singularly or batched.
@@ -104,6 +107,11 @@ sets the attributes for the glyphs starting from the initial index - one attribu
 - `setWidth(int width, const std::string& glyphs)`
 - `setStartX(int startXs, const std::string& glyphs)`  
 sets the attribute for all glyphs represented by a character in the string
+
+Kerning :
+
+- `setKerning(int kerning, const std::string& glyphs)`  
+sets the kerning for the given glyph pair (the string parameter _must_ have a length of two)
 
 ## Displaying
 This is a font class, not a text class, so it cannot be drawn directly. It returns a pointer to the texture that it is set up to use and returns information about its glyphs. You can use this information to display the correct part of the texture based on the text you would like to display.  
