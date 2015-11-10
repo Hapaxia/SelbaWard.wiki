@@ -9,7 +9,7 @@ A bitmap text object that displays text using Selba Ward's [[Bitmap Font]].
 ## Usage
 Usage of Bitmap Text is similar to [SFML's text object][sf::Text]: you set which font to use (in this case, it's a Selba Ward Bitmap Font), set its string, colour, scale, and all the other transformations available to standard [SFML transformable] objects (e.g. position, rotation, etc.).
 Bitmap Text also allows you to set the text's tracking - the global letter spacing.  
-Bitmap Text includes [[Bitmap Font]|[Bitmap-Font]].
+Bitmap Text includes [[Bitmap Font|Bitmap-Font]].
 
 - `setBitmapFont(sw::BitmapFont&)`  
 sets which [[bitmap font|Bitmap-Font]] to use
