@@ -8,12 +8,12 @@ Before using using these classes, make sure you first read: [[Setup|Setup]]
 
 ## Drawables
 - [[Line|Line]]
+- Spline
 - [[Sprite 3D|Sprite-3D]]
 - Spinning Card
 - [[Bitmap Text|Bitmap-Text]] (uses [[Bitmap Font|Bitmap-Font]])
 
 ## Still To Come
-- Spline
 - Console Screen
 - Flexible Layered Object
 - + more!
