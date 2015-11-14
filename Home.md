@@ -1,4 +1,4 @@
-# Welcome to Selba Ward!
+![Selba Ward](http://i.imgur.com/0k0um5B.jpg)
 
 ## Introduction
 Selba Ward is a collection of drawable C++ objects for use with [SFML].  
