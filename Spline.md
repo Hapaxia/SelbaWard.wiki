@@ -1,0 +1,139 @@
+# Introduction
+A class to draw a combosite line, which is made up of multiple smaller lines. The lines can be interpolated either linearly or using Bezier in conjunction with vertex handles to display a (composite) Bezier curve.
+
+# Usage
+
+## Declaration
+`sw::Spline spline;`
+
+## Drawing
+This class inherits from [sf::Drawable] so it is drawn in the same way as all SFML drawables:  
+`window.draw(spline);`  
+where **window** is an [sf::RenderWindow].
+
+## Vertex Type
+Spline has its own vertex type which stores its position and two offsets: front handle and back handle. The spline is made up of multiple of these vertices, which can be used to display a polyline (when handles are both zero) or a polybezier
+
+## Manipulation
+
+### Global
+- `setColor(sf::Color)`  
+changes the colour of the spline to the specified [sf::Color]
+
+- `setPrimitiveType(sf::PrimitiveType)`  
+changes the [sf::PrimitiveType] used to display the spline
+
+- `reserveVertices(unsigned int)`  
+reserves the memory for a specific (or expected maximum) sized spline. If reservations are required, reserveVertices() should be called after setting interpolation steps
+
+- `reverseVertices()`  
+reverses the order of the vertices. The handles are also swapped so that the spline looks the same after reversing
+
+- `update()`  
+updates the visual representation of the spline from the current state of the Spline object. It should not be necessary to call this more than once per draw call although it's only required if the object has altered
+
+- `setInterpolationSteps(unsigned int)`  
+informs the Spline how many times each line segment (between two vertices) should be interpolated. Starting with start and end points for a segment, if interpolation steps is set to 5, there will be 7 points for that segment. Interpolation is unnoticable when the spline is a continous, solid line and linearly interpolated
+
+- `setBezierInterpolationEnabled(bool)`  
+enables or disables bezier interpolation of line segments. If enabled, the vertices' handles are used create a Bezier curve, otherwise the vertices are interpolated linearly, creating straight lines
+
+- `setHandleMirrorLockEnabled(bool)`  
+enables or disables a lock that constrains a handle to the mirror of its opposite - whenever a handle is changed. Mirror Lock and Angle Lock are not exclusive - they can be enabled or disabled separately
+
+- `setHandleAngleLockEnabled(bool)`  
+enables or disables a lock that constrains a handle so that its angle is the mirror of its opposite handle - whenever a handle is changed. The angle is mirror but the constrained handle keeps its length. Mirror Lock and Angle Lock are not exclusive - they can be enabled or disabled separately
+
+### Vertices
+- `addVertex(unsigned int index, sf::Vector2f position)`  
+inserts a vertex with the specified position before the vertex at the specified index. If index is omitted, the vertex is added to the end. If position is omitted, the position is (0, 0)
+
+- `addVertices(unsigned int index, sf::vector<sf::Vector2f>& positions)`  
+inserts vertices with specified positions before the vertex at the specified index. If index is omitted, the vertices are added to the end
+
+- `addVertices(unsigned int numberOfVertices, unsigned int index, sf::Vector2f position)`  
+inserts **numberOfVertices** vertices with the specified position before the vertex at the specified index. If index is omitted, the vertices are added to the end. If position is omitted, the position is (0, 0)
+
+- `removeVertex(unsigned int index)`  
+removes the vertex with the specified index
+
+- `removeVertices(unsigned int index, unsigned int numberOfVertices)`  
+removes multiple vertices starting from the specified index. If numberOfVertices is omitted, all vertices from the specified index until the end are removed
+
+### Position
+- `setPosition(unsigned int index, sf::Vector2f position)`  
+sets the position of the vertex at the specified index to the specified position. If position is omitted, position is (0, 0)
+
+- `setPositions(unsigned int index, unsigned int numberOfVertices, sf::Vector2f position)`  
+sets the positions of the vertices starting at the specified index to the specified position. If numberOfVertices is zero, all vertices from the specified index until the end will have their positions changed. If position is omitted, position is (0, 0)
+
+- `setPositions(std::vector<sf::Vector2f>& positions, unsigned int index)`  
+sets the positions of the vertices starting at the specified index to the specified positions. If index is omitted, it begins from the first vertex
+
+### Handles
+- `setFrontHandle(unsigned int index, sf::Vector2f offset)`  
+sets the front handle of the vertex at the specified index to the specified offset. If a handle lock is enabled, the back handle of the same vertex may also be affected
+
+- `setBackHandle(unsigned int index, sf::Vector2f offset)`  
+sets the back handle of the vertex at the specified index to the specified offset. If a handle lock is enabled, the front handle of the same vertex may also be affected
+
+- `resetHandles(unsigned int index, unsigned int numberOfVertices)`  
+resets both handles of the vertices starting from the specified index. If numberOfVertices is omitted, all vertices from the index to the end are affected. If index is also omitted, every handles is reset
+
+- `setHandlesVisible(bool)`  
+enables or disables the visual representation of the handles
+
+### Information
+
+#### Global
+- `getVertexCount()`  
+returns the number of vertices in the Spline  
+Note: this is not the number of visual vertices
+
+- `getLastVertexIndex()`  
+returns the index of the last vertex
+
+- `getHandlesVisible()`  
+returns bool of the current state of handle visibility
+
+- `getColor()`  
+returns an [sf::Color] representing the colour of the spline
+
+- `getInterpolationSteps()`  
+returns the current number of interpolation steps. Zero is no interpolation
+
+- `getBezierInterpolationEnabled()`  
+returns true if Bezier interpolation is enabled
+
+- `getPrimitiveType()`  
+returns an [sf::PrimitiveType] that is used to display the Spline
+
+#### Vertex
+- `getPosition(unsigned int index)`  
+returns an [sf::Vector2f] representing the position of the vertex at the specified index
+
+- `getFrontHandle(unsigned int index)`  
+returns an [sf::Vector2f] representing the front handle offset of the vertex at the specified index
+
+- `getBackHandle(unsigned int index)`  
+returns an [sf::Vector2f] representing the back handle offset of the vertex at the specified index
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[SFML]: http://www.sfml-dev.org
+[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
+[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
+[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
+[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
+[sf::PrimitiveType]: http://www.sfml-dev.org/documentation/2.3/group__graphics.php#ga5ee56ac1339984909610713096283b1b
