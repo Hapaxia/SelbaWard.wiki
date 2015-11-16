@@ -77,6 +77,9 @@ sets the front handle of the vertex at the specified index to the specified offs
 - `setBackHandle(unsigned int index, sf::Vector2f offset)`  
 sets the back handle of the vertex at the specified index to the specified offset. If a handle lock is enabled, the front handle of the same vertex may also be affected
 
+- `smoothHandles()`  
+adjusts handles so that the spline becomes a smooth curve that passes through the vertices' positions
+
 - `resetHandles(unsigned int index, unsigned int numberOfVertices)`  
 resets both handles of the vertices starting from the specified index. If numberOfVertices is omitted, all vertices from the index to the end are affected. If index is also omitted, every handles is reset
 
