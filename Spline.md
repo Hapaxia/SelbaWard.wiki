@@ -118,6 +118,33 @@ returns an [sf::Vector2f] representing the front handle offset of the vertex at 
 - `getBackHandle(unsigned int index)`  
 returns an [sf::Vector2f] representing the back handle offset of the vertex at the specified index
 
+# Simple Example
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/Spline.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(800, 600), "Spline simple example", sf::Style::Default);
+    sw::Spline spline;
+    spline.addVertices({ { 100.f, 50.f }, { 150.f, 45.f }, { 200.f, 60.f }, { 30.f, 70.f }, { 40.f, 300.f }, { 600.f, 400.f }, { 700.f, 10.f } });
+    spline.update();
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(spline);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example](http://i.imgur.com/p9ya03j.png)
 
 
 
