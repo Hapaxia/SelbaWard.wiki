@@ -149,6 +149,37 @@ int main()
 The code above displays:  
 ![Simple Example](http://i.imgur.com/p9ya03j.png)
 
+# Simple Example 2
+(smoothed Spline)
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/Spline.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(800, 600), "Spline (smoothed) simple example", sf::Style::Default);
+    sw::Spline spline;
+    spline.addVertices({ { 100.f, 50.f }, { 150.f, 45.f }, { 200.f, 60.f }, { 30.f, 70.f }, { 40.f, 300.f }, { 600.f, 400.f }, { 700.f, 10.f } });
+    spline.setBezierInterpolationEnabled(); // enable Bezier spline
+    spline.setInterpolationSteps(20); // curvature resolution
+    spline.smoothHandles(); // automatically position handles to create a smooth curve that passes through the points
+    spline.update();
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(spline);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example](http://i.imgur.com/6Xsndt8.png)
 
 
 
