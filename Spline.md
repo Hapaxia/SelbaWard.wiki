@@ -93,6 +93,12 @@ enables or disables the visual representation of the handles
 ### Information
 
 #### Global
+- `getLength()`  
+returns the length of the spline "cage" - the lines through the control vertices. This length does not take into account interpolation and is not affected by the number of interpolation steps
+
+- `getInterpolatedLength()`  
+returns the actual length of the drawn spline. This length takes into account interpolation and is affected by the number of interpolation steps
+
 - `getVertexCount()`  
 returns the number of vertices in the Spline  
 Note: this is not the number of visual vertices
