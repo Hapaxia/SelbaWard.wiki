@@ -11,10 +11,10 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 - [[Spline|Spline]]
 - [[Sprite 3D|Sprite-3D]]
 - [[Bitmap Text|Bitmap-Text]] (uses [[Bitmap Font|Bitmap-Font]])
+- [[Progress Bar|Progress-Bar]]
 - Spinning Card
 
 ## Still To Come
-- Progress Bar
 - Console Screen
 - Flexible Layered Object
 - + more!
