@@ -4,16 +4,17 @@
 Selba Ward is a collection of drawable C++ objects for use with [SFML].  
 Complete examples on using the specific objects are also available.
 
-Before using using these classes, make sure you first read: [[Setup|Setup]]
+Before using these classes, make sure you first read: [[Setup|Setup]]
 
 ## Drawables
 - [[Line|Line]]
 - [[Spline|Spline]]
 - [[Sprite 3D|Sprite-3D]]
-- Spinning Card
 - [[Bitmap Text|Bitmap-Text]] (uses [[Bitmap Font|Bitmap-Font]])
+- Spinning Card
 
 ## Still To Come
+- Progress Bar
 - Console Screen
 - Flexible Layered Object
 - + more!
