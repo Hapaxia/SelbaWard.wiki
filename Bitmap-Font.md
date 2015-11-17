@@ -124,7 +124,7 @@ Selba Ward also includes [[Bitmap Text|Bitmap-Text]] that is a drawable text cla
 #include <iostream>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Bitmap Font/Bitmap Text simple example", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode(250, 40), "Bitmap Font/Bitmap Text simple example", sf::Style::Default);
     sw::BitmapFont font;
     sw::BitmapText text;
     sf::Texture fontTexture;
@@ -155,6 +155,8 @@ int main()
 }
 ```
 The code above displays a single string displayed using a bitmap font:  
+![Simple Example](http://i.imgur.com/Er0fpAZ.png)
+
 Note: the texture for this example is available, along with more examples, in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples), although you can use your own images.
 
 
