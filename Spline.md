@@ -60,6 +60,10 @@ removes the vertex with the specified index
 - `removeVertices(unsigned int index, unsigned int numberOfVertices)`  
 removes multiple vertices starting from the specified index. If numberOfVertices is omitted, all vertices from the specified index until the end are removed
 
+- `[index]`  
+Direct access to a Spline's vertex is possible using the [] operator.  
+Note: no checks are performed and using an invalid index results in undefined behaviour
+
 ### Position
 - `setPosition(unsigned int index, sf::Vector2f position)`  
 sets the position of the vertex at the specified index to the specified position. If position is omitted, position is (0, 0)
