@@ -191,7 +191,7 @@ int main()
 The code above displays:  
 ![Simple Example](http://i.imgur.com/6Xsndt8.png)
 
-
+Note: more examples are available in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples).
 
 
 
