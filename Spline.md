@@ -85,7 +85,7 @@ sets the back handle of the vertex at the specified index to the specified offse
 adjusts handles so that the spline becomes a smooth curve that passes through the vertices' positions
 
 - `resetHandles(unsigned int index, unsigned int numberOfVertices)`  
-resets both handles of the vertices starting from the specified index. If numberOfVertices is omitted, all vertices from the index to the end are affected. If index is also omitted, every handles is reset
+resets both handles of the vertices starting from the specified index. If numberOfVertices is omitted, all vertices from the index to the end are affected. If index is also omitted, all handles are reset
 
 - `setHandlesVisible(bool)`  
 enables or disables the visual representation of the handles
