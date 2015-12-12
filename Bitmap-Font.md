@@ -36,7 +36,7 @@ There are five ways to return something from a font:
 returns a boolean that is true if the font has exceptions enabled (see **Exceptions** above)
 
 - `getTexture()`  
-returns a pointer to the sf::Texture that it is using, which could be either an external texture or its interal texture
+returns a pointer to the sf::Texture that it is using, which could be either an external texture or its internal texture
 
 - `getGlyph(unsigned int glyphIndex)`  
 returns a glyph (type BitmapFont::Glyph) copied from the glyph specified by the glyphIndex. If the parameter is omitted, the index used is zero
@@ -95,17 +95,20 @@ sets the starting x position of the specified glyph
 Batch manipulation:
 - `setBaselines(int baseline, unsigned int numberOfGlyphs, unsigned int initialGlyphIndex)`
 - `setWidths(int width, unsigned int numberOfGlyphs, unsigned int initialGlyphIndex)`
-- `setStartXs(int startX, unsigned int numberOfGlyphs, unsigned int initialGlyphIndex)`  
+- `setStartXs(int startX, unsigned int numberOfGlyphs, unsigned int initialGlyphIndex)`
+
 sets the attribute for the number of glyphs specified, starting from the initial index
 
 - `setBaselines(const std::vector<int>& baselines, unsigned int initialGlyphIndex)`
 - `setWidths(const std::vector<int>& widths, unsigned int initialGlyphIndex)`
-- `setStartXs(const std::vector<int>& startXs, unsigned int initialGlyphIndex)`  
+- `setStartXs(const std::vector<int>& startXs, unsigned int initialGlyphIndex)`
+
 sets the attributes for the glyphs starting from the initial index - one attribute per glyph
 
 - `setBaseline(int baseline, const std::string& glyphs)`
 - `setWidth(int width, const std::string& glyphs)`
-- `setStartX(int startXs, const std::string& glyphs)`  
+- `setStartX(int startXs, const std::string& glyphs)`
+
 sets the attribute for all glyphs represented by a character in the string
 
 Kerning :
