@@ -4,7 +4,14 @@ A class to draw a composite line, which is made up of multiple smaller lines. Th
 # Usage
 
 ## Declaration
+An empty spline (no vertices):  
 `sw::Spline spline;`
+
+A spline with an initial number of vertices:  
+`sw::Spline spline(unsigned int numberOfVertices);`
+
+A spline with an initial number of vertices that all default to the specified position:  
+`sw::Spline spline(unsigned int numberOfVertices, sf::Vector2f position);`
 
 ## Drawing
 This class inherits from [sf::Drawable] so it is drawn in the same way as all SFML drawables:  
