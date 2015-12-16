@@ -40,7 +40,7 @@ sets the progress as value in the range from minimum to maximum. all parameters 
 sets the size of the progress bar (this does not include any external frame/outline)
 
 - `setFrameThickness(float)`  
-sets the thickness of the frame. A positive value causes the frame to extend outwards from the bar's size (is taken into account when retrieving bounds but not size"). A negative value causes the frame to extend inwards from the bar's outer edge. Zero causes the frame to be invisible
+sets the thickness of the frame. A positive value causes the frame to extend outwards from the bar's size (is taken into account when retrieving bounds but not size"). A negative value causes the frame to extend inwards from the bar's outer edge. Note that this means that it will be hidden behind the progression bar but not in the remaining area. Zero causes the frame to be invisible
 
 - `setFrameColor(sf::Color)`  
 sets the [sf::Color] of the frame
