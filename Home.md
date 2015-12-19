@@ -10,6 +10,7 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 - [[Line|Line]]
 - [[Spline|Spline]]
 - [[Sprite 3D|Sprite-3D]]
+- Nine Patch
 - [[Bitmap Text|Bitmap-Text]] (uses [[Bitmap Font|Bitmap-Font]])
 - [[Progress Bar|Progress-Bar]]
 - Spinning Card
