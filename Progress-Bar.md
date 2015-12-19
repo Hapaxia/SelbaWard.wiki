@@ -51,6 +51,9 @@ sets the [sf::Color] of the background - the rectangle that is covered by a comp
 - `setColor(sf::Color)`  
 sets the [sf::Color] of the progress indicator rectangle
 
+- `setBarEnabled(bool)`  
+enables or disables actual bar representing the progress amount. if bool is omitted, it is enabled
+
 - `setBackgroundAndFrameEnabled(bool)`  
 enables or disables background and frame being drawn. if bool is omitted, they are enabled
 
@@ -76,6 +79,9 @@ returns the [sf::Color] of the background
 - `getColor()`  
 returns the [sf::Color] of the progression indicator rectangle
 
+- `getBarEnabled()`  
+returns a bool representing if the actual bar representing the progress is enabled
+
 - `getBackgroundAndFrameEnabled()`  
 returns a bool representing if the background and frame are enabled
 
@@ -84,6 +90,15 @@ returns the local bounding rectangle ([sf::FloatRect][sf::Rect]). This includes 
 
 - `getGlobalBounds()`  
 returns the global bounding rectangle ([sf::FloatRect][sf::Rect]). This includes any external frame after any transformations
+
+- `getAnchorProgressTop()`  
+returns the anchor point ([sf::Vector2f]) of the _top_ of the current progress, after all transformations
+
+- `getAnchorProgressCenter()`  
+returns the anchor point ([sf::Vector2f]) of the _centre_ of the current progress, after all transformations
+
+- `getAnchorProgressBottom()`  
+returns the anchor point ([sf::Vector2f]) of the _bottom_ of the current progress, after all transformations
 
 # Simple Example
 ```c++
