@@ -1,0 +1,90 @@
+# Introduction
+A class to draw a simple "[nine patch](http://developer.android.com/tools/help/draw9patch.html)".
+
+This version of a Nine Patch is a class that takes a single texture and splits it into nine separate cells/tiles/patches, which are defined by black lines on the outer pixel edge of the texture (the texture - when displayed - does not show the single pixel thick edge around the entire texture). When the Nine Patch is resized, the corner tiles stay the same size whereas the other tiles stretch accordingly.
+
+# Usage
+
+## Declaration
+`sw::NinePatch ninePatch;`  
+creates a progress bar with the default size
+
+## Drawing
+This class inherits from [sf::Drawable] so it is drawn in the same way as all SFML drawables:  
+`window.draw(ninePatch);`  
+where **window** is an [sf::RenderWindow].
+
+## Transformations
+This class inherits from [sf::Transformable] so it has all the usual SFML transformations available.
+
+## Manipulation
+
+### Visual Representation
+- `setTexture(sf::Texture)`  
+sets the [sf::Texture] to use. Using this function resets the size to the size of the texture and attempts to extract the new scaling sections from the texture.
+
+- `setSize(sf::Vector2f)`  
+sets the size ([sf::Vector2f]) of the final object (before transformations)
+
+### Information
+- `getSize()`  
+returns a [sf::Vector2f] of the current size of the final object (before transformations)
+
+# Simple Example
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/NinePatch.hpp>
+#include <iostream>
+int main()
+{
+	sf::Texture texture;
+	if (!texture.loadFromFile("resources/blue9patch.png"))
+	{
+		std::cerr << "Unable to load texture." << std::endl;
+		return EXIT_FAILURE;
+	}
+	sf::RenderWindow window(sf::VideoMode(800, 600), "Nine Patch simple example", sf::Style::Default);
+	sw::NinePatch ninePatch;
+	ninePatch.setTexture(texture);
+	while (window.isOpen())
+	{
+		sf::Event event;
+		while (window.pollEvent(event))
+		{
+			if (event.type == sf::Event::Closed)
+				window.close();
+		}
+		const sf::Vector2f mousePosition{ window.mapPixelToCoords(sf::Mouse::getPosition(window)) };
+		ninePatch.setSize(mousePosition);
+		window.clear();
+		window.draw(ninePatch);
+		window.display();
+	}
+	return EXIT_SUCCESS;
+}
+```
+The code above displays (it stretches to reach the mouse cursor):  
+![Simple Example](http://i.imgur.com/9YyUzl0.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[SFML]: http://www.sfml-dev.org
+[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
+[sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
+[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
+[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
+[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
+[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
+[sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
