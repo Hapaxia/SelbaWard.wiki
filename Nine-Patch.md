@@ -38,7 +38,7 @@ returns a [sf::Vector2f] of the current size of the final object (before transfo
 int main()
 {
 	sf::Texture texture;
-	if (!texture.loadFromFile("resources/blue9patch.png"))
+	if (!texture.loadFromFile("resources/pixelcyan9patch.png"))
 	{
 		std::cerr << "Unable to load texture." << std::endl;
 		return EXIT_FAILURE;
@@ -56,7 +56,7 @@ int main()
 		}
 		const sf::Vector2f mousePosition{ window.mapPixelToCoords(sf::Mouse::getPosition(window)) };
 		ninePatch.setSize(mousePosition);
-		window.clear();
+		window.clear(sf::Color(196, 128, 64));
 		window.draw(ninePatch);
 		window.display();
 	}
@@ -64,7 +64,10 @@ int main()
 }
 ```
 The code above displays (it stretches to reach the mouse cursor):  
-![Simple Example](http://i.imgur.com/9YyUzl0.png)
+![Simple Example](http://i.imgur.com/qRk0t9Q.png)
+
+The texture used for this example:
+![Nine Patch texture](https://raw.githubusercontent.com/Hapaxia/SelbaWard/master/examples/resources/pixelcyan9patch.png)
 
 Note: the texture for this example is available, along with more examples, in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples), although you can use your own images.
 
