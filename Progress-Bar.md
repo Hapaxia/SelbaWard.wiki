@@ -12,7 +12,7 @@ creates a progress bar with the specified size ([sf::Vector2f])
 
 ## Drawing
 This class inherits from [sf::Drawable] so it is drawn in the same way as all SFML drawables:  
-`window.draw(spline);`  
+`window.draw(progressBar);`  
 where **window** is an [sf::RenderWindow].
 
 ## Transformations
