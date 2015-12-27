@@ -50,7 +50,13 @@ sets the diameter of the circular frame of the Pie Chart (see setSize above)
 
 ### Information
 - `getSize()`  
-returns a [sf::Vector2f] of the size of the Pie Chart's frame (see setSize above)
+returns an [sf::Vector2f] of the size of the Pie Chart's frame (see setSize above)
+
+- `getLocalBounds()`  
+returns an [sf::FloatRect][sf::Rect] that contains all of the vertices (_before_ any SFML transformations)
+
+- `getGlobalBounds()`  
+returns an [sf::FloatRect][sf::Rect] that contains all of the vertices (_after_ any SFML transformations)
 
 # Simple Examples
 
