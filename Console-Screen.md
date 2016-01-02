@@ -120,7 +120,8 @@ moves the cursor up
 
 ### Printing
 If overwriteColor is true, the destination cell's colour is changed to the current colour.  
-If overwriteBackgroundColor is true, the destination cell's background colour is changed to the current background colour
+If overwriteBackgroundColor is true, the destination cell's background colour is changed to the current background colour.
+If one or both are omitted, the omitted are treated as true.
 
 #### Using The Cursor
 Cursor is moved the cell directly after (to the right) of the final cell that is printed
