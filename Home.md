@@ -15,10 +15,11 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 - [[Bitmap Text|Bitmap-Text]] (uses [[Bitmap Font|Bitmap-Font]])
 - [[Progress Bar|Progress-Bar]]
 - Spinning Card
+- [[Console Screen|Console-Screen]]
 
 ## Still To Come
-- Console Screen
-- Flexible Layered Object
+- Tile Map
+- Ring
 - + more!
 
 ## Note
