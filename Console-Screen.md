@@ -301,7 +301,7 @@ int main()
 }
 ```
 The code above displays:  
-![Simple Example](http://i.imgur.com/cHFYp9S.png)
+![Simple Example](http://i.imgur.com/cHFYp9S.png)  
 (this will display differently every time as the majority of its cells are randomly generated)
 
 Note: the texture for this example is available, along with more examples, in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples), although you can use your own images.
