@@ -8,6 +8,7 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 
 ## Drawables
 - [[Line|Line]]
+- [[Ring|Ring]]
 - [[Spline|Spline]]
 - [[Sprite 3D|Sprite-3D]]
 - [[Pie Chart|Pie-Chart]]
@@ -19,7 +20,6 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 
 ## Still To Come
 - Tile Map
-- Ring
 - + more!
 
 ## Note
