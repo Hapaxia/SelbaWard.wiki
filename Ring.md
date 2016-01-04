@@ -1,5 +1,3 @@
-<sub>v1.1</sub>
-
 # Introduction
 A class to draw a simple ring shape.  
 It's similar to SFML's basic [sf::CircleShape] but also allows a "hole" in that circle.  
@@ -138,3 +136,5 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [sf::CircleShape]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1CircleShape.php
+
+<sub>(Ring v1.1)</sub>
