@@ -1,3 +1,5 @@
+<sub>v1.1</sub>
+
 # Introduction
 A class to draw a simple ring shape.  
 It's similar to SFML's basic [sf::CircleShape] but also allows a "hole" in that circle.  
@@ -38,6 +40,12 @@ sets the hole ratio. This sets the ratio of the hole's radius to the base circle
 - `setNumberOfSides(unsigned int numberOfSides)`  
 sets the number of sides on the ring. This defines the number of edges used to approximate the circular shape and is used for both the outer and inner circles.
 
+- `setSectorOffset(float sectorOffset)`  
+sets the offset (start point) of the sector from angle zero. This value is a ratio of the full ring and is there in the range 0 to 1. Defaults to 0 to display an entire ring
+
+- `setSectorSize(float sectorSize)`  
+sets the size of the sector, which is used to find end point of the sector from offset. This value is a ratio of the full ring and is there in the range 0 to 1. Defaults to 1 to display an entire ring
+
 - `setColor(sf::Color color)`  
 sets the [sf::Color] of the ring. If a texture is used, this colour is multiplied with the texture as is normal
 
@@ -60,6 +68,21 @@ returns the number of sides on the ring (unsigned int)
 
 - `getColor()`  
 returns the colour of the ring ([sf::Color])
+
+- `getArea()`  
+returns the area of the ring (float)
+
+- `getSectorOffset()`  
+returns the current sector offset (float)
+
+- `getSectorSize()`  
+returns the current sector size (float)
+
+- `getLocalBounds()`  
+returns an [sf::FloatRect] that contains all of the vertices (before any SFML transformations)
+
+- `getGlobalBounds()`  
+returns an [sf::FloatRect] that contains all of the vertices (after any SFML transformations)
 
 # Simple Example
 ```c++
@@ -92,6 +115,7 @@ The code above displays:
 ![Simple Example](http://i.imgur.com/76RUYvz.png)
 
 Note: the texture for this example is available, along with more examples, in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples), although you can use your own images.
+
 
 
 
