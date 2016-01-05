@@ -12,6 +12,7 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 - [[Spline|Spline]]
 - [[Sprite 3D|Sprite-3D]]
 - [[Pie Chart|Pie-Chart]]
+- [[Crosshair|Crosshair]]
 - [[Nine Patch|Nine-Patch]]
 - [[Bitmap Text|Bitmap-Text]] (uses [[Bitmap Font|Bitmap-Font]])
 - [[Progress Bar|Progress-Bar]]
@@ -20,7 +21,8 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 
 ## Still To Come
 - Tile Map
-- + more!
+
+Suggestions welcome!
 
 ## Note
 <sup>
