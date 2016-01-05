@@ -10,19 +10,19 @@ The colour of the crosshair can be customised. The horizontal and vertical lines
 creates a crosshair that has the default colour of white with no assigned window
 
 `sw::Crosshair crosshair(sf::RenderWindow window)`  
-creates a crosshair that has the default colour of white and assign the specified window. **window** can be an actual [sf::RenderWindow] object, a pointer to an [sf::RenderWindow] or a null pointer
+creates a crosshair that has the default colour of white and assign the specified window. **window** can be an actual [sf::RenderWindow] object, a pointer to an [sf::RenderWindow] or **nullptr**
 
 `sw::Crosshair crosshair(sf::Color color)`  
 creates a crosshair that has the colour of **color** with no assigned window
 
 `sw::Crosshair crosshair(sf::Color color, sf::RenderWindow window)`  
-creates a crosshair that has the colour of **color** and assign the specified window. **window** can be an actual [sf::RenderWindow] object, a pointer to an [sf::RenderWindow] or a null pointer
+creates a crosshair that has the colour of **color** and assign the specified window. **window** can be an actual [sf::RenderWindow] object, a pointer to an [sf::RenderWindow] or **nullptr**
 
 `sw::Crosshair crosshair(sf::Color horizontalColor, sf::Color verticalColor)`  
 creates a crosshair that has a horizontal line the colour of **horizontalColor**, a vertical line the colour of **verticalColor** with no assigned window
 
 `sw::Crosshair crosshair(sf::Color horizontalColor, sf::Color verticalColor, sf::RenderWindow window)`  
-creates a crosshair that has a horizontal line the colour of **horizontalColor**, a vertical line the colour of **verticalColor** and assign the specified window. **window** can be an actual [sf::RenderWindow] object, a pointer to an [sf::RenderWindow] or a null pointer
+creates a crosshair that has a horizontal line the colour of **horizontalColor**, a vertical line the colour of **verticalColor** and assign the specified window. **window** can be an actual [sf::RenderWindow] object, a pointer to an [sf::RenderWindow] or **nullptr**
 
 ## Drawing
 This class inherits from [sf::Drawable] so it is drawn in the same way as all SFML drawables:  
@@ -33,7 +33,7 @@ where **window** is an [sf::RenderWindow].
 
 ### Set-up
 - `setWindow(sf::RenderWindow window)`  
-assigns the specified window. **window** can be an actual [sf::RenderWindow] object, a pointer to an [sf::RenderWindow] or a null pointer
+assigns the specified window. **window** can be an actual [sf::RenderWindow] object, a pointer to an [sf::RenderWindow] or **nullptr**
 
 - `setColor(sf::Color color)`  
 sets the entire crosshair's colour to the specified [sf::Color]. This include both the horizontal and vertical lines (see below)
