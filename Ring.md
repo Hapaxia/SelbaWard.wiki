@@ -1,6 +1,7 @@
 # Introduction
 A class to draw a simple ring shape (annulus).  
 It's similar to SFML's basic [sf::CircleShape] but also allows a "hole" in that circle.  
+It can also draw just a sector of the ring rather than the entire ring, which appears as an arc with a thickness and possibly texture.  
 This object automatically updates whenever a change is made.
 
 # Usage
