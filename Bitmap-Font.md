@@ -127,7 +127,7 @@ Selba Ward also includes [[Bitmap Text|Bitmap-Text]] that is a drawable text cla
 #include <iostream>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(250, 40), "Bitmap Font/Bitmap Text simple example", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode(250, 40), "Bitmap Font/Bitmap Text simple example");
     sw::BitmapFont font;
     sw::BitmapText text;
     sf::Texture fontTexture;
