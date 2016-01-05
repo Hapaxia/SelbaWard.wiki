@@ -66,7 +66,7 @@ returns an [sf::FloatRect][sf::Rect] that contains all of the vertices (_after_ 
 #include <SelbaWard/PieChart.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(200, 200), "Pie Chart simple example", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode(200, 200), "Pie Chart simple example");
     sw::PieChart pieChart;
     pieChart.slices.resize(3);
     pieChart.slices[0].color = sf::Color::Red;
@@ -103,7 +103,7 @@ The code above displays:
 #include <SelbaWard/PieChart.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(200, 200), "Pie Chart simple example with explosion", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode(200, 200), "Pie Chart simple example with explosion");
     sw::PieChart pieChart;
     pieChart.slices.resize(3);
     pieChart.slices[0].color = sf::Color::Red;
@@ -141,7 +141,7 @@ The code above displays:
 #include <SelbaWard/PieChart.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(200, 200), "Pie Chart simple example with scale", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode(200, 200), "Pie Chart simple example with scale");
     sw::PieChart pieChart;
     pieChart.slices.resize(11);
     for (unsigned int slice{ 0 }; slice < pieChart.slices.size(); ++slice)
