@@ -54,7 +54,7 @@ returns a [sf::Vector2f] representing the current position of the crosshair's fo
 #include <SelbaWard/Crosshair.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(400, 300), "Crosshair simple example", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode(400, 300), "Crosshair simple example");
     sw::Crosshair crosshair(sf::Color::Green, sf::Color::Red, window);
     while (window.isOpen())
     {
