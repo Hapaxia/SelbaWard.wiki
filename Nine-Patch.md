@@ -43,7 +43,7 @@ int main()
 		std::cerr << "Unable to load texture." << std::endl;
 		return EXIT_FAILURE;
 	}
-	sf::RenderWindow window(sf::VideoMode(800, 600), "Nine Patch simple example", sf::Style::Default);
+	sf::RenderWindow window(sf::VideoMode(800, 600), "Nine Patch simple example");
 	sw::NinePatch ninePatch;
 	ninePatch.setTexture(texture);
 	while (window.isOpen())
