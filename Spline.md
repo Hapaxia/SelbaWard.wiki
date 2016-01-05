@@ -144,7 +144,7 @@ returns an [sf::Vector2f] representing the back handle offset of the vertex at t
 #include <SelbaWard/Spline.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Spline simple example", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode(800, 600), "Spline simple example");
     sw::Spline spline;
     spline.addVertices({ { 100.f, 50.f }, { 150.f, 45.f }, { 200.f, 60.f }, { 30.f, 70.f }, { 40.f, 300.f }, { 600.f, 400.f }, { 700.f, 10.f } });
     spline.update();
