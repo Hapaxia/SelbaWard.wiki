@@ -173,7 +173,7 @@ The code above displays:
 #include <SelbaWard/Spline.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Spline (smoothed) simple example", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode(800, 600), "Spline (smoothed) simple example");
     sw::Spline spline;
     spline.addVertices({ { 100.f, 50.f }, { 150.f, 45.f }, { 200.f, 60.f }, { 30.f, 70.f }, { 40.f, 300.f }, { 600.f, 400.f }, { 700.f, 10.f } });
     spline.setBezierInterpolationEnabled(); // enable Bezier spline
