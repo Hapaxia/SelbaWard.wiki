@@ -61,7 +61,7 @@ The position ([sf::Vector2f]) of an individual point can be retrieved using **`g
 #include <SelbaWard/Line.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Selba Ward - Line: simple example");
+    sf::RenderWindow window(sf::VideoMode(800, 600), "Line simple example");
     sw::Line line({ 5.f, 5.f }, { 600.f, 450.f });
     sw::Line thickLine({ 300.f, 500.f }, { 400.f, 20.f }, 50, sf::Color::Red);
     while (window.isOpen())
