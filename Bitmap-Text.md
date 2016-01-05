@@ -50,7 +50,7 @@ This is a drawable text class and can be drawn similarly to any [SFML drawable]:
 #include <iostream>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(250, 40), "Bitmap Font/Bitmap Text simple example", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode(250, 40), "Bitmap Font/Bitmap Text simple example");
     sw::BitmapFont font;
     sw::BitmapText text;
     sf::Texture fontTexture;
