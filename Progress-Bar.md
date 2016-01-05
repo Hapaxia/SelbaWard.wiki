@@ -106,7 +106,7 @@ returns the anchor point ([sf::Vector2f]) of the _bottom_ of the current progres
 #include <SelbaWard/ProgressBar.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(100, 30), "Progress Bar simple example", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode(100, 30), "Progress Bar simple example");
     sw::ProgressBar progressBar;
     progressBar.setBackgroundAndFrameEnabled();
     progressBar.setPosition((sf::Vector2f(window.getSize()) - progressBar.getSize()) / 2.f);
