@@ -266,7 +266,7 @@ returns a type ConsoleScreen::Cell (the entire cell) from the cell at index
 #include <SelbaWard/ConsoleScreen.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(320, 300), "Console Screen simple example", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode(320, 300), "Console Screen simple example");
     sf::Texture consoleScreenTexture;
     if (!consoleScreenTexture.loadFromFile("resources/Windows Console ASCII.png"))
         return EXIT_FAILURE;
