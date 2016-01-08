@@ -12,6 +12,7 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 - [[Spline|Spline]]
 - [[Sprite 3D|Sprite-3D]]
 - [[Pie Chart|Pie-Chart]]
+- [[Starfield|Starfield]]
 - [[Crosshair|Crosshair]]
 - [[Nine Patch|Nine-Patch]]
 - [[Bitmap Text|Bitmap-Text]] (uses [[Bitmap Font|Bitmap-Font]])
@@ -20,7 +21,8 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 - [[Console Screen|Console-Screen]]
 
 ## Still To Come
-- Tile Map
+- `Tile Map` object
+- upgrades
 
 Suggestions welcome!
 
