@@ -6,6 +6,8 @@ The class has been updated to version 1.1 and as such, this page has changed. Pl
 
 This class is a particularly complex one so this page may grow if more information is required, especially as the class grows (more features are coming!)
 
+For an overview of the changes to the object, read [its change log][changelog]
+
 # Usage
 
 ## Declaration
@@ -446,7 +448,7 @@ Note: the texture for this example is available, along with more examples, in [t
 
 
 
-
+[changelog]: https://github.com/Hapaxia/SelbaWard/blob/master/changelogs/ConsoleScreen.md
 [SFML]: http://www.sfml-dev.org
 [sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
 [sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
