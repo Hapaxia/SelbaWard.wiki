@@ -239,6 +239,74 @@ scrolls the screen right (all cells are moved to the right)
 - `scrollLeft(unsigned int amount)`  
 scrolls the screen left (all cells are moved to the left)
 
+### Colour Palette
+- `loadPalette(palette)`  
+loads a supplied palette. Replaces any current palette. The parameter is a strongly-typed enum that allows a choice of available palettes. The list of enum values is below
+
+- `addColorToPalette(sf::Color)`  
+adds an [sf::Color] to the end of the palette
+
+- `setPaletteColor(colorId, sf::Color color)`  
+sets the palette colour specified by colorId (must be an available palette colour index and commands are not allowed), to the specified [sf::Color]
+
+- `setPaletteSize(size)`  
+sets the palette to contain "size" number of colours
+
+- `removePaletteColor(colorId)`  
+removes the palette colour specified by colorId (must be an available palette colour index and commands are not allowed)
+
+#### Available Palette Enum Values
+- `ConsoleScreen::Palette::Default`  
+A basic 16-colour palette
+
+- `ConsoleScreen::Palette::Colors2BlackWhite`  
+A 2-colour palette: first colour is black; second colour is white
+
+- `ConsoleScreen::Palette::Colors2WhiteBlack`  
+A 2-colour palette: first colour is white; second colour is black
+
+- `ConsoleScreen::Palette::Colors16Greenscale`  
+A 16-colour palette: 16 shades of green from full black (0, 0, 0) to full green (0, 255, 0)
+
+- `ConsoleScreen::Palette::Colors16Greyscale`  
+A 16-colour palette: 16 shades of grey from full black (0, 0, 0) to full white (255, 255, 255)
+
+- `ConsoleScreen::Palette::Colors16Grayscale`  
+Same as Colors16Greyscale above
+
+- `ConsoleScreen::Palette::Colors16Sepia`  
+A 16-colour palette: 16 shades of sepia starting from full black (0, 0, 0), passing through sepia tones to almost white
+
+- `ConsoleScreen::Palette::Colors16Cga`  
+A 16-colour palette based on the CGA display palette
+
+- `ConsoleScreen::Palette::Colors16CgaNonIbm`  
+A 16-colour palette based on the earlier, non-IBM compatible CGA display palette (identical to Colors16ZxSpectrum below)
+
+- `ConsoleScreen::Palette::Colors16Windows`  
+A 16-colour palette based on Windows' default 16-colour palette
+
+- `ConsoleScreen::Palette::Colors16Mac`  
+A 16-colour palette based on Mac's default 16-colour palette
+
+- `ConsoleScreen::Palette::Colors16ZxSpectrum`  
+A 16-colour palette based on the ZX Spectrum's palette
+
+- `ConsoleScreen::Palette::Colors216Web`  
+A 216-colour palette of so-called "web-safe" colours
+
+- `ConsoleScreen::Palette::Colors256Greenscale`  
+A 256-colour palette: 256 shades of green from full black (0, 0, 0) to full green (0, 255, 0)
+
+- `ConsoleScreen::Palette::Colors256Greyscale`  
+A 256-colour palette: 256 shades of grey from full black (0, 0, 0) to full white (255, 255, 255)
+
+- `ConsoleScreen::Palette::Colors256Grayscale`  
+Same as Colors256Greyscale above
+
+- `ConsoleScreen::Palette::Colors256Sepia`  
+A 256-colour palette: 256 shades of sepia starting from full black (0, 0, 0), passing through sepia tones to almost white
+
 ### Direct manipulation
 Similar to cell manipulation above, but takes a cell index rather than a cell location.  
 Poke cannot use colour IDs and therefore cannot use palette colours or colour commands
@@ -267,7 +335,13 @@ returns an unsigned int of the total number of cells. This is equivalent to getM
 returns an [sf::Vector2u] of the number of tiles that are usable in the texture (within the specified "numberOfTextureTilesPerRow" and within the height of the texture)
 
 - `getNumberOfTilesInTexture()`  
-return an unsigned int of the total number of usable tiles in the texture. This is equivalent to getNumberOfTilesInTexture2d().x * getNumberOfTilesInTexture2d().y
+returns an unsigned int of the total number of usable tiles in the texture. This is equivalent to getNumberOfTilesInTexture2d().x * getNumberOfTilesInTexture2d().y
+
+- `getPaletteColor(colorId)`  
+returns the [sf::Color] that is store in the palette at colour index specified by colorId (must be an available palette colour index and commands are not allowed)
+
+- `getPaletteSize()`  
+returns an unsigned int that represents the size of the palette - the number of colours in the palette
 
 ### Switches
 A bool is returns representing if that switch is set to true
@@ -303,7 +377,7 @@ returns an [sf::Color] of the current cursor colour
 - `getCursor()`  
 returns an [sf::Vector2f] of the current cursor position
 
-## Palette
+### Palette
 - `getPaletteColor(colorId)`  
 returns an [sf::Color] of the palette colour at the index provided by the colour ID. Colour commands are _not_ usable here.
 
