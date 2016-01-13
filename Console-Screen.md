@@ -2,16 +2,18 @@
 A class to draw a console screen.
 The object can be used in a similar fashion to console programming. e.g. moving a cursor around, changing foreground and background colours, "printing" strings, scrolling, and accessing colours and cell values (the 'character' at that position) separately.
 
+The class has been updated to version 1.1 and as such, this page has changed. Please read it carefully paying attention to the new or changed features.
+
 This class is a particularly complex one so this page may grow if more information is required, especially as the class grows (more features are coming!)
 
 # Usage
 
 ## Declaration
 `sw::ConsoleScreen consoleScreen;`  
-creates a Console Screen with the default grid size (cell layout)
+creates a Console Screen with the default mode (see below)
 
 `sw::ConsoleScreen consoleScreen(sf::Vector2u);`  
-creates a Console Screen with grid size (cell layout) determined by the given [sf::Vector2u]
+creates a Console Screen with a mode determined by the given [sf::Vector2u]. A mode is the number of cells used to fit the screen
 
 ## Drawing
 This class inherits from [sf::Drawable] so it is drawn in the same way as all SFML drawables:  
@@ -31,12 +33,43 @@ It stores a cursor (position and colour) as well as foreground and background co
 
 Console Screen also provides convenient methods of scrolling the cells. That is, moving them all in the same direction. All four axis directions are available and can be scrolled any number of times. Console Screen can also automatically "wrap" the contents of the cells scrolled out of range to appear on the opposite side instead of just clearing them.
 
+Console Screen now has colour palettes which can be accessed using indices. It comes with a number of palettes that can be loaded simply by specifying the palette using an enum. It's also possible to create your own palette or add/change one of the provided palettes.
+
+There is now more control over the cursor with some text-editing-style controls plus the ability to change the cursor's value (tile/character).
+
+### Colours
+Colours in most cases can be specified in three ways: a direct [sf::Color], a colour index (palette colour) or a "colour command". Colour commands are specified using negative values for the colour index. There are enums provided to make these values readable. The colour commands tell Console Screen to generate a colour automatically and how to do so.
+
+An "opposite colour" is the opposite of main and background. Thus, main is the opposite colour of background.
+
+#### Colour ID
+Methods take either a direct [sf::Color] or a colour ID. A colour ID is used to specify a palette colour index or a colour command. Positive (and zero) values are used for colour indices whereas negative values are used for commands.
+
+Colour command enums are in the namespace of "Color" inside the "ConsoleScreen" namespace. e.g. sw::ConsoleScreen::Color::Current.
+Since they are standard enums, they can also be used without the "Color" part of the enum but they make less sense without it.
+
+#### Commands
+The commands are listed here along with their numerical values in brackets, which are possible to be used directly.
+
+- `ConsoleScreen::Color::Current` (-1)  
+uses the colour that is currently stored in current colours. If this command is used for a main (foreground) colour, it uses the current main colour. Conversely, if this command is used for a background colour, it uses the current background colour. However, if this command is used for the cursor colour, it uses the main colour
+
+- `ConsoleScreen::Color::Ignore` (-2)  
+leaves the colour at the cell unchanged. If no cell is required for the method (e.g. setColor), it still changes nothing. If this is used for clear, the current background colour is used
+
+- `ConsoleScreen::Color::Invert` (-3)  
+inverts the opposite colour (see above). If used for setting the cursor colour, it inverts the current background colour. Main colour is always inverted after background colour is decided. If used for clear, it inverts the current main colour. "Invert" means a direct inversion of the colour's channels. e.g. (200, 150, 1) inverted is (55, 105, 254)
+
+- `ConsoleScreen::Color::Contrast` (-4)  
+contrasts the opposite colour (see above). Main colour is always contrasted after background colour is decided. If used for clear, it contrasts the current main colour
+
 ### Setup
-- `create(sf::Vector2u)`  
-takes an [sf::Vector2u] that represents the grid size - the number of cells. This value can also be provided in the constructor (see above in declaration) but can also be used to change the cells at any time.
+- `setMode(sf::Vector2u)`  
+takes an [sf::Vector2u] that represents the mode, which is the number of cells used to fit the screen. The mode can be provided in the constructor (see above in declaration) but can also be used here to change the mode at any time  
+Note: this method has been renamed from v1.0 to v1.1 (was **create()**)
 
 - `setTexture(sf::Texture)`  
-takes an [sf::Texture] and stores a pointer to it. This means that the texture should exist (at its current memory position) as long as Console Screen requires it. This texture can be changed whenever you like and should be reset if the current texture is moved in memory. You can also use this method to set the texture to a null pointer (nullptr or NULL)
+takes an [sf::Texture] and stores a pointer to it. This means that the texture should exist (at its current memory position) as long as Console Screen requires it. This texture can be changed whenever you like and should be reset if the current texture is moved in memory. You can also use this method to nullify the texture by omitting the parameter
 
 - `setTextureTileSize(sf::Vector2u)`  
 takes an [sf::Vector2u] that specifies the size of each tile (the section of texture to be shown in each cell)
@@ -45,42 +78,37 @@ takes an [sf::Vector2u] that specifies the size of each tile (the section of tex
 takes an unsigned int that informs Console Screen how many texture tiles there are per row in the texture
 
 ### Switches
-These methods enable or disable the switch depending on the value of the bool. If the bool is omitted, it defaults to true. The descriptions here are for when the switches are enabled
+These methods enable or disable the switch depending on the value of the bool. The descriptions here are for when the switches are enabled.  
+Note: these methods have been renamed from v1.0 to v1.1
 
-- `setExceptionsEnabled(bool)`  
+- `setThrowExceptions(bool)`  
 throws exceptions on errors/mis-use
 
-- `setAutomaticUpdateEnabled(bool)`  
+- `setUpdateAutomatically(bool)`  
 updates automatically (and dynamically) whenever anything changes otherwise a manual update() call is required
 
-- `setShowCursorEnabled(bool)`  
+- `setShowCursor(bool)`  
 shows the cursor
 
-- `setShowBackgroundEnabled(bool)`  
+- `setShowBackground(bool)`  
 shows the cells' backgrounds
 
-- `setScrollEnabled(bool)`  
-scrolls the screen upwards once if the cursor runs out of cells while printing or when moving the cursor using the cursorDown or cursorRight methods.
+- `setScroll(bool)`  
+scrolls the screen upwards once if the cursor runs out of cells while printing or when moving the cursor using the cursorDown, cursorRight, cursorNextLine() or cursorTab() methods.
 
-- `setWrapOnManualScrollEnabled(bool)`  
+- `setWrapOnManualScroll(bool)`  
 wraps the contents to the opposite side when scrolling manually
 
 ### Visual Representation
 - `update()`  
-updates the visual representation of the Console Screen from its current state. Not required if Automatic Update switch is enabled (see above)
+updates the visual representation of the Console Screen from its current state. Not required if Update Automatically switch is enabled (see above)
 
 - `setSize(sf::Vector2f)`  
 sets the size of the Console Screen
 
-- `setRadius(float)`  
-sets the radius of the circular frame of the Pie Chart (see setSize above). This effectively sets the length of each slice (at scale 1)
-
-- `setDiameter(float)`  
-sets the diameter of the circular frame of the Pie Chart (see setSize above)
-
 ### Global
-- `clear()`  
-clears all the cells (sets their values to zero) with the current colours
+- `clear(unsigned int backgroundColorId)`  
+clears all the cells (sets their values to zero) with the colour specified by the color ID (see Colours section above). The default value is a command that clears with current colours
 
 - `clear(sf::Color)`  
 clears all the cells (sets their values to zero) with the current foreground colour and the specified [sf::Color] as the new background colours
@@ -89,22 +117,23 @@ clears all the cells (sets their values to zero) with the current foreground col
 randomises all values and colours of all cells to create a crash-like screen
 
 ### Current Colours
-All colours are of type [sf::Color]
+All colours can be of type [sf::Color] or a Colour ID (see above)
 
-- `setColor(sf::Color)`  
-sets the current colour (foreground colour/colour of the texture)
+- `setColor(color)`  
+sets the current main colour (foreground colour/colour of the texture)
 
-- `setBackgroundColor(sf::Color)`  
+- `setBackgroundColor(backgroundColor)`  
 sets the current background colour
 
-- `setColorCursorColor(sf::Color)`  
+- `setCursorColor(cursorColor)`  
 sets the current cursor colour (the cursor is shown in this colour regardless of the colour in its cell)
 
-- `setColors(sf::Color color, sf::Color backgroundColor [, sf::Color cursorColor])`  
+- `setColors(color, backgroundColor [, cursorColor])`  
 sets the current colours of the main colour (foreground colour/colour of the texture), the background colour, and (optionally) the cursor colour
 
 ### Cursor
-If distance is provided, the cursor is moved that many times, otherwise it is only moved by one cell
+If "distance" is provided, the cursor is moved that many times, otherwise it is only moved by one cell.  
+If "tabSize" is provided, the cursor is moved based on tabs of that size, otherwise it will assume the default tab size (4)
 
 - `cursorLeft(unsigned int distance)`  
 moves the cursor left
@@ -118,49 +147,63 @@ moves the cursor down
 - `cursorUp(unsigned int distance)`  
 moves the cursor up
 
+- `cursorHome()`  
+moves the cursor to the home position: top-left or (0, 0)
+
+- `cursorHomeLine()`  
+moves the cursor to the beginning of the current line
+
+- `cursorEnd()`  
+moves the cursor to the end position: bottom-right or (getMode().x - 1, getMode().y - 1)
+
+- `cursorEndLine()`  
+moves the cursor to the end of the current line
+
+- `cursorTab(unsigned int tabSize)`  
+moves the cursor to the right until it reaches the next tab position, which is determined by tabSize
+
+- `cursorTabReverse(unsigned int tabSize)`  
+moves the cursor the the left until it reaches a tab position, which is determined by tabSize
+
+- `cursorNextline()`  
+moves the cursor to the beginning of the line below its current position. If the cursor is already on the bottom line/row before calling this method, the screen will scroll (if ScrollAutomatically switch is set to true) or the cursor will be moved to the end position (see above). Scrolling can affect the contents of the cells
+
+- `cursorBackspace()`  
+moves the cursor to the left by one cell and then clears the cell that it lands in
+
+- `moveCursor(offset)`  
+moves the cursor by the amount in offset. The offset parameter is of type [sf::Vector2i]
+
+- `setCursor(location)`  
+moves the cursor to the exact location specified. The location parameter is of type [sf::Vector2u]
+
+- `setCursor(unsigned int cellValue)`  
+sets the value of the cursor. This is the tile/character that is the cursor's visual representation
+
 ### Printing
-If overwriteColor is true, the destination cell's colour is changed to the current colour.  
-If overwriteBackgroundColor is true, the destination cell's background colour is changed to the current background colour.
-If one or both are omitted, the omitted are treated as true.
 
 #### Using The Cursor
-Cursor is moved the cell directly after (to the right) of the final cell that is printed
+Cursor is moved the cell directly after (to the right) of the final cell that is printed.  
+Colour IDs can be used to alter the colours using the colour palette or colour commands. The default state for these IDs are `ConsoleScreen::Color::Current`, which means that printing uses the current colours
 
-- `printChar(unsigned char character, bool overwriteColor, bool overwriteBackgroundColor)`  
-"prints" character at the cursor position
-
-- `print(std::string, bool overwriteColor, bool overwriteBackgroundColor)`  
-prints the entire string, starting from the cursor position. If the right-hand side of the screen is reached, printing will continue from the beginning of the next row down
+- `print(char, colorId, backgroundColorId)`  
+`print(std::string, colorId, backgroundColorId)`  
+prints the char or the entire string, starting from the cursor position. If the right-hand side of the screen is reached, printing will continue from the beginning of the next row down
 
 - `printLine(std::string, bool overwriteColor, bool overwriteBackgroundColor)`  
-identical to "print()" above but also calls nextline() (see below)
-
-- `nextline()`  
-moves the cursor to the beginning of the next row down
+identical to "print()" above but also calls cursorNextline() (see Cursor section above)
 
 #### Directly
-The location parameter is a [sf::Vector2u] representing the cell to print into (or starting cell in the case of printAt)
+The location parameter is a [sf::Vector2u] representing the cell to print into (or starting cell in the case of printAt).  
+The parameters of type "Color" can be either a direct [sf::Color] or a colour ID (see Colour section above)
 
-- `printCharAt(sf::Vector2u location, unsigned char character, bool overwriteColor, bool overwriteBackgroundColor)`  
-prints the character at the specified location. Does not affect the cursor
-
-- `printCharAt(sf::Vector2u location, unsigned char character, sf::Color color, bool overwriteBackgroundColor)`  
-prints the character at the specified location with the specified colour. Does not affect the cursor
-
-- `printCharAt(sf::Vector2u location, unsigned char character, bool overwriteColor, bool overwriteBackgroundColor)`  
-prints the character at the specified location with the specified colour and background colour. Does not affect the cursor
-
-- `printAt(sf::Vector2u location, std::string string, bool overwriteColor, bool overwriteBackgroundColor)`  
-prints the string starting from the specified location. Does not affect the cursor
-
-- `printAt(sf::Vector2u location, std::string string, sf::Color color, bool overwriteBackgroundColor)`  
-prints the string starting from the specified location with the specified colour. Does not affect the cursor
-
-- `printAt(sf::Vector2u location, std::string string, bool overwriteColor, bool overwriteBackgroundColor)`  
-prints the string starting from the specified location with the specified colour and background colour. Does not affect the cursor
+- `printAt(sf::Vector2u location, char character, Color color, Color backgroundColor)`  
+- `printAt(sf::Vector2u location, std::string string, Color color, Color backgroundColor)`  
+prints the char or string starting from the specified location using the specified colours. The default values for Color - if omitted - is ConsoleScreen::Color::Ignore, which prints without altering the colours of the cells that are printed to. Does not affect the cursor
 
 ### Cells
-The location parameter is a [sf::Vector2u] representing the cell to modify
+The location parameter is a [sf::Vector2u] representing the cell to modify.  
+The parameters of type "Color" can be either a direct [sf::Color] or a colour ID (see Colour section above)
 
 - `clearCellAt(sf::Vector2u location)`  
 clears the cell (sets its value to zero, sets its colours to the current colours) at the given cell location
@@ -171,11 +214,14 @@ sets the cell at the location to the provided cell (of type ConsoleScreen::Cell)
 - `setValueAt(sf::Vector2u location, unsigned int value)`  
 sets the cell's value at the location to the provided unsigned int value
 
-- `setColorsAt(sf::Vector2u location, sf::Color color, sf::Color backgroundColor)`  
-sets both of the cell's colours at the location
+- `setColorAt(sf::Vector2u location, Color color)`  
+sets the cell's main colour at the location
 
-- `setColorAt(sf::Vector2u location, sf::Color color)`  
-sets the cell's colour (main/foreground) at the location
+- `setBackgroundColorAt(sf::Vector2u location, Color backgroundColor)`  
+sets the cell's background colour at the location
+
+- `setColorsAt(sf::Vector2u location, Color color, Color backgroundColor)`  
+sets both of the cell's colours at the location
 
 ### Manual Scrolling
 If amount is provided, the screen is scrolled that many times, otherwise it is only scrolled once
@@ -194,7 +240,8 @@ scrolls the screen right (all cells are moved to the right)
 scrolls the screen left (all cells are moved to the left)
 
 ### Direct manipulation
-Similar to cell manipulation above, but takes a cell index rather than a cell location
+Similar to cell manipulation above, but takes a cell index rather than a cell location.  
+Poke cannot use colour IDs and therefore cannot use palette colours or colour commands
 
 - `poke(unsigned int index, Cell cell)`  
 changes the cell at index to the new cell
@@ -210,27 +257,27 @@ changes the colours (main/foreground colour and background colour) of the cell a
 
 ## Information
 ### Setup
+- `getMode()`  
+returns an [sf::Vector2u] of the current mode (number of cells in each dimension)
+
 - `getNumberOfCells()`  
-returns an [sf::Vector2u] of the size of the grid (number of cells in each dimension)
+returns an unsigned int of the total number of cells. This is equivalent to getMode().x * getMode().y
 
-- `getTotalNumberOfCells()`  
-returns an unsigned int of the total number of cells in the grid. This is equivalent to getNumberOfCells().x * getNumberOfCells().y
-
-- `getNumberOfTilesInTexture()`  
+- `getNumberOfTilesInTexture2d()`  
 returns an [sf::Vector2u] of the number of tiles that are usable in the texture (within the specified "numberOfTextureTilesPerRow" and within the height of the texture)
 
-- `getTotalNumberOfTilesInTexture()`  
-return an unsigned int of the total number of usable tiles in the texture. This is equivalent to getNumberOfTilesInTexture().x * getNumberOfTilesInTexture().y
+- `getNumberOfTilesInTexture()`  
+return an unsigned int of the total number of usable tiles in the texture. This is equivalent to getNumberOfTilesInTexture2d().x * getNumberOfTilesInTexture2d().y
 
 ### Switches
-A bool is returns representing if that switch is enabled
+A bool is returns representing if that switch is set to true
 
-- `getExceptionsEnabled()`  
-- `getAutomaticUpdatesEnabled()`  
-- `getShowCursorEnabled()`  
-- `getShowBackgroundEnabled()`  
-- `getScrollEnabled()`  
-- `getWrapOnManulScrollEnabled()`  
+- `getThrowExceptions()`  
+- `getUpdateAutomatically()`  
+- `getShowCursor()`  
+- `getShowBackground()`  
+- `getScrollAutomatically()`  
+- `getWrapOnManualScroll()`  
 
 ### Visual Representation
 - `getSize()`  
@@ -256,9 +303,16 @@ returns an [sf::Color] of the current cursor colour
 - `getCursor()`  
 returns an [sf::Vector2f] of the current cursor position
 
+## Palette
+- `getPaletteColor(colorId)`  
+returns an [sf::Color] of the palette colour at the index provided by the colour ID. Colour commands are _not_ usable here.
+
+- `getPaletteSize()`  
+returns an unsigned int of the number of colours in the palette. There must always be at least one colour in the palette so this value can never be zero
+
 ### Direct Manipulation
 - `peek(unsigned int index)`  
-returns a type ConsoleScreen::Cell (the entire cell) from the cell at index
+returns a type `ConsoleScreen::Cell` (the entire cell) from the cell at index
 
 # Simple Example
 ```c++
@@ -323,7 +377,11 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
 [sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
 [sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
+[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
 [sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Vector2u]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
+[sf::Vector2i]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
+
+<sub>(ConsoleScreen v1.1)</sub>
