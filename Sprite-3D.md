@@ -91,8 +91,20 @@ sets the amount of rotation around all three axes (x, y and z). Effectively sets
 - `setRotation3d(sf::Vector3f)`  
 also sets the amount of rotation around all three axes (identical to `setRotation(sf::Vector3f)`)
 
-- `getRotation3d()`
+- `getRotation3d()`  
 returns an [sf::Vector3f] of the current rotation around all three axes.
+
+- `setOriginZ(float)`  
+sets the origin's z position
+
+- `setOrigin(sf::Vector2f)`  
+sets the origin's 2D position. This is the standard [sf::Transformable] origin setting method. However, the origin's z position is reset to zero when this method is used
+
+- `setOrigin(sf::Vector3f)`  
+sets the origin's 3D position (includes a z position)
+
+- `setOrigin3d(sf::Vector3f)`  
+also sets the origin's 3D position (identical to `setOrigin(sf::Vector3f)`)
 
 - `getMostExtremeAngle()`
 returns a float that represents the most extreme angle. That is, the pitch or yaw angle that is closest to 90°, which represents how 'turned away from the viewer' the sprite is.
@@ -210,3 +222,5 @@ Note: the textures for this example are available, along with more examples, in 
 
 
 [sf::Sprite tutorial]: http://www.sfml-dev.org/tutorials/2.3/graphics-sprite.php
+
+<sub>(Sprite 3D v1.1)</sub>
