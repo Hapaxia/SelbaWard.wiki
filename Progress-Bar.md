@@ -1,5 +1,5 @@
 # Introduction
-A class to draw a simple progress bar.
+A class to draw a progress bar.
 
 # Usage
 
@@ -51,11 +51,24 @@ sets the [sf::Color] of the background - the rectangle that is covered by a comp
 - `setColor(sf::Color)`  
 sets the [sf::Color] of the progress indicator rectangle
 
-- `setBarEnabled(bool)`  
-enables or disables actual bar representing the progress amount. if bool is omitted, it is enabled
+- `setShowBar(bool)`  
+enables or disables showing the actual bar representing the progress amount
 
-- `setBackgroundAndFrameEnabled(bool)`  
-enables or disables background and frame being drawn. if bool is omitted, they are enabled
+- `setShowBackgroundAndFrame(bool)`  
+enables or disables showing the background and frame
+
+### Texturing
+- `setTexture(texture[, resetRect])`  
+sets the bar's texture to the [sf::Texture] passed in **texture**. **resetRect** causes the texture rectangle to be set to the texture's size. If both parameters are omitted, the texture is cleared/nullified
+
+- `setBackgroundTexture(texture[, resetRect])`  
+sets the background's texture to the [sf::Texture] passed in **texture**. **resetRect** causes the texture rectangle to be set to the texture's size. If both parameters are omitted, the texture is cleared/nullified
+
+- `setTextureRect(textureRectangle)`  
+sets the bar's texture rectangle to the [sf::IntRect][sf::Rect] passed in **textureRectangle**. Note that this is the rectangle used when the progress is "complete" (i.e. at 100%). When the progress is lower, only a portion of this rectangle will be shown
+
+- `setBackgroundTextureRect(textureRectangle)`  
+sets the background's texture rectangle to the [sf::IntRect][sf::Rect] passed in **textureRectangle**
 
 ### Information
 - `getRatio()`  
@@ -79,11 +92,17 @@ returns the [sf::Color] of the background
 - `getColor()`  
 returns the [sf::Color] of the progression indicator rectangle
 
-- `getBarEnabled()`  
-returns a bool representing if the actual bar representing the progress is enabled
+- `getShowBar()`  
+returns a bool representing if the actual bar representing the progress is to be shown
 
-- `getBackgroundAndFrameEnabled()`  
-returns a bool representing if the background and frame are enabled
+- `getShowBackgroundAndFrame()`  
+returns a bool representing if the background and frame are to be shown
+
+- `getTexture()`  
+returns a const reference to the [sf::Texture] that is used by the bar
+
+- `getBackgroundTexture()`  
+returns a const reference to the [sf::Texture] that is used by the background
 
 - `getLocalBounds()`  
 returns the local bounding rectangle ([sf::FloatRect][sf::Rect]). This includes any external frame, which means that left and top may be non-zero (the top-left of the progression indicator rectangle is at zero locally)
@@ -106,9 +125,9 @@ returns the anchor point ([sf::Vector2f]) of the _bottom_ of the current progres
 #include <SelbaWard/ProgressBar.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(100, 30), "Progress Bar simple example");
+    sf::RenderWindow window(sf::VideoMode(100, 30), "Progress Bar simple example", sf::Style::Default);
     sw::ProgressBar progressBar;
-    progressBar.setBackgroundAndFrameEnabled();
+    progressBar.setShowBackgroundAndFrame(true);
     progressBar.setPosition((sf::Vector2f(window.getSize()) - progressBar.getSize()) / 2.f);
     bool isIncreasing{ true };
     sf::Clock clock;
@@ -158,3 +177,6 @@ The code above displays (it animates to full and empty):
 [sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
+[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
+
+<sub>(Progress Bar v1.1)</sub>
