@@ -19,9 +19,9 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 - [[Spline|Spline]]
 - [[Sprite 3D|Sprite-3D]]
 - [[Starfield|Starfield]]
+- [[Tile Map|Tile-Map]]
 
 ## Still To Come
-- `Tile Map` object
 - upgrades
 
 Suggestions welcome!
