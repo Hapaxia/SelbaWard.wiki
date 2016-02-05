@@ -1,0 +1,156 @@
+# Introduction
+A class to draw a tile map.
+
+To use Tile Map, a tileset texture and some level data are required. Tile Map automatically uses the correct part of the data based on its "camera" position.
+
+The level data is a collection of values (some type of integer) that specifies which tile image to use in that cell.
+
+# Usage
+
+## Declaration
+`sw::TileMap tileMap;`  
+creates a Tile Map
+
+## Drawing
+This class inherits from [sf::Drawable] so it is drawn in the same way as all SFML drawables:  
+`window.draw(consoleScreen);`  
+where **window** is an [sf::RenderWindow].
+
+## Transformations
+This class inherits from [sf::Transformable] so it has all the usual SFML transformations available.
+
+## Manipulation
+
+### Setup
+
+#### Map/Grid
+- `setSize(sf::Vector2f)`  
+takes an [sf::Vector2f] that represents the size of the final rendered tile map image
+
+- `setGridSize(sf::Vector2u)`  
+takes an [sf::Vector2u] that represents the size of the grid used. This represents the number of entire cells that can fit inside the final tile map
+
+#### Texture
+- `setTexture(sf::Texture)`  
+takes an [sf::Texture] and stores a pointer to it. This means that the texture should exist (at its current memory position) as long as Tile Map requires it. This texture can be changed whenever you like and should be reset if the current texture is moved in memory. You can also use this method to nullify the texture by omitting the parameter
+
+- `setTextureTileSize(sf::Vector2u)`  
+takes an [sf::Vector2u] that specifies the size of each tile (the section of texture to be shown in each cell)
+
+- `setNumberOfTextureTilesPerRow(unsigned int)`  
+takes an unsigned int that informs Tile Map how many texture tiles there are per row in the texture
+
+#### Visual Representation
+- `setSmooth(bool)`  
+sets whether the final rendered tile map should be smoothed or not
+
+- `setColor(bool)`  
+sets the [sf::Color] of all the vertices used for the tiles, which allows you to multiple a colour with the textures or use the colour in a shader
+
+### Update
+- `update(level{, size}, width[, camera])`  
+updates the tiles from the actual level data. The level data (**level**)can be any STL container with random access using indices (std::array/std::vector/std::deque) or a standard C array. If **level** is a standard C array (or a pointer to the level data), its **size** must also be specified otherwise it must not be. The data can be any integer type (negative values are not allowed). Specifying camera here updates the internal camera. Omitting camera here will use the currently stored internal camera. For information on **camera**, see `setCamera()` below
+
+- `setCamera(sf::Vector2f)`  
+sets the "camera" position. The **camera** is the offset specified as a visual vector e.g. a camera of (25, 10) when the tile size is (10, 10) will mean that the tile map is offset by 2.5 tiles to the right and 1 tile downwards
+
+### Other
+- `redraw()`  
+re-renders the tilemap using its current state
+
+## Information
+### Setup
+- `getSize()`  
+returns an [sf::Vector2f] of the current size of the final rendered tile map image
+
+- `getGridSize()`  
+returns an [sf::Vector2u] of the current grid size (number of entire tiles that fit into the rendered image)
+
+- `getTotalGridSize()`  
+returns an unsigned int of the current total grid size (number of entire tiles that fit into the rendered image). This is equivalent to getGridSize().x * getGridSize().y
+
+- `getTextureTileSize()`  
+returns an [sf::Vector2u] representing the size of each tile image within the texture
+
+- `getCamera()`  
+returns the [sf::Vector2f] representing the current camera position (map offset). See [`setCamera()`](#update) above for more information
+
+- `getSmooth()`  
+returns a bool representing whether the final rendered tile map image is smoothed or not
+
+- `getColor()`  
+returns the [sf::Color] that is used to draw the tiles. This multiplies the colour with the texture
+
+# Simple Example
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/TileMap.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(288, 288), "Tile Map simple example");
+    sf::Texture tileMapTexture;
+    if (!tileMapTexture.loadFromFile("resources/Simple Tileset.png"))
+    return EXIT_FAILURE;
+    std::vector<unsigned char> levelData(10000); // tile number can be any integer type
+    for (auto& tile : levelData)
+        tile = rand() % 4; // pick one of the four available tiles at "random"
+    sw::TileMap tileMap;
+    tileMap.setSize({ 288, 288 }); // size of tile map's rendered image
+    tileMap.setGridSize({ 9, 9 }); // size of tile map grid (number of tiles)
+    tileMap.setTexture(tileMapTexture);
+    tileMap.setNumberOfTextureTilesPerRow(2);
+    tileMap.setTextureTileSize({ 32, 32 }); // actual size of tiles within the texture
+    tileMap.update(levelData, 125); // width of 125 means that the level data gets processed as if it is 125 x 80
+    float movementAmount{ 0.1f }; // frame-time dependent. use time-based movement for consistent results
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up))
+            tileMap.setCamera(tileMap.getCamera() + sf::Vector2f(0.f, -movementAmount));
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down))
+            tileMap.setCamera(tileMap.getCamera() + sf::Vector2f(0.f, movementAmount));
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left))
+            tileMap.setCamera(tileMap.getCamera() + sf::Vector2f(-movementAmount, 0.f));
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
+            tileMap.setCamera(tileMap.getCamera() + sf::Vector2f(movementAmount, 0.f));
+        tileMap.update(levelData, 125); // update is only necessary if something changes. we're just updating every frame here to shorten the example
+        window.clear();
+        window.draw(tileMap);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example](http://i.imgur.com/MZAWrBD.png)  
+You can use the arrow keys to move around the map.
+
+Note: the texture for this example is available, along with more examples, in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples), although you can use your own images.
+
+
+
+
+
+
+
+
+
+
+
+
+[SFML]: http://www.sfml-dev.org
+[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
+[sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
+[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
+[sf::RenderTexture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderTexture.php
+[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
+[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
+[sf::Vector2u]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
+[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
+
+<sub>(Tile Map v1.0)</sub>
