@@ -5,6 +5,8 @@ To use Tile Map, a tileset texture and some level data are required. Tile Map au
 
 The level data is a collection of values (some type of integer) that specifies which tile image to use in that cell.
 
+If the camera is moved to a position that shows past the extremes of the level data, the tiles that are outside of the level data's range default to a tile position of zero. For this reason, you should be aware of the first tile in your tileset texture
+
 # Usage
 
 ## Declaration
