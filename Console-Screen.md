@@ -2,11 +2,9 @@
 A class to draw a console screen.
 The object can be used in a similar fashion to console programming. e.g. moving a cursor around, changing foreground and background colours, "printing" strings, scrolling, and accessing colours and cell values (the 'character' at that position) separately.
 
-The class has been updated to version 1.1 and as such, this page has changed. Please read it carefully paying attention to the new or changed features.
-
 This class is a particularly complex one so this page may grow if more information is required, especially as the class grows (more features are coming!)
 
-For an overview of the changes to the object, read [its change log][changelog]
+The class has now been updated to version 1.2. For an overview of the changes to the object, read [its change log][changelog]
 
 # Usage
 
@@ -28,16 +26,20 @@ This class inherits from [sf::Transformable] so it has all the usual SFML transf
 ## Manipulation
 
 ### Description
-Console Screen works similarly to a tile map in that it holds values for each cell (tile) and displays a specific part of a texture based on that value. Console Screen is a specialised version that allows strings to update multiple cells at once.
+Console Screen works similarly to a basic tile map in that it holds values for each cell (tile) and displays a specific part of a texture based on that value, modified by a colour. Console Screen is a specialised version that allows strings to update multiple cells at once. Console Screen also uses a similar "tile map" that draws each cells as individual solid colours beneath the texture cells. This acts as a background colour for the cells and background drawing can be switched off.
 
 "Printing" is the act of changing the cells based on a character or a string.
 It stores a cursor (position and colour) as well as foreground and background colours that are used for future printing. All of these things can be overridden temporarily which printing.
 
+Version 1.2 brings copying/pasting abilites to Console Screen. The entire screen's content can be copied into a buffer. A specified rectangular region (selection) can be copied into a buffer instead of the entire screen. These buffers can be retrieved and "pasted" with an offset (from the top-left corner). Multiple different buffers can be stored, manipulated and removed.
+
+Also with version 1.2 comes "painting". Painting works like a highlighter - drawing colour over cells without affecting the actual values (characters etc.).
+
 Console Screen also provides convenient methods of scrolling the cells. That is, moving them all in the same direction. All four axis directions are available and can be scrolled any number of times. Console Screen can also automatically "wrap" the contents of the cells scrolled out of range to appear on the opposite side instead of just clearing them.
 
-Console Screen now has colour palettes which can be accessed using indices. It comes with a number of palettes that can be loaded simply by specifying the palette using an enum. It's also possible to create your own palette or add/change one of the provided palettes.
+Console Screen has colour palettes which can be accessed using indices. It comes with a number of palettes that can be loaded simply by specifying the palette using an enum. It's also possible to create your own palette or add/change one of the provided palettes.
 
-There is now more control over the cursor with some text-editing-style controls plus the ability to change the cursor's value (tile/character).
+There is also extra control over the cursor with some text-editing-style controls plus the ability to change the cursor's value (tile/character).
 
 ### Colours
 Colours in most cases can be specified in three ways: a direct [sf::Color], a colour index (palette colour) or a "colour command". Colour commands are specified using negative values for the colour index. There are enums provided to make these values readable. The colour commands tell Console Screen to generate a colour automatically and how to do so.
@@ -203,6 +205,15 @@ The parameters of type "Color" can be either a direct [sf::Color] or a colour ID
 - `printAt(sf::Vector2u location, std::string string, Color color, Color backgroundColor)`  
 prints the char or string starting from the specified location using the specified colours. The default values for Color - if omitted - is ConsoleScreen::Color::Ignore, which prints without altering the colours of the cells that are printed to. Does not affect the cursor
 
+### Painting
+
+#### Directly
+The location parameter is a [sf::Vector2u] representing the cell from which to begin paiting.  
+The parameters of type "Color" can be either a direct [sf::Color] or a colour ID (see Colour section above)
+
+- `paintAt(sf::Vector2u location, unsigned int length, Color color, Color backgroundColor)`  
+paints **length** number of cells starting from the specified location using the specified colours. The default value for **color** - if omitted - is ConsoleScreen::Color::Current, which paints using the current colour. The default value for **backgroundColor** - if omitted - is ConsoleScreen::Color::Ignore, which paints without altering the colours of the cells that are painted to. Does not affect the cursor
+
 ### Cells
 The location parameter is a [sf::Vector2u] representing the cell to modify.  
 The parameters of type "Color" can be either a direct [sf::Color] or a colour ID (see Colour section above)
@@ -224,6 +235,30 @@ sets the cell's background colour at the location
 
 - `setColorsAt(sf::Vector2u location, Color color, Color backgroundColor)`  
 sets both of the cell's colours at the location
+
+### Buffers
+Buffers (or "clipboards") store rectangular regions of cells - up to the entire screen size (mode), which is the default if the rectangular region is not specified. They can be used to copy small parts of text or even capture a screenshot!
+
+- `copy(selectionRectangle)`  
+copies the cells in the selection ([sf::IntRect]) to a new buffer. If selectionRectangle is omitted, the entire screen is copied
+
+- `paste(offset)`  
+pastes the buffer onto the screen offset by the specified offset ([sf::Vector2i]), which can have negative values. If offset is omitted, offset becomes (0, 0), which means that the top-left of the buffer is pasted at the top-left of the screen
+
+- `removeBuffer()`  
+removes the most recently added buffer. See copy() above
+
+- `copy(index, selectionRectangle)`  
+as copy() above but instead of creating a new buffer, it copies into (replaces) an already existing buffer specifed by the buffer **index**. The selectionRectangle can also be omitted here
+
+- `paste(index, offset)`  
+as paste() above but instead of pasting the most recently added buffer, it pastes from the buffer specified by the buffer **index**. The offset can also be omitted here
+
+- `removeBuffer(index)`  
+removes the buffer specified by the buffer **index**
+
+- `removeAllBuffers()`  
+removes all stored buffers
 
 ### Manual Scrolling
 If amount is provided, the screen is scrolled that many times, otherwise it is only scrolled once
@@ -270,11 +305,8 @@ A 2-colour palette: first colour is white; second colour is black
 - `ConsoleScreen::Palette::Colors16Greenscale`  
 A 16-colour palette: 16 shades of green from full black (0, 0, 0) to full green (0, 255, 0)
 
-- `ConsoleScreen::Palette::Colors16Greyscale`  
-A 16-colour palette: 16 shades of grey from full black (0, 0, 0) to full white (255, 255, 255)
-
 - `ConsoleScreen::Palette::Colors16Grayscale`  
-Same as Colors16Greyscale above
+A 16-colour palette: 16 shades of grey from full black (0, 0, 0) to full white (255, 255, 255)
 
 - `ConsoleScreen::Palette::Colors16Sepia`  
 A 16-colour palette: 16 shades of sepia starting from full black (0, 0, 0), passing through sepia tones to almost white
@@ -300,11 +332,8 @@ A 216-colour palette of so-called "web-safe" colours
 - `ConsoleScreen::Palette::Colors256Greenscale`  
 A 256-colour palette: 256 shades of green from full black (0, 0, 0) to full green (0, 255, 0)
 
-- `ConsoleScreen::Palette::Colors256Greyscale`  
-A 256-colour palette: 256 shades of grey from full black (0, 0, 0) to full white (255, 255, 255)
-
 - `ConsoleScreen::Palette::Colors256Grayscale`  
-Same as Colors256Greyscale above
+A 256-colour palette: 256 shades of grey from full black (0, 0, 0) to full white (255, 255, 255)
 
 - `ConsoleScreen::Palette::Colors256Sepia`  
 A 256-colour palette: 256 shades of sepia starting from full black (0, 0, 0), passing through sepia tones to almost white
@@ -386,6 +415,23 @@ returns an [sf::Color] of the palette colour at the index provided by the colour
 - `getPaletteSize()`  
 returns an unsigned int of the number of colours in the palette. There must always be at least one colour in the palette so this value can never be zero
 
+### Buffers
+- `getNumberOfBuffers()`  
+returns an unsigned int of the number of buffers that are currently stored
+
+### Cells
+- `getValueAt(location)`  
+returns an unsigned int representing the value of the cell at the specified location ([sf::Vector2u])
+
+- `getColorAt(location)`  
+returns an [sf::Color] of the cell's colour at the specified location ([sf::Vector2u])
+
+- `getBackgroundColorAt(location)`  
+returns an [sf::Color] of the cell's background colour at the specified location ([sf::Vector2u])
+
+- `getCell(location)`  
+returns the entire cell (of type ConsoleScreen::Cell - see setCell()) that is at the specified location ([sf::Vector2u])
+
 ### Direct Manipulation
 - `peek(unsigned int index)`  
 returns a type `ConsoleScreen::Cell` (the entire cell) from the cell at index
@@ -458,6 +504,7 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::Vector2u]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Vector2i]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
+[sf::IntRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 
-<sub>(ConsoleScreen v1.1)</sub>
+<sub>(ConsoleScreen v1.2)</sub>
