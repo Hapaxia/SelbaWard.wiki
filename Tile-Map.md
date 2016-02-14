@@ -42,12 +42,22 @@ takes an [sf::Vector2u] that specifies the size of each tile (the section of tex
 - `setNumberOfTextureTilesPerRow(unsigned int)`  
 takes an unsigned int that informs Tile Map how many texture tiles there are per row in the texture
 
+- `setTextureOffset(sf::Vector2u)`  
+takes an [sf::Vector2u] that specifies an offset in the texture, which is the top-left of the tile set.
+
 #### Visual Representation
 - `setSmooth(bool)`  
 sets whether the final rendered tile map should be smoothed or not
 
 - `setColor(bool)`  
 sets the [sf::Color] of all the vertices used for the tiles, which allows you to multiple a colour with the textures or use the colour in a shader
+
+#### Camera
+- `setCameraTargetTile(sf::Vector2f)`  
+sets the tile that the camera is targetting. For example, if the target tile is (3.5, 2.5), then the middle of the tile (3, 2) is where the camera's position will be. Continuing with the example, if the camera is at (0, 0), the middle of the tile (3, 2) would be (0, 0) - the top-left of the tile map is the inverse of this value so, in the example just described, the top-left of the tile map would be (-3.5, -2.5). Another example is if the grid is (20, 10), setting the target tile to (10, 5) would mean that the camera position specifies where in the map should be in the centre of the tile map
+
+- `setSmoothScroll(bool)`  
+sets whether to round the camera position to the view's pixel co-ordinates or the internal render texture's. Smooth scrolling allows pixel scrolling at any sized tile map (similar in concept to video stabilization) but may cause slight unwanted effects on the edges of the map. Without smooth scrolling, the camera positions are locked to texture pixels
 
 ### Update
 - `update(level{, size}, width[, camera])`  
@@ -74,14 +84,26 @@ returns an unsigned int of the current total grid size (number of entire tiles t
 - `getTextureTileSize()`  
 returns an [sf::Vector2u] representing the size of each tile image within the texture
 
+- `getTextureOffset()`  
+returns an [sf::Vector2u] representing the offset - the position in the texture of the top-left - of the tile set
+
 - `getCamera()`  
 returns the [sf::Vector2f] representing the current camera position (map offset). See [`setCamera()`](#update) above for more information
+
+- `getCameraTargetTile()`  
+returns the [sf::Vector2f] representing the current camera target tile. See [`setCameraTargetTile()`](#camera) above for more information
 
 - `getSmooth()`  
 returns a bool representing whether the final rendered tile map image is smoothed or not
 
 - `getColor()`  
 returns the [sf::Color] that is used to draw the tiles. This multiplies the colour with the texture
+
+- `getLevelPositionAtCoord(sf::Vector2f)`  
+returns an [sf::Vector2i] representing the level position at the specified co-ordinate. This takes into account all transformations
+
+- `getTileAtCoord(sf::Vector2f)`  
+returns an unsigned long int representing the tile value at the specified co-ordinate. This takes into account all transformations
 
 # Simple Example
 ```c++
@@ -155,4 +177,4 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::Vector2u]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
 
-<sub>(Tile Map v1.0)</sub>
+<sub>(Tile Map v1.1)</sub>
