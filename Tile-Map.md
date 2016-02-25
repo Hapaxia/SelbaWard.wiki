@@ -105,6 +105,9 @@ returns an [sf::Vector2i] representing the level position at the specified co-or
 - `getTileAtCoord(sf::Vector2f)`  
 returns an unsigned long int representing the tile value at the specified co-ordinate. This takes into account all transformations
 
+- `getCoordAtLevelGridPosition(sf::Vector2f levelGridPosition)`  
+returns an [sf::Vector2f] representing the final (transformed) co-ordinate of the specified part of the specified level tile. e.g. (10.5, 3.0) = top-centre of level grid tile at position (10, 3)
+
 # Simple Example
 ```c++
 #include <SFML/Graphics.hpp>
@@ -174,7 +177,8 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::RenderTexture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderTexture.php
 [sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
 [sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
+[sf::Vector2i]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Vector2u]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
 
-<sub>(Tile Map v1.1)</sub>
+<sub>(Tile Map v1.2)</sub>
