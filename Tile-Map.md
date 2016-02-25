@@ -15,7 +15,7 @@ creates a Tile Map
 
 ## Drawing
 This class inherits from [sf::Drawable] so it is drawn in the same way as all SFML drawables:  
-`window.draw(consoleScreen);`  
+`window.draw(tileMap);`  
 where **window** is an [sf::RenderWindow].
 
 ## Transformations
