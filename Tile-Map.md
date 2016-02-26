@@ -5,7 +5,7 @@ To use Tile Map, a tileset texture and some level data are required. Tile Map au
 
 The level data is a collection of values (some type of integer) that specifies which tile image to use in that cell.
 
-If the camera is moved to a position that shows past the extremes of the level data, the tiles that are outside of the level data's range default to a tile position of zero. For this reason, you should be aware of the first tile in your tileset texture
+If the camera is moved to a position that shows past the extremes of the level data, the tiles that are outside of the level data's range default to a tile position of zero. For this reason, you should be aware of the first tile in your tileset texture. However, you can change this default to use any tile for when there is no level data for that tile.
 
 # Usage
 
@@ -31,6 +31,9 @@ takes an [sf::Vector2f] that represents the size of the final rendered tile map 
 
 - `setGridSize(sf::Vector2u)`  
 takes an [sf::Vector2u] that represents the size of the grid used. This represents the number of entire cells that can fit inside the final tile map
+
+- `setOutOfBoundsTile(unsigned long int)`  
+takes an unsigned long int that represents the number of the tile in the texture to display when there is no level data available for that tile, such as past the edge bounds of the map.
 
 #### Texture
 - `setTexture(sf::Texture)`  
@@ -108,6 +111,9 @@ returns an unsigned long int representing the tile value at the specified co-ord
 - `getCoordAtLevelGridPosition(sf::Vector2f levelGridPosition)`  
 returns an [sf::Vector2f] representing the final (transformed) co-ordinate of the specified part of the specified level tile. e.g. (10.5, 3.0) = top-centre of level grid tile at position (10, 3)
 
+- `getTileSize()`  
+returns an [sf::Vector2f] representing the display size of a tile (before transformations)
+
 # Simple Example
 ```c++
 #include <SFML/Graphics.hpp>
@@ -181,4 +187,4 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::Vector2u]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
 
-<sub>(Tile Map v1.2)</sub>
+<sub>(Tile Map v1.3)</sub>
