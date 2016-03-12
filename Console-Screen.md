@@ -1,10 +1,10 @@
 # Introduction
 A class to draw a console screen.
-The object can be used in a similar fashion to console programming. e.g. moving a cursor around, changing foreground and background colours, "printing" strings, scrolling, and accessing colours and cell values (the 'character' at that position) separately.
+The object can be used in a similar fashion to console programming. e.g. moving a cursor around, changing foreground and background colours, "printing" strings, "stretching" cells to allow double-height cells, scrolling, and accessing colours and cell values (the 'character' at that position) separately, as well as inverting, flipping and darkening cells using simple cell attributes
 
 This class is a particularly complex one so this page may grow if more information is required, especially as the class grows (more features are coming!)
 
-The class has now been updated to version 1.2. For an overview of the changes to the object, read [its change log][changelog]
+The class has now been updated to version 1.3. For an overview of the changes to the object, read [its change log][changelog]
 
 # Usage
 
@@ -34,6 +34,10 @@ It stores a cursor (position and colour) as well as foreground and background co
 Version 1.2 brings copying/pasting abilites to Console Screen. The entire screen's content can be copied into a buffer. A specified rectangular region (selection) can be copied into a buffer instead of the entire screen. These buffers can be retrieved and "pasted" with an offset (from the top-left corner). Multiple different buffers can be stored, manipulated and removed.
 
 Also with version 1.2 comes "painting". Painting works like a highlighter - drawing colour over cells without affecting the actual values (characters etc.).
+
+Version 1.3 brings "stretch" abilities. This allows cells to be either unstretched or half of a double-height cell. New printing methods (printStretchedAt) allow printing both halves of a double-height cell together
+
+Also with version 1.3 comes "cell attributes". These are "flags"/switches/booleans that can be switched on or off (or be true or false). Available attributes are: inverse, bright, flip x, and flip y. These affect how the cell is displayed and each cell can have its own set of attributes, independent of other cells
 
 Console Screen also provides convenient methods of scrolling the cells. That is, moving them all in the same direction. All four axis directions are available and can be scrolled any number of times. Console Screen can also automatically "wrap" the contents of the cells scrolled out of range to appear on the opposite side instead of just clearing them.
 
@@ -135,6 +139,17 @@ sets the current cursor colour (the cursor is shown in this colour regardless of
 - `setColors(color, backgroundColor [, cursorColor])`  
 sets the current colours of the main colour (foreground colour/colour of the texture), the background colour, and (optionally) the cursor colour
 
+### Current Stretch
+- `setStretch(stretch)`  
+sets the current stretch. This value is an enum class of type ConsoleScreen::Stretch and can be any of three values (None, Top, Bottom) that describe how this cell is stretched
+
+### Current Attributes
+- `setAttributes(attributes)`  
+sets all attributes to match the passed attributes parameter, which is of type ConsoleScreen::CellAttributes and contains all of the boolean attributes for a cell
+
+- `setAttribute(bool, attribute)`  
+sets the single attribute specified by **attribute** to the value of the bool. **attribute** is an enum class of type ConsoleScreen::Attribute, which specifies which attribute you wish to set. Valid values are: Inverse, Bright, FlipX, FlipY
+
 ### Cursor
 If "distance" is provided, the cursor is moved that many times, otherwise it is only moved by one cell.  
 If "tabSize" is provided, the cursor is moved based on tabs of that size, otherwise it will assume the default tab size (4)
@@ -205,14 +220,30 @@ The parameters of type "Color" can be either a direct [sf::Color] or a colour ID
 - `printAt(sf::Vector2u location, std::string string, Color color, Color backgroundColor)`  
 prints the char or string starting from the specified location using the specified colours. The default values for Color - if omitted - is ConsoleScreen::Color::Ignore, which prints without altering the colours of the cells that are printed to. Does not affect the cursor
 
+### Stretched (Directly)
+The location parameter is a [sf::Vector2u] representing the cell to print into (char) or starting cell (string).  
+The parameters of type "Color" can be either a direct [sf::Color] or a colour ID (see Colour section above).
+Printing stretched automatically prints the top and bottom part of the double-height cell together.
+
+- `printStretchedAt(sf::Vector2u location, char character, Stretch stretch, Color color, Color backgroundColor)`  
+- `printStretchedAt(sf::Vector2u location, std::string string, Stretch stretch, Color color, Color backgroundColor)`  
+prints the char or string starting from the specified location using the specified colours (see printAt for more information). If stretch is Stretch::None, nothing is printed. If stretch is Stretch::Top (or omitted), it prints the top line of the double-height printing on the line of the starting cell and the bottom line on the line below. If stretch is Stretch::Bottom, it prints the bottom line of the printing on the line of the starting cell and the top line on the line above. Note: color and backgroundColor types cannot be mixed here - both must be palette ID/command or both must be [sf::Color]s
+
 ### Painting
 
 #### Directly
-The location parameter is a [sf::Vector2u] representing the cell from which to begin paiting.  
+The location parameter is a [sf::Vector2u] representing the cell from which to begin painting.  
 The parameters of type "Color" can be either a direct [sf::Color] or a colour ID (see Colour section above)
 
 - `paintAt(sf::Vector2u location, unsigned int length, Color color, Color backgroundColor)`  
 paints **length** number of cells starting from the specified location using the specified colours. The default value for **color** - if omitted - is ConsoleScreen::Color::Current, which paints using the current colour. The default value for **backgroundColor** - if omitted - is ConsoleScreen::Color::Ignore, which paints without altering the colours of the cells that are painted to. Does not affect the cursor
+
+#### Attributes (Directly)
+The location parameter is a [sf::Vector2u] representing the cell from which to begin painting.  
+The attribute parameter is of type ConsoleScreen::Attribute and can be any valid attribute type: Inverse, Bright, FlipX, FlipY
+
+- `paintAt(sf::Vector2u location, unsigned int length, bool attributeValue, Attribute attribute)`  
+paints **length** number of cells starting from the specified location using the specified **attribute** of value **attributeValue**. The default value for **attribute** - if omitted - is ConsoleScreen::Attribute::Inverse, which paints the Inverse attribute. Does not affect the cursor
 
 ### Cells
 The location parameter is a [sf::Vector2u] representing the cell to modify.  
@@ -235,6 +266,15 @@ sets the cell's background colour at the location
 
 - `setColorsAt(sf::Vector2u location, Color color, Color backgroundColor)`  
 sets both of the cell's colours at the location
+
+- `setStretchAt(sf::Vector2u location, Stretch stretch)`  
+sets the cell's stretch value at the location
+
+- `setAttributesAt(sf::Vector2u location, CellAttributes attributes)`  
+sets the cell's attributes at the location
+
+- `setAttributeAt(sf::Vector2u location, bool attributeValue, Attribute attribute)`  
+sets the cell's single attributes at the location. The attribute affect is selected with **attribute**
 
 ### Buffers
 Buffers (or "clipboards") store rectangular regions of cells - up to the entire screen size (mode), which is the default if the rectangular region is not specified. They can be used to copy small parts of text or even capture a screenshot!
@@ -354,6 +394,15 @@ changes the colour of the cell at index
 - `poke(unsigned int index, sf::Color color, sf::Color backgroundColor)`  
 changes the colours (main/foreground colour and background colour) of the cell at index
 
+- `poke(unsigned int index, Stretch stretch)`  
+changes the stretch of the cell at index
+
+- `poke(unsigned int index, CellAttributes attributes)`  
+changes the attributes of the cell at index
+
+- `poke(unsigned int index, bool attributeValue, Attributes attribute)`  
+changes the single attribute of the cell at index. The attribute is selected with **attribute**
+
 ## Information
 ### Setup
 - `getMode()`  
@@ -404,6 +453,17 @@ returns an [sf::Color] of the current background colour
 - `getCursorColor()`  
 returns an [sf::Color] of the current cursor colour
 
+### Current Stretch
+- `getStretch()`  
+returns a type ConsoleScreen::Stretch of the current stretch value
+
+### Current Attributes
+- `getAttributes()`  
+returns a type ConsoleScreen::CellAttributes of the current attributes
+
+- `getAttribute(Attribute attribute)`  
+returns a bool of the current stated of the attribute selected with **attribute**
+
 ### Cursor
 - `getCursor()`  
 returns an [sf::Vector2f] of the current cursor position
@@ -429,8 +489,14 @@ returns an [sf::Color] of the cell's colour at the specified location ([sf::Vect
 - `getBackgroundColorAt(location)`  
 returns an [sf::Color] of the cell's background colour at the specified location ([sf::Vector2u])
 
-- `getCell(location)`  
+- `getCellAt(location)`  
 returns the entire cell (of type ConsoleScreen::Cell - see setCell()) that is at the specified location ([sf::Vector2u])
+
+- `getAttributesAt(location)`  
+returns the entire cell's attributes (of type ConsoleScreen::CellAttributes - see setAttributes()) that is at the specified location ([sf::Vector2u])
+
+- `getAttributeAt(location, Attribute attribute)`  
+returns a bool of the cell's selected attribute - selected with **attribute**value - that is at the specified location ([sf::Vector2u])
 
 ### Direct Manipulation
 - `peek(unsigned int index)`  
@@ -507,4 +573,4 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::IntRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 
-<sub>(ConsoleScreen v1.2)</sub>
+<sub>(ConsoleScreen v1.3)</sub>
