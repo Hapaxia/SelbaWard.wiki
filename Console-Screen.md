@@ -1,10 +1,10 @@
 # Introduction
 A class to draw a console screen.
-The object can be used in a similar fashion to console programming. e.g. moving a cursor around, changing foreground and background colours, "printing" strings, "stretching" cells to allow double-height cells, scrolling, and accessing colours and cell values (the 'character' at that position) separately, as well as inverting, flipping and darkening cells using simple cell attributes
+The object can be used in a similar fashion to console programming. e.g. moving a cursor around, changing foreground and background colours, "printing" and "reading" strings, "stretching" cells to allow double-height cells, scrolling, and accessing colours and cell values (the 'character' at that position) separately, as well as inverting, flipping and darkening cells using simple cell attributes
 
-This class is a particularly complex one so this page may grow if more information is required, especially as the class grows (more features are coming!)
+This class is a particularly complex one so this page will grow as more information is required, especially as the class grows (more features do get added!)
 
-The class has now been updated to version 1.3. For an overview of the changes to the object, read [its change log][changelog]
+The class has now been updated to version 1.4. For an overview of the changes to the object, read [its change log][changelog]
 
 # Usage
 
@@ -38,6 +38,12 @@ Also with version 1.2 comes "painting". Painting works like a highlighter - draw
 Version 1.3 brings "stretch" abilities. This allows cells to be either unstretched or half of a double-height cell. New printing methods (printStretchedAt) allow printing both halves of a double-height cell together
 
 Also with version 1.3 comes "cell attributes". These are "flags"/switches/booleans that can be switched on or off (or be true or false). Available attributes are: inverse, bright, flip x, and flip y. These affect how the cell is displayed and each cell can have its own set of attributes, independent of other cells
+
+Version 1.4 brings "character mapping". This allows certain characters to be automatically converted to chosen cell values. No longer is the entire ASCII set required; only the characters you use can be included in the texture
+
+Also with version 1.4 comes "reading", which is the act of retrieving a string from consecutive cells's values. Reading can also "unmap" cell values to their mapped characters
+
+Also added to version 1.4 is the ability to specify a texture offset, which allows a sub-texture to be used (or any texture that no longer is required to be at the top-left of the texture)
 
 Console Screen also provides convenient methods of scrolling the cells. That is, moving them all in the same direction. All four axis directions are available and can be scrolled any number of times. Console Screen can also automatically "wrap" the contents of the cells scrolled out of range to appear on the opposite side instead of just clearing them.
 
@@ -76,11 +82,15 @@ contrasts the opposite colour (see above). Main colour is always contrasted afte
 takes an [sf::Vector2u] that represents the mode, which is the number of cells used to fit the screen. The mode can be provided in the constructor (see above in declaration) but can also be used here to change the mode at any time  
 Note: this method has been renamed from v1.0 to v1.1 (was **create()**)
 
+### Texture Setup
 - `setTexture(sf::Texture)`  
 takes an [sf::Texture] and stores a pointer to it. This means that the texture should exist (at its current memory position) as long as Console Screen requires it. This texture can be changed whenever you like and should be reset if the current texture is moved in memory. You can also use this method to nullify the texture by omitting the parameter
 
 - `setTextureTileSize(sf::Vector2u)`  
 takes an [sf::Vector2u] that specifies the size of each tile (the section of texture to be shown in each cell)
+
+- `setTextureOffset(sf::Vector2u)`  
+takes an [sf::Vector2u] that specifies the offset to use inside the texture for that actual texture rectangles
 
 - `setNumberOfTextureTilesPerRow(unsigned int)`  
 takes an unsigned int that informs Console Screen how many texture tiles there are per row in the texture
@@ -202,11 +212,11 @@ sets the value of the cursor. This is the tile/character that is the cursor's vi
 ### Printing
 
 #### Using The Cursor
-Cursor is moved the cell directly after (to the right) of the final cell that is printed.  
+Cursor is moved to the cell directly after (to the right) of the final cell that is printed.  
 Colour IDs can be used to alter the colours using the colour palette or colour commands. The default state for these IDs are `ConsoleScreen::Color::Current`, which means that printing uses the current colours
 
 - `print(char, colorId, backgroundColorId)`  
-`print(std::string, colorId, backgroundColorId)`  
+- `print(std::string, colorId, backgroundColorId)`  
 prints the char or the entire string, starting from the cursor position. If the right-hand side of the screen is reached, printing will continue from the beginning of the next row down
 
 - `printLine(std::string, bool overwriteColor, bool overwriteBackgroundColor)`  
@@ -244,6 +254,34 @@ The attribute parameter is of type ConsoleScreen::Attribute and can be any valid
 
 - `paintAt(sf::Vector2u location, unsigned int length, bool attributeValue, Attribute attribute)`  
 paints **length** number of cells starting from the specified location using the specified **attribute** of value **attributeValue**. The default value for **attribute** - if omitted - is ConsoleScreen::Attribute::Inverse, which paints the Inverse attribute. Does not affect the cursor
+
+### Reading
+
+#### Using The Cursor
+Cursor is moved the cell directly after (to the right) of the final cell that is read
+
+- `read(unsigned int length, bool unmapCharacters)`  
+reads a string of the specified length, starting from the cursor position. If the right-hand side of the screen is reached, reading will continue from the beginning of the next row down. If **unmapCharacters** is true, the cell's value is attempted to be converted to its mapped character, if it exists, otherwise uses the actual value of the cell. If it is false, it only uses the actual value of the cell. If it is omitted, it is taken as true. If **length** is omitted, a length of 1 is used
+
+#### Directly
+The location parameter is a [sf::Vector2u] representing the starting cell to begin reading from
+
+- `readAt(sf::Vector2u location, unsigned int length, bool unmapCharacters)`  
+reads a string of the specified length, starting from the specified location. See read() above for information about unmapCharacters. Does not affect the cursor
+
+### Character Mapping
+
+- `setMappedCharacter(character, value)`  
+sets the mapping for the specified character to be replaced by the specified cell value when printing. Reading can "unmap", which is finding the character that is mapped to that cell value
+
+- `setMappedCharacters(characters, initialValue)`  
+sets the mapping for the characters in the specified string (**characters**) to be replaced by a cell value when printing. The cell value is the specified initial value for the first character and increased by one for each following character in the string. Reading can "unmap", which is finding the character that is mapped to that cell value
+
+- `removeMappedCharacter(character)`  
+removes the mapping for the specified character, if one exists
+
+- `removeMappedCharacters(characters)`  
+removes the mapping for all of the characters in the specified string (**characters**), if each exists
 
 ### Cells
 The location parameter is a [sf::Vector2u] representing the cell to modify.  
@@ -411,17 +449,12 @@ returns an [sf::Vector2u] of the current mode (number of cells in each dimension
 - `getNumberOfCells()`  
 returns an unsigned int of the total number of cells. This is equivalent to getMode().x * getMode().y
 
+### Texture Setup
 - `getNumberOfTilesInTexture2d()`  
 returns an [sf::Vector2u] of the number of tiles that are usable in the texture (within the specified "numberOfTextureTilesPerRow" and within the height of the texture)
 
 - `getNumberOfTilesInTexture()`  
 returns an unsigned int of the total number of usable tiles in the texture. This is equivalent to getNumberOfTilesInTexture2d().x * getNumberOfTilesInTexture2d().y
-
-- `getPaletteColor(colorId)`  
-returns the [sf::Color] that is store in the palette at colour index specified by colorId (must be an available palette colour index and commands are not allowed)
-
-- `getPaletteSize()`  
-returns an unsigned int that represents the size of the palette - the number of colours in the palette
 
 ### Switches
 A bool is returns representing if that switch is set to true
@@ -467,6 +500,13 @@ returns a bool of the current stated of the attribute selected with **attribute*
 ### Cursor
 - `getCursor()`  
 returns an [sf::Vector2f] of the current cursor position
+
+### Character Mapping
+- `getIsMappedCharacter(character)`  
+returns a bool representing if the specified character currently has a mapping associated with it
+
+- `getMappedCharacter(character)`  
+returns an unsigned int representing the cell value to which the specified character is mapped
 
 ### Palette
 - `getPaletteColor(colorId)`  
@@ -573,4 +613,4 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::IntRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 
-<sub>(ConsoleScreen v1.3)</sub>
+<sub>(ConsoleScreen v1.4)</sub>
