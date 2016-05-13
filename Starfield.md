@@ -1,5 +1,6 @@
 # Introduction
-A class to draw a simple starfield.  
+A class to draw a simple parallax starfield.
+
 Starfield creates a multitude of random pixel stars within a specified sized rectangle. The "view" of these stars can be "moved" by any 2D vector. The stars, which have different alphas depending on the depth/distance, are moved at a speed relative to this distance.  
 The starfield can be moved infinitely and the stars will continuously (but randomly) wrap. Note that this means as soon as the stars leave the field, they won't arrive back in the same formation.
 
