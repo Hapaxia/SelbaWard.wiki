@@ -74,7 +74,9 @@ int main()
 }
 ```
 The code above displays a playing card (with an SFML design) spinning horizontally (around its y axis):  
-![Simple Example](http://i.imgur.com/A4869Z3.png)  
+[![Simple Example](http://i.imgur.com/SFhCmJg.png)](https://www.youtube.com/watch?v=0uonyv72Gr8)  
+(Click the image to view a video of this code in action)
+
 Note: the texture for this example are available, along with more examples, in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples), although you can use your own images.
 
 
