@@ -15,7 +15,7 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 - [[Pie Chart|Pie-Chart]]
 - [[Progress Bar|Progress-Bar]]
 - [[Ring|Ring]]
-- Spinning Card
+- [[Spinning Card|Spinning-Card]]
 - [[Spline|Spline]]
 - [[Sprite 3D|Sprite-3D]]
 - [[Starfield|Starfield]]
