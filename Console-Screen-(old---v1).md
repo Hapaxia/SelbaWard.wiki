@@ -4,15 +4,15 @@ The object can be used in a similar fashion to console programming. e.g. moving 
 
 This class is a particularly complex one so this page will grow as more information is required, especially as the class grows (more features do get added!)
 
-The class has now been updated to version 1.4. For an overview of the changes to the object, read [its change log][changelog]
+The class has now been updated to version 1.5. For an overview of the changes to the object, read [its change log][changelog]
 
 # Usage
 
 ## Declaration
-`sw::ConsoleScreen consoleScreen;`  
+`sw::ConsoleScreenV1 consoleScreen;`  
 creates a Console Screen with the default mode (see below)
 
-`sw::ConsoleScreen consoleScreen(sf::Vector2u);`  
+`sw::ConsoleScreenV1 consoleScreen(sf::Vector2u);`  
 creates a Console Screen with a mode determined by the given [sf::Vector2u]. A mode is the number of cells used to fit the screen
 
 ## Drawing
@@ -59,22 +59,22 @@ An "opposite colour" is the opposite of main and background. Thus, main is the o
 #### Colour ID
 Methods take either a direct [sf::Color] or a colour ID. A colour ID is used to specify a palette colour index or a colour command. Positive (and zero) values are used for colour indices whereas negative values are used for commands.
 
-Colour command enums are in the namespace of "Color" inside the "ConsoleScreen" namespace. e.g. sw::ConsoleScreen::Color::Current.
+Colour command enums are in the namespace of "Color" inside the "ConsoleScreenV1" namespace. e.g. sw::ConsoleScreenV1::Color::Current.
 Since they are standard enums, they can also be used without the "Color" part of the enum but they make less sense without it.
 
 #### Commands
 The commands are listed here along with their numerical values in brackets, which are possible to be used directly.
 
-- `ConsoleScreen::Color::Current` (-1)  
+- `ConsoleScreenV1::Color::Current` (-1)  
 uses the colour that is currently stored in current colours. If this command is used for a main (foreground) colour, it uses the current main colour. Conversely, if this command is used for a background colour, it uses the current background colour. However, if this command is used for the cursor colour, it uses the main colour
 
-- `ConsoleScreen::Color::Ignore` (-2)  
+- `ConsoleScreenV1::Color::Ignore` (-2)  
 leaves the colour at the cell unchanged. If no cell is required for the method (e.g. setColor), it still changes nothing. If this is used for clear, the current background colour is used
 
-- `ConsoleScreen::Color::Invert` (-3)  
+- `ConsoleScreenV1::Color::Invert` (-3)  
 inverts the opposite colour (see above). If used for setting the cursor colour, it inverts the current background colour. Main colour is always inverted after background colour is decided. If used for clear, it inverts the current main colour. "Invert" means a direct inversion of the colour's channels. e.g. (200, 150, 1) inverted is (55, 105, 254)
 
-- `ConsoleScreen::Color::Contrast` (-4)  
+- `ConsoleScreenV1::Color::Contrast` (-4)  
 contrasts the opposite colour (see above). Main colour is always contrasted after background colour is decided. If used for clear, it contrasts the current main colour
 
 ### Setup
@@ -117,6 +117,12 @@ scrolls the screen upwards once if the cursor runs out of cells while printing o
 - `setWrapOnManualScroll(bool)`  
 wraps the contents to the opposite side when scrolling manually
 
+- `setInvertCursor(bool)`  
+instructs the cell in which the cursor resides to swap its main and background colours
+
+- `setUseCursorColor(bool)`  
+displays the cursor using its own colour otherwise it uses the colour from the cell in which it resides
+
 ### Visual Representation
 - `update()`  
 updates the visual representation of the Console Screen from its current state. Not required if Update Automatically switch is enabled (see above)
@@ -151,14 +157,14 @@ sets the current colours of the main colour (foreground colour/colour of the tex
 
 ### Current Stretch
 - `setStretch(stretch)`  
-sets the current stretch. This value is an enum class of type ConsoleScreen::Stretch and can be any of three values (None, Top, Bottom) that describe how this cell is stretched
+sets the current stretch. This value is an enum class of type ConsoleScreenV1::Stretch and can be any of three values (None, Top, Bottom) that describe how this cell is stretched
 
 ### Current Attributes
 - `setAttributes(attributes)`  
-sets all attributes to match the passed attributes parameter, which is of type ConsoleScreen::CellAttributes and contains all of the boolean attributes for a cell
+sets all attributes to match the passed attributes parameter, which is of type ConsoleScreenV1::CellAttributes and contains all of the boolean attributes for a cell
 
 - `setAttribute(bool, attribute)`  
-sets the single attribute specified by **attribute** to the value of the bool. **attribute** is an enum class of type ConsoleScreen::Attribute, which specifies which attribute you wish to set. Valid values are: Inverse, Bright, FlipX, FlipY
+sets the single attribute specified by **attribute** to the value of the bool. **attribute** is an enum class of type ConsoleScreenV1::Attribute, which specifies which attribute you wish to set. Valid values are: Inverse, Bright, FlipX, FlipY
 
 ### Cursor
 If "distance" is provided, the cursor is moved that many times, otherwise it is only moved by one cell.  
@@ -207,13 +213,16 @@ moves the cursor by the amount in offset. The offset parameter is of type [sf::V
 moves the cursor to the exact location specified. The location parameter is of type [sf::Vector2u]
 
 - `setCursor(unsigned int cellValue)`  
-sets the value of the cursor. This is the tile/character that is the cursor's visual representation
+sets the value of the cursor. This is the tile/character that is the cursor's visual representation. A negative value (-1) allows all the cursor features to be used without actually drawing any tile
+
+- `setCursor(char, bool)`  
+sets the value of the cursor to match the passed char. If the bool is true, the character is also mapped
 
 ### Printing
 
 #### Using The Cursor
 Cursor is moved to the cell directly after (to the right) of the final cell that is printed.  
-Colour IDs can be used to alter the colours using the colour palette or colour commands. The default state for these IDs are `ConsoleScreen::Color::Current`, which means that printing uses the current colours
+Colour IDs can be used to alter the colours using the colour palette or colour commands. The default state for these IDs are `ConsoleScreenV1::Color::Current`, which means that printing uses the current colours
 
 - `print(char, colorId, backgroundColorId)`  
 - `print(std::string, colorId, backgroundColorId)`  
@@ -228,7 +237,7 @@ The parameters of type "Color" can be either a direct [sf::Color] or a colour ID
 
 - `printAt(sf::Vector2u location, char character, Color color, Color backgroundColor)`  
 - `printAt(sf::Vector2u location, std::string string, Color color, Color backgroundColor)`  
-prints the char or string starting from the specified location using the specified colours. The default values for Color - if omitted - is ConsoleScreen::Color::Ignore, which prints without altering the colours of the cells that are printed to. Does not affect the cursor
+prints the char or string starting from the specified location using the specified colours. The default values for Color - if omitted - is ConsoleScreenV1::Color::Ignore, which prints without altering the colours of the cells that are printed to. Does not affect the cursor
 
 ### Stretched (Directly)
 The location parameter is a [sf::Vector2u] representing the cell to print into (char) or starting cell (string).  
@@ -246,14 +255,14 @@ The location parameter is a [sf::Vector2u] representing the cell from which to b
 The parameters of type "Color" can be either a direct [sf::Color] or a colour ID (see Colour section above)
 
 - `paintAt(sf::Vector2u location, unsigned int length, Color color, Color backgroundColor)`  
-paints **length** number of cells starting from the specified location using the specified colours. The default value for **color** - if omitted - is ConsoleScreen::Color::Current, which paints using the current colour. The default value for **backgroundColor** - if omitted - is ConsoleScreen::Color::Ignore, which paints without altering the colours of the cells that are painted to. Does not affect the cursor
+paints **length** number of cells starting from the specified location using the specified colours. The default value for **color** - if omitted - is ConsoleScreenV1::Color::Current, which paints using the current colour. The default value for **backgroundColor** - if omitted - is ConsoleScreenV1::Color::Ignore, which paints without altering the colours of the cells that are painted to. Does not affect the cursor
 
 #### Attributes (Directly)
 The location parameter is a [sf::Vector2u] representing the cell from which to begin painting.  
-The attribute parameter is of type ConsoleScreen::Attribute and can be any valid attribute type: Inverse, Bright, FlipX, FlipY
+The attribute parameter is of type ConsoleScreenV1::Attribute and can be any valid attribute type: Inverse, Bright, FlipX, FlipY
 
 - `paintAt(sf::Vector2u location, unsigned int length, bool attributeValue, Attribute attribute)`  
-paints **length** number of cells starting from the specified location using the specified **attribute** of value **attributeValue**. The default value for **attribute** - if omitted - is ConsoleScreen::Attribute::Inverse, which paints the Inverse attribute. Does not affect the cursor
+paints **length** number of cells starting from the specified location using the specified **attribute** of value **attributeValue**. The default value for **attribute** - if omitted - is ConsoleScreenV1::Attribute::Inverse, which paints the Inverse attribute. Does not affect the cursor
 
 ### Reading
 
@@ -291,7 +300,7 @@ The parameters of type "Color" can be either a direct [sf::Color] or a colour ID
 clears the cell (sets its value to zero, sets its colours to the current colours) at the given cell location
 
 - `setCellAt(sf::Vector2u location, Cell cell)`  
-sets the cell at the location to the provided cell (of type ConsoleScreen::Cell). This cell contains all of the information for a single cell
+sets the cell at the location to the provided cell (of type ConsoleScreenV1::Cell). This cell contains all of the information for a single cell
 
 - `setValueAt(sf::Vector2u location, unsigned int value)`  
 sets the cell's value at the location to the provided unsigned int value
@@ -371,49 +380,49 @@ sets the palette to contain "size" number of colours
 removes the palette colour specified by colorId (must be an available palette colour index and commands are not allowed)
 
 #### Available Palette Enum Values
-- `ConsoleScreen::Palette::Default`  
+- `ConsoleScreenV1::Palette::Default`  
 A basic 16-colour palette
 
-- `ConsoleScreen::Palette::Colors2BlackWhite`  
+- `ConsoleScreenV1::Palette::Colors2BlackWhite`  
 A 2-colour palette: first colour is black; second colour is white
 
-- `ConsoleScreen::Palette::Colors2WhiteBlack`  
+- `ConsoleScreenV1::Palette::Colors2WhiteBlack`  
 A 2-colour palette: first colour is white; second colour is black
 
-- `ConsoleScreen::Palette::Colors16Greenscale`  
+- `ConsoleScreenV1::Palette::Colors16Greenscale`  
 A 16-colour palette: 16 shades of green from full black (0, 0, 0) to full green (0, 255, 0)
 
-- `ConsoleScreen::Palette::Colors16Grayscale`  
+- `ConsoleScreenV1::Palette::Colors16Grayscale`  
 A 16-colour palette: 16 shades of grey from full black (0, 0, 0) to full white (255, 255, 255)
 
-- `ConsoleScreen::Palette::Colors16Sepia`  
+- `ConsoleScreenV1::Palette::Colors16Sepia`  
 A 16-colour palette: 16 shades of sepia starting from full black (0, 0, 0), passing through sepia tones to almost white
 
-- `ConsoleScreen::Palette::Colors16Cga`  
+- `ConsoleScreenV1::Palette::Colors16Cga`  
 A 16-colour palette based on the CGA display palette
 
-- `ConsoleScreen::Palette::Colors16CgaNonIbm`  
+- `ConsoleScreenV1::Palette::Colors16CgaNonIbm`  
 A 16-colour palette based on the earlier, non-IBM compatible CGA display palette (identical to Colors16ZxSpectrum below)
 
-- `ConsoleScreen::Palette::Colors16Windows`  
+- `ConsoleScreenV1::Palette::Colors16Windows`  
 A 16-colour palette based on Windows' default 16-colour palette
 
-- `ConsoleScreen::Palette::Colors16Mac`  
+- `ConsoleScreenV1::Palette::Colors16Mac`  
 A 16-colour palette based on Mac's default 16-colour palette
 
-- `ConsoleScreen::Palette::Colors16ZxSpectrum`  
+- `ConsoleScreenV1::Palette::Colors16ZxSpectrum`  
 A 16-colour palette based on the ZX Spectrum's palette
 
-- `ConsoleScreen::Palette::Colors216Web`  
+- `ConsoleScreenV1::Palette::Colors216Web`  
 A 216-colour palette of so-called "web-safe" colours
 
-- `ConsoleScreen::Palette::Colors256Greenscale`  
+- `ConsoleScreenV1::Palette::Colors256Greenscale`  
 A 256-colour palette: 256 shades of green from full black (0, 0, 0) to full green (0, 255, 0)
 
-- `ConsoleScreen::Palette::Colors256Grayscale`  
+- `ConsoleScreenV1::Palette::Colors256Grayscale`  
 A 256-colour palette: 256 shades of grey from full black (0, 0, 0) to full white (255, 255, 255)
 
-- `ConsoleScreen::Palette::Colors256Sepia`  
+- `ConsoleScreenV1::Palette::Colors256Sepia`  
 A 256-colour palette: 256 shades of sepia starting from full black (0, 0, 0), passing through sepia tones to almost white
 
 ### Direct manipulation
@@ -465,6 +474,8 @@ A bool is returns representing if that switch is set to true
 - `getShowBackground()`  
 - `getScrollAutomatically()`  
 - `getWrapOnManualScroll()`  
+- `getInvertCursor()`  
+- `getUseCursorColor()`  
 
 ### Visual Representation
 - `getSize()`  
@@ -488,11 +499,11 @@ returns an [sf::Color] of the current cursor colour
 
 ### Current Stretch
 - `getStretch()`  
-returns a type ConsoleScreen::Stretch of the current stretch value
+returns a type ConsoleScreenV1::Stretch of the current stretch value
 
 ### Current Attributes
 - `getAttributes()`  
-returns a type ConsoleScreen::CellAttributes of the current attributes
+returns a type ConsoleScreenV1::CellAttributes of the current attributes
 
 - `getAttribute(Attribute attribute)`  
 returns a bool of the current stated of the attribute selected with **attribute**
@@ -530,29 +541,29 @@ returns an [sf::Color] of the cell's colour at the specified location ([sf::Vect
 returns an [sf::Color] of the cell's background colour at the specified location ([sf::Vector2u])
 
 - `getCellAt(location)`  
-returns the entire cell (of type ConsoleScreen::Cell - see setCell()) that is at the specified location ([sf::Vector2u])
+returns the entire cell (of type ConsoleScreenV1::Cell - see setCell()) that is at the specified location ([sf::Vector2u])
 
 - `getAttributesAt(location)`  
-returns the entire cell's attributes (of type ConsoleScreen::CellAttributes - see setAttributes()) that is at the specified location ([sf::Vector2u])
+returns the entire cell's attributes (of type ConsoleScreenV1::CellAttributes - see setAttributes()) that is at the specified location ([sf::Vector2u])
 
 - `getAttributeAt(location, Attribute attribute)`  
 returns a bool of the cell's selected attribute - selected with **attribute**value - that is at the specified location ([sf::Vector2u])
 
 ### Direct Manipulation
 - `peek(unsigned int index)`  
-returns a type `ConsoleScreen::Cell` (the entire cell) from the cell at index
+returns a type `ConsoleScreenV1::Cell` (the entire cell) from the cell at index
 
 # Simple Example
 ```c++
 #include <SFML/Graphics.hpp>
-#include <SelbaWard/ConsoleScreen.hpp>
+#include <SelbaWard/ConsoleScreenOld.hpp>
 int main()
 {
     sf::RenderWindow window(sf::VideoMode(320, 300), "Console Screen simple example");
     sf::Texture consoleScreenTexture;
     if (!consoleScreenTexture.loadFromFile("resources/Windows Console ASCII.png"))
         return EXIT_FAILURE;
-    sw::ConsoleScreen consoleScreen({ 16, 9 });
+    sw::ConsoleScreenV1 consoleScreen({ 16, 9 });
     consoleScreen.setTexture(consoleScreenTexture);
     consoleScreen.setTextureTileSize({ 8, 12 });
     consoleScreen.setNumberOfTextureTilesPerRow(16);
@@ -613,4 +624,4 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::IntRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 
-<sub>(ConsoleScreen v1.4)</sub>
+<sub>(ConsoleScreen v1.5)</sub>
