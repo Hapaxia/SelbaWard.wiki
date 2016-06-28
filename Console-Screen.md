@@ -5,8 +5,6 @@ The object can be used in a similar fashion to console programming. e.g. moving 
 
 This class is now at version 2.0. For an overview of the changes to the object, read [its change log][changelog].
 
-_**Please note that this page is not currently complete.**_
-
 # Usage
 ## Alias
 The class name is ConsoleScreen and exists in the selbaward namespace thus: selbaward::ConsoleScreen.
@@ -157,11 +155,7 @@ Stores a foreground Color and a background Color. Its constructor can take a for
 Stores the attribute flags for a cell. It has a bool for each: inverse, bright, flipX and flipY. Its constructor takes all four bools in order or an attribute mask (built from Affect - see above). If parameters are omitted, the attributes are set to their default values (all false except bright).
 
 - `Cell`  
-Stores the information required for a single cell of the screen.
-
-
-
-
+Stores the information required for a single cell of the screen. Each cell stores a value (an unsigned int that represents the texture tile that is displayed in that cell), a ColorPair (foreground and background colours), a StretchType (the type of stretching that should be applied to this cell) and CellAttributes (the four attribute flags). This is how the information for each cell is stored in Console Screen. Using cell() gives you direct access to the actual Cell stored whereas using peek() returns a copy of that cell. An entire Cell can be "set" (see setCellAt), poked (see poke) or a copy retrieved using getCellAt() or peek(). A Cell is required as a parameter for fill() as this method fills every cell with the cell parameter. A stack cell can be created by passing a Location and a Cell (see addOverAt and addUnderAt).
 
 ### Stream
 The main method of printing and reading with Console Screen is to use the stream design, using the insertion and extraction operators (<< and >>) directly on the Console Screen object itself.
