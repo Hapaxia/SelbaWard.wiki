@@ -77,7 +77,91 @@ Parts (or all) of the screen's contents can be copied into a buffer. Multiple bu
 "Cursor commands" are ways of specifying tasks for the cursor. Tasks include moving left, right, up or down; moving to the beginning of the row below; moving to the next or previous tab space and moving to the beginning or end of the row or entire screen. Cursor commands can also be mapped to a character so that certain characters inside a string can trigger cursor tasks.
 
 ### Types
-_...to be completed..._
+All types are a part of the class (Cs when using the default alias).
+
+#### Enum Classes
+- `Direction`  
+Possible values: Left, Right, Up, Down.  
+Used to specify the direction of MovementControl (see below in Classes/Structs). Used internally by Structs "Left", "Right", "Up" and "Down" so is probably not much use elsewhere.
+
+- `Palette`  
+Possible values: Default, Colors2BlackWhite, Colors2WhiteBlack, Colors16Greenscale, Colors16Grayscale, Colors16Sepia, Colors16Cga, Colors16CgaNonIbm, Colors16Windows, Colors16Mac, Colors16ZxSpectrum, Colors16Html, Colors216Web, Colors256Greenscale, Colors256Grayscale, Colors256Sepia or ColorsRgb.  
+Used to specify which palette to load (see loadPalette).
+
+- `StretchType`  
+Possible values: None, Top, Bottom or Both.  
+Used to specify the stretch value of the cell or the current stretch type value in print properties. If added to a print stream, the current print properties stretch type value is changed to match.
+
+- `CursorCommand`  
+Possible values: None, Newline, Tab, TabReverse, Backspace, Delete, Left, Right, Up, Down, Home, End, HomeLine or EndLine.  
+Used to specify a task to be performed that modifies the print properties location and sometimes the cell contents at that location. If added to a print or read stream, the current properties location is mostly modified based on the specified task. If Backspace or Delete are added to that stream, the cell contents are also affected. These commands can be mapped to a character when printing.
+
+- `PrintType`  
+Possible values: Cursor, Direct or Current.  
+Used to specify a set of print properties. Cursor specifies the cursor printing properties, Direct specifies the direct printing properties and Current specified the currently active print properties.
+
+#### Enums
+Enums are most commonly used in Console Screen to allow a name to be used instead of a value while the value is what is being used underneath. Values shown in brackets are the values given to those names.
+
+- `ColorCommand`  
+Possible values: Unused (-1), Opposite (-2), Invert (-3) or Contrast (-4).  
+Used to specify which colour to use based on information at time of update. "Opposite colour" is the opposite of foreground or background. Opposite takes the opposite colour directly, Invert uses the opposite colour, inverts its RGB values and then finds the closest matching Color in the palette, Contrast set to either fully black or fully white (or the closest matching Color in the palette) to contrast the opposite colour. Unused should not be used for cells. It is only ever used to specify a failure; it is returned from getColorAt and getBackgroundColorAt if the location is out of range and exceptions have been disabled.
+
+- `Direct`  
+Possible values: Begin or End.  
+Used to specify the beginning or the end of a session of direct printing. This can only be used in a print or read stream where it sets the print properties to the direct set if in a session or to the cursor set if not in a session. Note that direct print properties are reset to the default print properties for each session.
+
+- `Affect`  
+Provided values: None (0), Value (1), FgColor (2), BgColor (4), Stretch (8), Inverse (16), Bright (32), FlipX (64), FlipY (128), Print (Value + FgColor + Stretch), Default (Print + BgColor), Attribs (Inverse + Bright + FlipX + FlipY), Paint (FgColor + BgColor), All (255).  
+Used to indicate specific parts of a cell. If modifying the cell, only the parts indicated here will be affected. If getting information (getAttributeAt), only one part should be specified as specifying multiple parts will result in only one being used and the others ignored. Which part used cannot be relied upon as the precedence may change at any time. If added to the print stream, the current print properties' affect mask is modified to match.  
+To specify multiple parts, you can simply "or" the parts together. e.g. to affect value, stretch and inverse: (Affect::Value | Affect::Stretch | Affect::Inverse). The actual value can be anything from 0 (None) to 255 (All).
+
+- `ColorType`  
+Possible values: Foreground, Background.  
+Used to indicate which colour is currently active in print properties. This means that setting print properties' ColorType to Background will mean that any colour changes will modify the background colour (unless the colour change is explicit about which colour type). If added to the print stream, the currently active colour in print properties is modified to match.
+
+#### Classes/Structs
+A "quick class" is a simple class/struct that is designed to be created on-the-fly from its parameter(s) with the main intention of being able to specify the task to perform by its type.
+
+- `Location`  
+alias for [sf::Vector2u] used for specifying a specific cell by column and row. If added to a print or read stream, the current print properties' location is changed to match.
+
+- `Offset`  
+alias for [sf::Vector2i] used for specifying an offset by column and row. If added to a print or read stream, the current print properties' location is offset by this amount.
+
+- `Fg`  
+A quick class to allow the foreground colour to be changed explicitly in the stream. e.g. `<< Fg(10)` changes the foreground colour of the current print properties to palette ID 10. Its constructor takes a Color.
+
+- `Bg`  
+A quick class to allow the background colour to be changed explicitly in the stream. e.g. `<< Bg(1)` changes the background colour of the current print properties to palette ID 10. Its constructor takes a Color.
+
+- `MovementControl`  
+A quick class that is used a base quick class for the directional tasks: Left, Right, Up and Down. Its constructor takes a distance but the direction must be set manually. The directional tasks do this automatically.
+
+- `Left`  
+- `Right`  
+- `Up`  
+- `Down`  
+Quick classes that inherit from the MovementControl quick class and allow movement of the print properties' location by the specified direction. Its constructor takes a distance.
+
+- `Wipe`  
+A quick class that creates a string of spaces of a specified length that is printed. Its constructor takes the length of that string.
+
+- `Color`  
+Stores a "colour ID" which can represent either a palette ID (positive value) or a ColorCommand (negative value). Its constructor takes any number (it's implicitly converted to a long int). The constructor can also take a ColorCommand directly. If no parameters are provided, the colour is set to a palette ID of zero. If added to a print stream, the colour specified by the current print properties ColorType is modified to match.
+
+- `ColorPair`  
+Stores a foreground Color and a background Color. Its constructor can take a foreground Color and a background Color. If parameters are omitted, the background colour is set to a palette ID of zero and the foreground colour is set to a palette ID of one. If added to a print stream, the colours in the current print properties are modified to match.
+
+- `CellAttributes`  
+Stores the attribute flags for a cell. It has a bool for each: inverse, bright, flipX and flipY. Its constructor takes all four bools in order or an attribute mask (built from Affect - see above). If parameters are omitted, the attributes are set to their default values (all false except bright).
+
+- `Cell`  
+Stores the information required for a single cell of the screen.
+
+
+
+
 
 ### Stream
 The main method of printing and reading with Console Screen is to use the stream design, using the insertion and extraction operators (<< and >>) directly on the Console Screen object itself.
