@@ -5,7 +5,7 @@ The object can be used in a similar fashion to console programming. e.g. moving 
 
 This class is now at version 2.0. For an overview of the changes to the object, read [its change log][changelog].
 
-_**Please note that this page is not current complete.**_
+_**Please note that this page is not currently complete.**_
 
 # Usage
 ## Alias
@@ -351,14 +351,55 @@ sets the cell's attributes at the location to match the affect "mask".
 - `setAttributesToAt(sf::Vector2u location, bool attributeValue, Affect)`  
 sets the cell's attributes at the location to the attributeValue provided. The attributes that are affected are selected with Affect.
 
+### Stack Printing
+"Over" cells are drawn over (or in front of) the main cells.  
+"Under" cells are drawn under (or behind) the main cells (but in front of the cells' background rectangles).  
+Note that the background of all stack cells are ignored completely
+
+- `addOverAt(Location, Cell)`  
+adds the specified cell at the specified location to the "over pile".
+
+- `addOverAt(Location, char)`  
+adds a cell at the specified location to the "over pile" with the value based of the specified char, using the current print properties.
+
+- `addOverAt(Location, string)`  
+adds cells starting from the specified location to the "over pile" with value based on each char in the string, using the current print properties.
+
+- `addUnderAt(Location, Cell)`  
+adds the specified cell at the specified location to the "under pile".
+
+- `addUnderAt(Location, char)`  
+adds a cell at the specified location to the "under pile" with the value based of the specified char, using the current print properties.
+
+- `addUnderAt(Location, string)`  
+adds cells starting from the specified location to the "under pile" with value based on each char in the string, using the current print properties.
+
+- `clearOversAt(Location)`  
+removes all cells from the "over pile" that are located at the specified location.
+
+- `clearUndersAt(Location)`  
+removes all cells from the "under pile" that are located at the specified location.
+
+- `clearStackAt(Location)`  
+removes all stack cells that are located at the specified location (both under cells and over cells).
+
+- `clearOvers()`  
+removes the entire "over pile".
+
+- `clearUnders()`  
+removes the entire "under pile".
+
+- `clearStack()`  
+removes all stack cells (both the over pile and the under pile and cleared).
+
 ### Buffers
 Buffers (or "clipboards") store rectangular regions of cells - up to the entire screen size (mode), which is the default if the rectangular region is not specified. They can be used to copy small parts of text or even capture a screenshot!
 
 - `copy(selectionRectangle)`  
-copies the cells in the selection ([sf::IntRect]) to a new buffer. If selectionRectangle is omitted, the entire screen is copied.
+copies the cells in the selection ([sf::IntRect]) to a new buffer. If selectionRectangle is omitted, the entire screen is copied. The index of the new buffer is returned.
 
 - `paste(offset)`  
-pastes the buffer onto the screen offset by the specified offset ([sf::Vector2i]), which can have negative values. If offset is omitted, offset becomes (0, 0), which means that the top-left of the buffer is pasted at the top-left of the screen.
+pastes the buffer onto the screen offset by the specified offset ([sf::Vector2i]), which can have negative values. If offset is omitted, offset becomes (0, 0), which means that the top-left of the buffer is pasted at the top-left of the screen. The index of the new buffer is returned.
 
 - `removeBuffer()`  
 removes the most recently added buffer. See copy() above.
@@ -375,7 +416,17 @@ removes the buffer specified by the buffer **index**.
 - `removeAllBuffers()`  
 removes all stored buffers.
 
-_...to be completed..._
+- `pasteOver(offset)`  
+pastes the buffer offset by the specified offset ([sf::Vector2i]) onto the "over pile" by creating "over cells" for each of the cells in the buffer. If offset is omitted, offset becomes (0, 0).
+
+- `pasteUnder(offset)`  
+pastes the buffer offset by the specified offset ([sf::Vector2i]) onto the "under pile" by creating "under cells" for each of the cells in the buffer. If offset is omitted, offset becomes (0, 0).
+
+- `pasteOver(index, offset)`  
+as pasteOver() above but instead of pasting the most recently added buffer, it pastes from the buffer specified by the buffer **index**. The offset can also be omitted here.
+
+- `pasteUnder(index, offset)`  
+as pasteUnder() above but instead of pasting the most recently added buffer, it pastes from the buffer specified by the buffer **index**. The offset can also be omitted here.
 
 ### Manual Scrolling
 If amount is provided, the screen is scrolled that many times, otherwise it is only scrolled once.
@@ -392,6 +443,322 @@ scrolls the screen right (all cells are moved to the right).
 
 - `scrollLeft(unsigned int amount)`  
 scrolls the screen left (all cells are moved to the left).
+
+### Character Mapping
+#### Mapping to cell values
+- `setMappedCharacter(char character, unsigned int value)`  
+adds the specified character to the character map and maps it to the value specified.
+
+- `setMappedCharacters(string characters, unsigned int initialValue)`  
+adds the specified characters provided in the string to the character map and maps them to the values beginning from **initialValue**.
+
+- `removeMappedCharacter(char character)`  
+removes the specified character from the character map.
+
+- `removeMappedCharacters(string characters)`  
+removes the specified characters provided in the string from the character map.
+
+#### Mapping to cursor commands
+- `setMappedCursorCommandCharacter(char character, CursorCommand cursorCommand)`  
+adds the specified character to the character map that maps to cursor commands and maps it to the cursor command specified.
+
+- `setMappedCursorCommandCharacters(characters, cursorCommands)`  
+adds the specified characters provided in **characters** (a string) to the character map that maps to cursor commands and maps them to the cursor commands specified in **cursorCommands**. Note that cursorCommands is of type **const std::vector<Cs::CursorCommand>&**, a vector of cursor commands.
+
+- removeMappedCursorCommandCharacter(char character)`  
+removes the specified character from the character map that maps to cursor commands.
+
+- removeMappedCursorCommandCharacters(string characters)`  
+removes the specified characters provided in the string from the character map that maps to cursor commands.
+
+### Colour Palette
+Standard palette mode allows specific and customisable palettes. Loading the RGB palette changes to the RGB palette mode. The palette becomes fixed and no longer manipulatable but allows complete and free access to all 24-bit RGB colours. Palette manipulation methods may throw exceptions due to being in RGB mode. To leave RGB mode, you can load different palette.
+
+- `loadPalette(palette)`  
+loads a supplied palette. Replaces any current palette. Sets the palette mode to standard or rgb depending on the palette chosen. The parameter is a strongly-typed enum that allows a choice of available palettes. The list of enum values is below.
+
+- `addColorToPalette(sf::Color)`  
+adds an [sf::Color] to the end of the palette.
+
+- `setPaletteColor(Color, sf::Color color)`  
+sets the palette colour specified by Color (colour commands are not allowed here), to the specified [sf::Color].
+
+- `setPaletteSize(size)`  
+sets the palette to contain "size" number of colours. If the size is greater than the current size, the new colours are created in their default state. i.e. SFML colours default to sf::Color::Black.
+
+- `removePaletteColor(Color)`  
+removes the palette colour specified by Color (colour commands are not allowed here).
+
+#### Available Palette Enum Values
+- `Cs::Palette::Default`  
+A basic 16-colour palette.
+
+- `Cs::Palette::Colors2BlackWhite`  
+A 2-colour palette: first colour is black; second colour is white.
+
+- `Cs::Palette::Colors2WhiteBlack`  
+A 2-colour palette: first colour is white; second colour is black.
+
+- `Cs::Palette::Colors16Greenscale`  
+A 16-colour palette: 16 shades of green from full black (0, 0, 0) to full green (0, 255, 0).
+
+- `Cs::Palette::Colors16Grayscale`  
+A 16-colour palette: 16 shades of grey from full black (0, 0, 0) to full white (255, 255, 255).
+
+- `Cs::Palette::Colors16Sepia`  
+A 16-colour palette: 16 shades of sepia starting from full black (0, 0, 0), passing through sepia tones to almost white.
+
+- `Cs::Palette::Colors16Cga`  
+A 16-colour palette based on the CGA display palette.
+
+- `Cs::Palette::Colors16CgaNonIbm`  
+A 16-colour palette based on the earlier, non-IBM compatible CGA display palette (identical to Colors16ZxSpectrum below).
+
+- `Cs::Palette::Colors16Windows`  
+A 16-colour palette based on Windows' default 16-colour palette.
+
+- `Cs::Palette::Colors16Mac`  
+A 16-colour palette based on Mac's default 16-colour palette.
+
+- `Cs::Palette::Colors16ZxSpectrum`  
+A 16-colour palette based on the ZX Spectrum's palette.
+
+- `Cs::Palette::Colors16Html`  
+A 16-colour palette based on the palette defined [here](https://www.w3.org/TR/REC-html40/types.html#h-6.5).
+
+- `Cs::Palette::Colors216Web`  
+A 216-colour palette of so-called "web-safe" colours.
+
+- `Cs::Palette::Colors256Greenscale`  
+A 256-colour palette: 256 shades of green from full black (0, 0, 0) to full green (0, 255, 0).
+
+- `Cs::Palette::Colors256Grayscale`  
+A 256-colour palette: 256 shades of grey from full black (0, 0, 0) to full white (255, 255, 255).
+
+- `Cs::Palette::Colors256Sepia`  
+A 256-colour palette: 256 shades of sepia starting from full black (0, 0, 0), passing through sepia tones to almost white.
+
+- `Cs::Palette::ColorsRgb`  
+A 24-bit/16,777,216-colour palette: combination of each colour component having 256 steps. Sets RGB palette mode. Colours in the palette are ordered so that the palette ID can be specified like this: RRGGBB in hex e.g. 0x00FF00 for green.
+
+### Direct manipulation
+Similar to cell manipulation above, but takes a cell index rather than a cell location.  
+
+- `poke(unsigned int index, Cell cell)`  
+changes the cell at index to the new cell
+
+- `poke(unsigned int index, unsigned int value)`  
+changes the value of the cell at index
+
+- `poke(unsigned int index, Color color)`  
+changes the colour (palette ID) of the cell at index
+
+- `poke(unsigned int index, Color color, Color backgroundColor)`  
+changes both (foreground and background) the colours (palette IDs) of the cell at index
+
+- `poke(unsigned int index, StretchType stretch)`  
+changes the stretch type of the cell at index
+
+- `poke(unsigned int index, CellAttributes attributes)`  
+changes the attributes of the cell at index
+
+- `poke(unsigned int index, bool attributeValue, Affect attributeMask)`  
+changes multiple attributes of the cell at index to the value specified by attributeValue. The attributes are selected using attributeMask, an "affect mask" (see Affect above). Any non-attributes present in the affect mask will be ignored.
+
+- `cell(unsigned int index)`  
+returns a reference to the actual cell stored in the class at the index specified. Note that modifying directly cannot cause the screen to be updated automatically.
+
+## Information
+### Setup
+- `getMode()`  
+returns an [sf::Vector2u] of the current mode (number of cells in each dimension)
+
+- `getNumberOfCells()`  
+returns an unsigned int of the total number of cells. This is equivalent to getMode().x * getMode().y
+
+### Texture Setup
+- `getNumberOfTilesInTexture2d()`  
+returns an [sf::Vector2u] of the number of tiles that are usable in the texture (within the specified "numberOfTextureTilesPerRow" and within the height of the texture)
+
+- `getNumberOfTilesInTexture()`  
+returns an unsigned int of the total number of usable tiles in the texture. This is equivalent to getNumberOfTilesInTexture2d().x * getNumberOfTilesInTexture2d().y
+
+### Switches
+A bool is returns representing if that switch is set to true
+
+- `getThrowExceptions()`  
+- `getUpdateAutomatically()`  
+- `getShowCursor()`  
+- `getShowBackground()`  
+- `getScrollAutomatically()`  
+- `getWrapOnManualScroll()`  
+- `getInvertCursor()`  
+- `getUseCursorColor()`  
+- `getAddNewColorToPalette()`
+
+### Visual Representation
+- `getSize()`  
+returns an [sf::Vector2f] of the size of the Console Screen (see setSize above)
+
+- `getLocalBounds()`  
+returns an [sf::FloatRect][sf::Rect] that contains the Console Screen _before_ any SFML transformations
+
+- `getGlobalBounds()`  
+returns an [sf::FloatRect][sf::Rect] that contains the Console Screen _after_ any SFML transformations
+
+### Print Properties
+The PrintType parameter, which can be omitted, for each of the print properties method specifies from which set of print properties the information is retrieved.  
+Possible PrintType values are:  
+- `Cursor` for cursor printing properties
+- `Direct` for direct printing properties
+- `Current` for the print properties which are currently active. This is the default value if the parameter is omitted.
+
+- `getLocation(PrintType)`  
+returns a Cs::Location (an alias for [sf::Vector2u]) of the specified print properties' location.
+
+- `getIndex(PrintType)`  
+returns an unsigned int of the specified print properties' location as a cell index.
+
+- `getColorPair(PrintType)`  
+returns a Cs::ColorPair (contains Cs::Color foreground and Cs::Color background) of the specified print properties' colours.
+
+- `getStretchType(PrintType)`  
+returns a Cs::StretchType indicating the current stretch type value in the specified print properties.
+
+- `getCellAttributes(PrintType)`  
+returns a Cs::CellAttributes that contains all cell attribute flags in the specified print properties.
+
+- `getAffectBitmask(PrintType)`  
+returns an unsigned int representing the "affect (bit)mask" in the specified print properties.
+
+- `getColorType(PrintType)`  
+returns a Cs::ColorType representing the current ColorType value (which colour is currently active) in the specified print properties.
+
+### Cursor
+- `getCursorValue()`  
+returns an integer representing the cell value used to display the cursor. A negative value (-1) is used to display no tile for the cursor.
+
+- `getCursorChar(bool)`  
+returns a char representing the character that is used to display the cursor. If the bool is true, the character is mapped otherwise it's almost identical to getCursorValue() above. If the bool is omitted, it defaults to true.
+
+- `getCursorColor()`  
+returns a Cs::Color representing the Color (palette ID) used for the cursor.
+
+- `getCursorTab()`  
+returns an unsigned int representing the current tab size.
+
+### Cells
+- `getCellAt(Location)`  
+returns a (copy of) the Cs::Cell at the specified location.
+
+- `getValueAt(Location)`  
+returns an unsigned int representing the value of the cell at the specified location.
+
+- `getColorAt(Location)`  
+returns a Cs::Color (palette ID) of the cell's colour at the specified location.
+
+- `getBackgroundColorAt(Location)`  
+returns a Cs::Color (palette ID) of the cell's background colour at the specified location.
+
+- `getStretchAt(Location)`  
+returns a Cs::StretchType representing the stretch value of the cell at the specified location.
+
+- `getAttributesAt(Location)`  
+returns the entire cell's attributes (of type Cs::CellAttributes - see setAttributes()) from the specified location.
+
+- `getAttributeAt(Location, Affect attributeMask)`  
+returns a bool of the cell's selected attribute - selected with **attributeMask** value - that is at the specified location. attributeMask should only be a single Affect attribute value; if contains multiple attributes, it will use only one and ignore the rest. Note that the order of precedence may be changed at any time.
+
+### Character Mapping
+- `getIsMappedCharacter(character)`  
+returns a bool representing if the specified character currently has a mapping associated with it.
+
+- `getMappedCharacter(character)`  
+returns an unsigned int representing the cell value to which the specified character is mapped.
+
+- `getIsMappedCursorCommandCharacter(character)`  
+returns a bool representing if the specified character currently has a mapping associated with it that maps it to a cursor command.
+
+- `getMappedCursorCommandCharacter(character)`  
+returns a Cs::CursorCommand representing the cursor command to which the specified character is mapped.
+
+### Palette
+- `getPaletteColor(Color)`  
+returns an [sf::Color] of the Color (palette ID) provided. Colour commands are _not_ usable here.
+
+- `getPaletteSize()`  
+returns an unsigned int of the number of colours in the palette. There must always be at least one colour in the palette so this value can never be zero.
+
+### Buffers
+- `getNumberOfBuffers()`  
+returns an unsigned int of the number of buffers that are currently stored.
+
+### Direct Manipulation
+- `peek(unsigned int index)`  
+returns a type `Cs::Cell` (a copy of the entire cell) from the cell at index
+
+- `cell(unsigned int index)`  
+returns a reference to the actual Cs::Cell stored in the class at index. Note that this allows direct manipulation and updates cannot be performed automatically. This is also listed above with the "pokes".
+
+# Simple Example
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/ConsoleScreen.hpp>
+#include <SelbaWard/PaletteEnums.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(320, 300), "Console Screen simple example", sf::Style::Default);
+    sf::Texture csTexture;
+    if (!csTexture.loadFromFile("resources/Windows Console ASCII.png"))
+        return EXIT_FAILURE;
+    Cs cs({ 16, 9 });
+    cs.setTexture(csTexture);
+    cs.setTextureTileSize({ 8, 12 });
+    cs.setNumberOfTextureTilesPerRow(16);
+    cs.setSize({ 256.f, 216.f }); // scaled x2
+    cs.setOrigin(cs.getLocalBounds().width / 2.f, cs.getLocalBounds().height / 2.f);
+    cs.setPosition(sf::Vector2f(window.getSize() / 2u));
+    cs.setRotation(20);
+    cs.crash(); // randomise cells' values and colours
+    Cs << Cs::Direct::Begin << Cs::Bg(sw::Palette::Default::Blue) <<
+        Cs::Fg(sw::Palette::Default::Cyan) << Cs::Location(5, 2) << "Selba" <<
+        Cs::Fg(sw::Palette::Default::White) << Cs::Location(6, 3) << "Ward!" <<
+        Cs::Direct::End;
+    cs << Cs::ColorPair(sw::Palette::Default::Green, sw::Palette::Default::Black);
+    cs << Cs::Location(3, 5) << "Console" << Cs::Location(7, 6) << "Screen";
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(cs);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example](http://i.imgur.com/Oe75aRo.png)  
+(this will display differently every time as the majority of its cells are randomly generated)
+
+Note: the texture for this example is available, along with more examples, in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples), although you can use your own images.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
