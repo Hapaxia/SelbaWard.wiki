@@ -720,7 +720,7 @@ int main()
     cs.setPosition(sf::Vector2f(window.getSize() / 2u));
     cs.setRotation(20);
     cs.crash(); // randomise cells' values and colours
-    vs << Cs::Direct::Begin << Cs::Bg(sw::Palette::Default::Blue) <<
+    cs << Cs::Direct::Begin << Cs::Bg(sw::Palette::Default::Blue) <<
         Cs::Fg(sw::Palette::Default::Cyan) << Cs::Location(5, 2) << "Selba" <<
         Cs::Fg(sw::Palette::Default::White) << Cs::Location(6, 3) << "Ward!" <<
         Cs::Direct::End;
