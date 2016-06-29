@@ -34,9 +34,11 @@ Suggestions welcome!
 
 ## Note
 <sup>
+Selba Ward is published under the zlib [licence][Licence].  
 These objects require C++ and [SFML] version 2.  
 Some objects may require C++11 or later.  
 All examples are likely to require C++11; this does not indicate that the object itself also requires it.
 </sup>
 
 [SFML]: http://sfml-dev.org
+[Licence]: https://github.com/Hapaxia/SelbaWard/blob/master/licence.txt
