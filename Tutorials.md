@@ -1,1 +1,2 @@
-# Selba Ward Tutorials
+# Selba Ward
+- [[Basics|Tutorial:-'Selba Ward'-Basics]]
