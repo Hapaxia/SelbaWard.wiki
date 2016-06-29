@@ -27,6 +27,11 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 
 Suggestions welcome!
 
+----
+**[[Tutorials|Tutorials]]**
+
+----
+
 ## Note
 <sup>
 These objects require C++ and [SFML] version 2.  
