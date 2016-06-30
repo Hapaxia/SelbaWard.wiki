@@ -1,5 +1,4 @@
-# Selba Ward
-- [[Basics|Tutorial:-'Selba Ward'-Basics]]
+# [[Tutorials Introduction|Tutorials-Introduction]]
 
 # Console Screen
 - [[Basics|Tutorial:-'Console-Screen'-Basics]]
