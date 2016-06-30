@@ -22,15 +22,12 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 - [[Starfield|Starfield]]
 - [[Tile Map|Tile-Map]]
 
+## [[Tutorials|Tutorials]]
+
 ## Still To Come
 - upgrades
 
 Suggestions welcome!
-
-----
-- [[Tutorials|Tutorials]]
-
-----
 
 ## Note
 <sup>
