@@ -13,6 +13,11 @@
 <nobr>| |</nobr> [<nobr>Clearing The Screen</nobr>](#clearing-the-screen)
 <nobr>| |</nobr> [<nobr>The Final Program</nobr>](#the-final-program)
 
+----
+**[[Selba Ward Tutorials|Tutorials]]**
+
+----
+
 ### Introduction
 Console Screen is a C++ class for displaying a console-like screen to a render window.
 
@@ -169,7 +174,7 @@ You can now run the program and see the result - the first text printed is clear
 That concludes the tutorial on the basics.
 
 ----
-**[[Tutorials|Tutorials]]**
+**[[Selba Ward Tutorials|Tutorials]]**
 
 ----
 
@@ -221,7 +226,7 @@ int main()
 ```
 
 ----
-**[[Tutorials|Tutorials]]**
+**[[Selba Ward Tutorials|Tutorials]]**
 
 ----
 
