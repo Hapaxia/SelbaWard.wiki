@@ -28,7 +28,7 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 Suggestions welcome!
 
 ----
-**[[Tutorials|Tutorials]]**
+- [[Tutorials|Tutorials]]
 
 ----
 
