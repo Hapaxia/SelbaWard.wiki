@@ -169,7 +169,8 @@ You can now run the program and see the result - the first text printed is clear
 That concludes the tutorial on the basics.
 
 ----
-[[Tutorials|Tutorials]]
+**[[Tutorials|Tutorials]]**
+
 ----
 
 ### The Final Program
@@ -218,6 +219,11 @@ int main()
 }
 
 ```
+
+----
+**[[Tutorials|Tutorials]]**
+
+----
 
 
 
