@@ -1,6 +1,11 @@
 # **Selba Ward** Tutorial
 ## Basics
 
+----
+**[[Selba Ward Tutorials|Tutorials]]**
+
+----
+
 ### Introduction
 Selba Ward is a collection of [SFML] drawables.
 
@@ -16,7 +21,9 @@ Selba Ward is reliant on a multi-media called [SFML] and requires version 2. The
 SFML's website has [tutorials][SFML Tutorials] on how to prepare SFML for your set-up.
 
 ----
-**[[Tutorials|Tutorials]]**
+**[[Selba Ward Tutorials|Tutorials]]**
+
+----
 
 
 
