@@ -31,7 +31,7 @@ This class inherits from [sf::Transformable] so it has all the usual SFML transf
 
 ### Set-up
 - `regenerate(sf::Vector2f size, unsigned int numberOfStars, sf::Color color)`  
-regenerates the stars with a new size, number of stars and colour. Some of the parameters can be specified while leaving off others. A new colour cannot be specified in a regeneration as the colour can be set separated without the need to regenerate. The combinations allowed are:  
+regenerates the stars with a new size and number of stars. Some of the parameters can be specified while leaving off others. A new colour cannot be specified in a regeneration as the colour can be set separated without the need to regenerate. The combinations allowed are:  
 `()` (no parameters)  
 `(size)`  
 `(size, numberOfStars)`  
