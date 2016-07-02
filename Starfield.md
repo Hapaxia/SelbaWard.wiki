@@ -17,7 +17,7 @@ creates a starfield that has the specified size ([sf::Vector2f]) with the defaul
 creates a starfield that has the specified size ([sf::Vector2f]) and the specified number of stars with the default colour of light grey
 
 `sw::Starfield starfield(sf::Vector2f size, unsigned int numberOfStars, sf::Color color);`  
-creates a starfield that has the specified size ([sf::Vector2f]), the specified number of stars and specified colour
+creates a starfield that has the specified size ([sf::Vector2f]), the specified number of stars and specified colour ([sf::Color])
 
 ## Drawing
 This class inherits from [sf::Drawable] so it is drawn in the same way as all SFML drawables:  
@@ -31,14 +31,15 @@ This class inherits from [sf::Transformable] so it has all the usual SFML transf
 
 ### Set-up
 - `regenerate(sf::Vector2f size, unsigned int numberOfStars, sf::Color color)`  
-regenerates the stars with a new size, number of stars and colour. Some of the parameters can be specified while leaving off others. The combinations allowed are:  
+regenerates the stars with a new size, number of stars and colour. Some of the parameters can be specified while leaving off others. A new colour cannot be specified in a regeneration as the colour can be set separated without the need to regenerate. The combinations allowed are:  
 `()` (no parameters)  
 `(size)`  
 `(size, numberOfStars)`  
-`(size, numberOfStars, color)`  
 `(numberOfStars)`  
-`(numberOfStars, color)`  
-`(color)`
+
+### Colour
+- `setColor(sf::Color color)`  
+modifies the colour of all of the stars in the field to this colour. Note that the alpha channel is used for depth/speed so the alpha of the passed colour ([sf::Color]) is ignored.
 
 ### Movement
 - `move(sf::Vector2f)`  
@@ -95,4 +96,4 @@ The example animates (scrolls with parallax) the starfield, which cannot be seen
 [sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
 
-<sub>(Starfield v1.0)</sub>
+<sub>(Starfield v1.1)</sub>
