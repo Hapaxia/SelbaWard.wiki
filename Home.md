@@ -11,7 +11,7 @@ Before using these classes, make sure you first read: [[Setup|Setup]]
 - [[Console Screen|Console-Screen]]
 - [[Console Screen Old (v1)|Console-Screen-Old-(v1)]]
 - [[Crosshair|Crosshair]]
-- Gallery Sprite
+- [[Gallery Sprite|Gallery-Sprite]]
 - [[Line|Line]]
 - [[Nine Patch|Nine-Patch]]
 - [[Pie Chart|Pie-Chart]]
