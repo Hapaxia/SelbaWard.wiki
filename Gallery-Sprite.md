@@ -8,7 +8,6 @@ A bonus method is included that allows you to test if a point is touching/inside
 Another bonus method allows you to specify a target size that will be used to set the sprite's scale so that the current (or any specified) exhibit will be displayed at that size.
 
 # Usage
-## Alias
 ## Declaration
 - `sw::GallerySprite sprite;`  
 creates a Gallery Sprite
