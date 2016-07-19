@@ -20,7 +20,7 @@ Note that each drawable is independant from the others (although some do have ex
 For some other information, please read the [[Setup|Setup]] page.
 
 ### SFML
-Selba Ward is reliant on a multi-media called [SFML] and requires version 2. The latest version of SFML 2 is recommended.
+Selba Ward is reliant on a multi-media library called [SFML] and requires version 2. The latest version of SFML 2 is recommended.
 
 SFML's website has [tutorials][SFML Tutorials] on how to prepare SFML for your set-up.
 
