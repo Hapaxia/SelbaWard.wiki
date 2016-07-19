@@ -29,9 +29,9 @@ This class inherits from [sf::Transformable] so it has all the usual SFML transf
 takes an [sf::Texture] and stores a pointer to it. This means that the texture should exist (at its current memory position) as long as Gallery Sprite requires it. This texture can be changed whenever you like and should be reset if the current texture is moved in memory. You can also use this method to nullify the texture by omitting the parameter.
 
 ### Exhibits
-Exhibits are parts of a texture with an attached anchor. A exhibit is offset so that its anchor is at (0, 0) therefore anchors can be useful for aligning exhibits amongst other things.
+Exhibits are parts of a texture with an attached anchor. An exhibit is offset so that its anchor is at (0, 0) therefore anchors can be useful for aligning exhibits amongst other things.
 
-Exhibits adding range from exhibit number 1 to exhibit number 'number of exhibits'. That is, the exhibition number (for custom added exhibitions) starts at 1, not 0. However, the exhibit number zero can still be used; it always specifies the entire texture with a zeroed anchor. Therefore, any 'setting' methods cannot specify exhibit number zero as it cannot be modified. An attempt to use modify exhibit number zero will result in undefined behaviour.
+Exhibits added range from exhibit number 1 to exhibit number 'number of exhibits'. That is, the exhibition number (for custom added exhibitions) starts at 1, not 0. However, the exhibit number zero can still be used; it always specifies the entire texture with a zeroed anchor. Therefore, any 'setting' methods cannot specify exhibit number zero as it cannot be modified. An attempt to use modify exhibit number zero will result in undefined behaviour.
 
 sw::GallerySprite::Exhibit (hereafter shortened to just Exhibit) has two members: rectangle, which is the texture rectangle ([sf::IntRect]) of the exhibit in the texture, and anchor, which is the exhibit's anchor ([sf::Vector2f]). The anchor is specified as an offset from the exhibit's top-left corner.
 
@@ -183,5 +183,6 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
 [sf::IntRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [sf::FloatRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
+[sf::Sprite]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Sprite.php
 
 <sub>(GallerySprite v1.0)</sub>
