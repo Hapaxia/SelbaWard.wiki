@@ -98,9 +98,10 @@ To see that screen, it needs to be drawn to the window. Console Screen can be dr
 
 If you were to run the program so far, you would see a small black rectangle in the top-left corner of the window. This is the Console Screen at its default size, 100 x 100 pixels. We are going to make it larger and shown in the centre of the window.
 
-First, we change its size to 640 x 540. It is important that this step is first because we need to use its size to work out its centre for the origin.  
-`cs.setSize({ 640.f, 540.f });`  
-Note that setSize takes an [sf::Vector2f][sf::Vector2] so the dimensions are given in floats.
+First, we need to change its size. It is important that this step is done first because we need to use its size to work out its centre for the origin.  
+`cs.setSize(cs.getPerfectSize());`  
+
+> We use setSize, which takes an [sf::Vector2f][sf::Vector2], to set the size of the entire displayed screen. Using getPerfectSize allows us to set the recommended size that, in this case, displays each pixel of the texture 1:1 - in its own pixel of the window. Note that getPerfectSize was only introduced in v2.1
 
 Now we need to change its origin and position - in the same way as standard SFML drawables - so that the screen is in the centre of the window.  
 ```c++
@@ -132,25 +133,33 @@ We can replace the three previous lines with:
 `cs << "Hello" << Cs::CursorCommand::Newline << "World!";`
 
 ### Changing The Mode
-You may think that the text is too small. Currently, our program is display the texture tiles 1:1. That is, each tile of 8 x 12 pixels is drawn in a cell size of 8 x 12 pixels. The reason for this is that the default "mode" is 80 x 45; the mode specifies how many columns and rows into which the screen is divided.
+You may think that the text is too small. We aim to change that now.
 
-We're going to change the mode so that there are fewer cells in the screen. Our target is so that the texture tiles are displayed at double-size. That is, each pixel of the texture takes 4 (2 x 2) pixels of the window.
+The default "mode" is 80 x 45; the mode specifies how many columns and rows into which the screen is divided. We need to reduce the mode so that fewer cells are display then we can increase the overall size so that each cell is larger.
 
-We can simply halve the columns because they are currently at 80 so we'll change the columns to 40. However, we can't halve 45 so, instead, we will change the rows to 22 and make sure we resize the actual size of the screen to match.
+Our goal is to have the cells displayed at double-size. That is, double height and double width. First, though, we need to reduce the number of cells. We can simply halve the columns because they are currently at 80 so we'll change the columns to 40. However, we can't halve 45 so, instead, we will round down and change the rows to 22.
 
 We change the mode to the number of cells we want.  
 `cs.setMode({ 40, 22 });`
 
-We also modifying our original sizing line by replacing it with:  
-`cs.setSize({ 640.f, 528.f });`
+At the moment, our program shows a screen with fewer cells since we've reduced the mode. However, we want the screen size to be doubled so that each cell is double-sized.
+
+We can simply multiply the size provided by getPerfectSize so that it displays at double size:  
+`cs.setSize(cs.getPerfectSize() * 2.f);`
+
+Now we have a screen of approximately the same size as the original screen but with half the number of columns and approximately half the number of rows and therefore each cell is now shown larger.
 
 Note that changing the mode also clears the screen so we change it before doing any printing.
 
-> The size was calculated by multiplying the texture tile size by the mode and then doubling (we are drawing the tiles at double size):  
+> The perfect size is calculated by multiplying the texture tile size by the mode.  
+> This means that our current "perfect" size is:  
+> _columns: 8 x 40 = 320_  
+> _rows: 12 x 22 = 264_  
+> So, our current screen's size is (we are drawing at double size):  
 > _columns: 8 x 40 x 2 = 640_  
 > _rows: 12 x 22 x 2 = 528_
-> 
-> The size used earlier was calculated in the same way but without the doubling (the texture tile size multiplied by the mode) so that the texture tiles were drawn at their original size:  
+>
+> The size used earlier was just the perfect size directly (without doubling):  
 > _columns: 8 x 80 = 640_  
 > _rows: 12 x 45 = 540_
 
@@ -196,7 +205,7 @@ int main()
 	cs.setTextureTileSize({ 8, 12 });
 	cs.setNumberOfTextureTilesPerRow(16);
 	cs.setMode({ 40, 22 });
-	cs.setSize({ 640.f, 528.f });
+	cs.setSize(cs.getPerfectSize() * 2.f);
 	cs.setOrigin(cs.getSize() / 2.f);
 	cs.setPosition(sf::Vector2f(window.getSize() / 2u));
 
