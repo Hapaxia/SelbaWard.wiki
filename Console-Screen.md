@@ -3,7 +3,7 @@ A class to draw a console screen.
 
 The object can be used in a similar fashion to console programming. e.g. moving a cursor around, changing foreground and background colours, "printing" and "reading" strings, "stretching" cells to allow double-height cells, scrolling, and accessing colours and cell values (the 'character' at that position) separately, as well as inverting, flipping and darkening cells using simple cell attributes.
 
-This class is now at version 2.0. For an overview of the changes to the object, read [its change log][changelog].
+> This class is now at version 2.1. For an overview of the changes to the object, read [its change log][changelog].
 
 # Usage
 ## Alias
@@ -13,7 +13,7 @@ The class name is ConsoleScreen and exists in the selbaward namespace thus: selb
 
 However, Console Screen also includes an alias for itself. "Cs" is the alias for selbaward::ConsoleScreen so bypasses the selbaward namespace and the need for the full class name. As with the selbaward namespace, the shortcut can be disabled. To disable the "Cs" alias, just use `#define SELBAWARD_CONSOLESCREEN_NO_CLASSNAME_SHORTCUT`, which must be defined before the inclusion of Console Screen.
 
-Any use of Console Screen in this documentation will use the shortcut alias, Cs. The Console Screen object will also be a short version: cs.
+> Any use of Console Screen in this documentation will use the shortcut alias, Cs. The Console Screen object will also be a short version: cs.
 
 ## Declaration
 `Cs cs;`  
@@ -58,7 +58,9 @@ Colours are stored in a palette, which can be manipulated manually although a nu
 
 RGB mode allows the entire 24-bit colour RGB palette to be used. Since the almost 17 million colours of that palette are not stored in Console Screen, the palette manipulation ability is disabled; the palette is fixed and can not be changed or even re-ordered. The palette ID for colour in RGB mode correspond to their hexadecimal representation in the RRGGBB order. This means that a fully green and half red colour would have the palette ID of 0x80ff00. Note that RGB is not activated by default. Standard palette mode is set by default, which allows the many provided palettes or even your own custom palette to be used.
 
-The entire screen (all of the cell contents) can be scrolled in any of the four directions by any amount. Scrolling is the effect of moving all cells' contents into neighbouring cells so that it appears to have moved the entire display in a specific direction. When the cells are scrolled off the edge of the screen, the cells can be lost and the opposite side has new, clear cells, or the cells can be wrapped where, instead of losing them, the move onto the opposite side instead of new cells.
+The entire screen (all of the cell contents) - or a rectangular selection of cells - can be scrolled in any of the four directions by any amount. Scrolling is the effect of moving the cells' contents into neighbouring cells so that it appears to have moved the entire screen - or rectangular region - in a specific direction. When the cells are scrolled off the edge of the screen (or selection rectangle), the cells can be lost and the opposite side has new, clear cells, or the cells can be wrapped where, instead of losing them, they move onto the opposite side instead of new cells.
+
+The colours in the palette can be "cycled". That is, shifted - or 'scrolled' in one direction in the palette. A range of colours in the palette can be specified to cycle or else the entire palette is cycled. The colours that are shifted/scrolled off the edge of the palette/range wrap onto the opposite side, similarly to the way scroll wrapping works.
 
 "Stack printing" allows you to stack a cell. That is, have multiple characters/tiles displayed on the same cell, layered on top of each other. Stack cells are not used in the same way as the main screen; they are "free" cells that have their own location stored. They can be printed using some special methods which add stack cells to a "pile". There are two piles: under and over. Over allows you to stack cells on top of the main cells. Under allows you to stack cells below the main cells. Note that the under cells are still drawn above (in front of) the background rectangle. Note also that the backgrounds of stack cells are completely ignored. Since they have their own location, scrolling does not affect stack cells. Entire piles can be removed at once but piles are not removed when clearing the screen.
 
@@ -88,7 +90,7 @@ Used to specify which palette to load (see loadPalette).
 
 - `StretchType`  
 Possible values: None, Top, Bottom or Both.  
-Used to specify the stretch value of the cell or the current stretch type value in print properties. If added to a print stream, the current print properties stretch type value is changed to match.
+Used to specify the stretch value of the cell or the current stretch type value in print properties. If added to a print stream, the current print properties stretch type value is changed to match. A stretch type of "Both" can also alter the way some cursor commands function.
 
 - `CursorCommand`  
 Possible values: None, Newline, Tab, TabReverse, Backspace, Delete, Left, Right, Up, Down, Home, End, HomeLine or EndLine.  
@@ -107,7 +109,7 @@ Used to specify which colour to use based on information at time of update. "Opp
 
 - `Direct`  
 Possible values: Begin or End.  
-Used to specify the beginning or the end of a session of direct printing. This can only be used in a print or read stream where it sets the print properties to the direct set if in a session or to the cursor set if not in a session. Note that direct print properties are reset to the default print properties for each session.
+Used to specify the beginning or the end of a session of direct printing. This can only be used in a print or read stream where it sets the print properties to the direct set if in a session or to the cursor set if not in a session. Note that direct print properties are reset to the default print properties for each session. This is an enum instead of an enum class so that it is possible to use the value without the need for its enum name e.g. just `Cs::Begin` instead of `Cs::Direct::Begin`
 
 - `Affect`  
 Provided values: None (0), Value (1), FgColor (2), BgColor (4), Stretch (8), Inverse (16), Bright (32), FlipX (64), FlipY (128), Print (Value + FgColor + Stretch), Default (Print + BgColor), Attribs (Inverse + Bright + FlipX + FlipY), Paint (FgColor + BgColor), All (255).  
@@ -236,7 +238,7 @@ changes all of the cell attribute flags in the current print properties (the one
 - `<< Cs::CursorCommand::Newline`  
 - `<< Cs::CursorCommand::Backspace`  
 - `<< Cs::CursorCommand::Tab`  
-performs the specified cursor command task. Possible values are: None (does nothing); Newline (moves the print location to the beginning of the row below the current location - note that only cursor printing can cause automatic scrolling); Tab (moves print location to next tab space); TabReverse (move print location to previous tab space); Left, Right, Up and Down (moves print location in that direction by one cell); HomeLine (moves to beginning of current row), EndLine (moves to end of current row), Home (moves to top-left cell), End (moves to bottom-right cell), Delete (clears the cell value at current print location), Backspace (moves the print location left by one cell and clears the cell value at that the new location). Delete and Backspace affect cell contents; Delete only affects cell contents (it doesn't change the print location). Note that the cursor command affects the current print properties, which is not necessarily the cursor print properties; it can be direct print properties.
+performs the specified cursor command task. Possible values are: None (does nothing); Newline (moves the print location to the beginning of the row below the current location - note that only cursor printing can cause automatic scrolling); Tab (moves print location to next tab space); TabReverse (move print location to previous tab space); Left, Right, Up and Down (moves print location in that direction by one cell); HomeLine (moves to beginning of current row), EndLine (moves to end of current row), Home (moves to top-left cell), End (moves to bottom-right cell), Delete (clears the cell value at current print location), Backspace (moves the print location left by one cell and clears the cell value at that the new location). Delete and Backspace affect cell contents; Delete only affects cell contents (it doesn't change the print location). If the current stretch value of the current print properties is Cs::StretchType::Both, Delete and Backspace both also clear the cell below the usual cleared cell (if possible) whereas Newline moves down two rows instead of just one. Note that the cursor command affects the current print properties, which is not necessarily the cursor print properties; it can be the direct print properties.
 
 #### Reading
 Only one read can be performed per "stream" but multiple settings can be linked/streamed together like so:
@@ -511,16 +513,28 @@ If amount is provided, the screen is scrolled that many times, otherwise it is o
 If the Wrap On Manual Scroll switch is enabled, the cells "pushed off the edge" appear on the opposite side, otherwise the new cells are cleared.
 
 - `scrollUp(unsigned int amount)`  
-scrolls the screen up (all cells are moved upwards).
+scrolls the screen up (all cells are moved upwards) by amount. If amount is omitted, it is scrolled once.
 
 - `scrollDown(unsigned int amount)`  
-scrolls the screen down (all cells are moved downwards).
+scrolls the screen down (all cells are moved downwards) by amount. If amount is omitted, it is scrolled once.
 
 - `scrollRight(unsigned int amount)`  
-scrolls the screen right (all cells are moved to the right).
+scrolls the screen right (all cells are moved to the right) by amount. If amount is omitted, it is scrolled once.
 
 - `scrollLeft(unsigned int amount)`  
-scrolls the screen left (all cells are moved to the left).
+scrolls the screen left (all cells are moved to the left) by amount. If amount is omitted, it is scrolled once.
+
+- `scrollUp(unsigned int amount, sf::IntRect selectionRectangle)`  
+scrolls the cells within the specified selection rectangle ([sf::IntRect]) up by the amount specified.
+
+- `scrollDown(unsigned int amount)`  
+scrolls the cells within the specified selection rectangle ([sf::IntRect]) down by the amount specified.
+
+- `scrollRight(unsigned int amount)`  
+scrolls the cells within the specified selection rectangle ([sf::IntRect]) right the amount specified.
+
+- `scrollLeft(unsigned int amount)`  
+scrolls the cells within the specified selection rectangle ([sf::IntRect]) left by the amount specified.
 
 ### Character Mapping
 #### Mapping to cell values
@@ -566,6 +580,12 @@ sets the palette to contain "size" number of colours. If the size is greater tha
 
 - `removePaletteColor(Color)`  
 removes the palette colour specified by Color (colour commands are not allowed here).
+
+- `cyclePaletteUp(amount, Color firstColor, Color lastColor)`  
+cycles the colours in the palette between the specified colours (inclusive) by shifting the colours to higher colour IDs. Colours that would be shifted past lastColor are wrapped to the range, starting from firstColor. If the colours are omitted, the entire palette is cycled. If all parameters are omitted, the entire palette is cycled once (one step).
+
+- `cyclePaletteDown(amount, Color firstColor, Color lastColor)`  
+cycles the colours in the palette between the specified colours (inclusive) by shifting the colours to lower colour IDs. Colours that would be shifted past firstColor are wrapped to the range, starting from lastColor. If the colours are omitted, the entire palette is cycled. If all parameters are omitted, the entire palette is cycled once (one step).
 
 #### Available Palette Enum Values
 - `Cs::Palette::Default`  
@@ -649,20 +669,20 @@ returns a reference to the actual cell stored in the class at the index specifie
 ## Information
 ### Setup
 - `getMode()`  
-returns an [sf::Vector2u] of the current mode (number of cells in each dimension)
+returns an [sf::Vector2u] of the current mode (number of cells in each dimension).
 
 - `getNumberOfCells()`  
 returns an unsigned int of the total number of cells. This is equivalent to getMode().x * getMode().y
 
 ### Texture Setup
 - `getNumberOfTilesInTexture2d()`  
-returns an [sf::Vector2u] of the number of tiles that are usable in the texture (within the specified "numberOfTextureTilesPerRow" and within the height of the texture)
+returns an [sf::Vector2u] of the number of tiles that are usable in the texture (within the specified "numberOfTextureTilesPerRow" and within the height of the texture).
 
 - `getNumberOfTilesInTexture()`  
 returns an unsigned int of the total number of usable tiles in the texture. This is equivalent to getNumberOfTilesInTexture2d().x * getNumberOfTilesInTexture2d().y
 
 ### Switches
-A bool is returns representing if that switch is set to true
+A bool is returned representing if that switch is set to true.
 
 - `getThrowExceptions()`  
 - `getUpdateAutomatically()`  
@@ -676,13 +696,16 @@ A bool is returns representing if that switch is set to true
 
 ### Visual Representation
 - `getSize()`  
-returns an [sf::Vector2f] of the size of the Console Screen (see setSize above)
+returns an [sf::Vector2f] of the size of the Console Screen (see setSize above).
+
+- `getPerfectSize()`  
+returns an [sf::Vector2f] of the size that would display each pixel of the texture per one unit of the current view. The actual value is the texture tile size multiplied by the mode.
 
 - `getLocalBounds()`  
-returns an [sf::FloatRect][sf::Rect] that contains the Console Screen _before_ any SFML transformations
+returns an [sf::FloatRect][sf::Rect] that contains the Console Screen _before_ any SFML transformations.
 
 - `getGlobalBounds()`  
-returns an [sf::FloatRect][sf::Rect] that contains the Console Screen _after_ any SFML transformations
+returns an [sf::FloatRect][sf::Rect] that contains the Console Screen _after_ any SFML transformations.
 
 ### Print Properties
 The PrintType parameter, which can be omitted, for each of the print properties method specifies from which set of print properties the information is retrieved.  
@@ -861,4 +884,4 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::IntRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 
-<sub>(ConsoleScreen v2.0)</sub>
+<sub>(ConsoleScreen v2.1)</sub>
