@@ -36,6 +36,12 @@ returns the current [sf::Color] that is multiplied with the font texture
 - `getTracking()`  
 returns a signed integer representing the current tracking
 
+- `getLocalBounds()`  
+returns an [sf::FloatRect] that contains the Bitmap Text _before_ any SFML transformations
+
+- `getGlobalBounds()`  
+returns an [sf::FloatRect] that contains the Bitmap Text _after_ any SFML transformations
+
 ## Exceptions
 Bitmap Text does not throw any exceptions itself.
 
