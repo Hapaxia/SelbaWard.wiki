@@ -23,9 +23,7 @@ Since it uses the Graphics module, you will need to link to (at least) the follo
 or  
 **sfml-graphics-d**, **sfml-window-d**, **sfml-system-d** (for debug setups)
 
-
-
-If you are linking statically, you will need to also manually link to all of those modules' dependencies. See the relevant tutorial in the Getting Started section of the [SFML Tutorials] and also the [official SFML FAQ][SFML FAQ] for more information.
+If you are linking statically, you will need to link to the static versions (-s) instead as well as manually link to all of those modules' dependencies. See the relevant tutorial in the Getting Started section of the [SFML Tutorials] and also the [official SFML FAQ][SFML FAQ] for more information.
 
 
 
