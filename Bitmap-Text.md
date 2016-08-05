@@ -37,10 +37,12 @@ returns the current [sf::Color] that is multiplied with the font texture
 returns a signed integer representing the current tracking
 
 - `getLocalBounds()`  
-returns an [sf::FloatRect] that contains the Bitmap Text _before_ any SFML transformations
+returns an [sf::FloatRect] that contains the Bitmap Text* _before_ any SFML transformations
 
 - `getGlobalBounds()`  
-returns an [sf::FloatRect] that contains the Bitmap Text _after_ any SFML transformations
+returns an [sf::FloatRect] that contains the Bitmap Text* _after_ any SFML transformations
+
+* The bounds are taken from the entire rectangular glyphs, not just the visible parts. This means that transparent parts of glyphs count as a part of that glyph/character and are therefore included in the bounds calculations.
 
 ## Exceptions
 Bitmap Text does not throw any exceptions itself.
@@ -108,6 +110,7 @@ Note: the texture for this example is available, along with more examples, in [t
 
 [sf::Text]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Text.php
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
+[sf::FloatRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [SFML drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
 [SFML transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
 [Selba Ward Setup]: https://github.com/Hapaxia/SelbaWard/wiki/Setup
