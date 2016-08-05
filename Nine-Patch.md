@@ -3,6 +3,9 @@ A class to draw a simple "[nine patch](http://developer.android.com/tools/help/d
 
 This version of a Nine Patch is a class that takes a single texture and splits it into nine separate cells/tiles/patches, which are defined by black lines on the outer pixel edge of the texture (the texture - when displayed - does not show the single pixel thick edge around the entire texture). When the Nine Patch is resized, the corner tiles stay the same size whereas the other tiles stretch accordingly.
 
+Black lines are drawn on the left and top pixel edges to define which parts of the texture stretch when resized.  
+Black lines are drawn on the right and bottom pixel edges to define which parts of the texture should be used to display overlapping content, if required.
+
 # Usage
 
 ## Declaration
@@ -20,8 +23,8 @@ This class inherits from [sf::Transformable] so it has all the usual SFML transf
 ## Manipulation
 
 ### Visual Representation
-- `setTexture(sf::Texture)`  
-sets the [sf::Texture] to use. Using this function resets the size to the size of the texture and attempts to extract the new scaling sections from the texture.
+- `setTexture(sf::Texture texture, bool resetSize)`  
+sets the [sf::Texture] to use. Using this function resets the size to the size of the texture and attempts to extract the new scaling sections from the texture. If resetSize is false, the size of the Nine Patch stays the same size after changing texture. Note that this does not perform minimum size checks. If resetSize is true, the size is set to match the target texture (the entire texture except the pixel border). If resetSize is omitted, it defaults to true.
 
 - `setSize(sf::Vector2f)`  
 sets the size ([sf::Vector2f]) of the final object (before transformations)
@@ -29,6 +32,15 @@ sets the size ([sf::Vector2f]) of the final object (before transformations)
 ### Information
 - `getSize()`  
 returns a [sf::Vector2f] of the current size of the final object (before transformations)
+
+- `getLocalBounds()`  
+returns an [sf::FloatRect][sf::Rect] that contains the Nine Patch _before_ any SFML transformations.
+
+- `getGlobalBounds()`  
+returns an [sf::FloatRect][sf::Rect] that contains the Nine Patch _after_ any SFML transformations.
+
+- `getContentArea()`  
+returns an [sf::FloatRect][sf::Rect] that contains the target area designed for content - _after_ any SFML transformations.
 
 # Simple Example
 ```c++
@@ -91,3 +103,5 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
+
+<sub>(NinePatch v1.1)</sub>
