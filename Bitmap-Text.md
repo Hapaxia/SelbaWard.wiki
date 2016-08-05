@@ -42,7 +42,7 @@ returns an [sf::FloatRect] that contains the Bitmap Text* _before_ any SFML tran
 - `getGlobalBounds()`  
 returns an [sf::FloatRect] that contains the Bitmap Text* _after_ any SFML transformations
 
-* The bounds are taken from the entire rectangular glyphs, not just the visible parts. This means that transparent parts of glyphs count as a part of that glyph/character and are therefore included in the bounds calculations.
+\* The bounds are taken from the entire rectangular glyphs, not just the visible parts. This means that transparent parts of glyphs count as a part of that glyph/character and are therefore included in the bounds calculations.
 
 ## Exceptions
 Bitmap Text does not throw any exceptions itself.
