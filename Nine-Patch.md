@@ -29,6 +29,9 @@ sets the [sf::Texture] to use. Using this function resets the size to the size o
 - `setSize(sf::Vector2f)`  
 sets the size ([sf::Vector2f]) of the final object (before transformations)
 
+- `resetSize()`  
+resets the size ([sf::Vector2f]) of the final object (before transformations) to match the current texture
+
 ### Information
 - `getSize()`  
 returns a [sf::Vector2f] of the current size of the final object (before transformations)
@@ -104,4 +107,4 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 
-<sub>(NinePatch v1.1)</sub>
+<sub>(NinePatch v1.2)</sub>
