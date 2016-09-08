@@ -1,5 +1,5 @@
 # Introduction
-A class to draw a simple "[nine patch](http://developer.android.com/tools/help/draw9patch.html)".
+A class to draw a "[nine patch](http://developer.android.com/tools/help/draw9patch.html)".
 
 This version of a Nine Patch is a class that takes a single texture and splits it into nine separate cells/tiles/patches, which are defined by black lines on the outer pixel edge of the texture (the texture - when displayed - does not show the single pixel thick edge around the entire texture). When the Nine Patch is resized, the corner tiles stay the same size whereas the other tiles stretch accordingly.
 
