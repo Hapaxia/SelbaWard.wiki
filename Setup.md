@@ -1,7 +1,7 @@
 # Inclusion
 All drawable classes can be used independant of each other; they don't rely on the other drawable classes.
 
-All drawable classes require Common.hpp and Exception.hpp, regardless of whether or not that class actually throws exceptions.
+All drawable classes require the small header, Common.hpp.
 
 # Namespace
 The standard way to specify the namespace for the drawables is to use the shortcut, sw  
