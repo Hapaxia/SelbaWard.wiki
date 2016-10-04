@@ -21,7 +21,7 @@ creates a starfield that has the specified size ([sf::Vector2f]), the specified 
 
 ## Drawing
 This class inherits from [sf::Drawable] so it is drawn in the same way as all SFML drawables:  
-`window.draw(crosshair);`  
+`window.draw(starfield);`  
 where **window** is an [sf::RenderWindow].
 
 ## Transformations
