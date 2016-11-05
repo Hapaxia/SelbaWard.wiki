@@ -3,7 +3,7 @@ A class to draw a console screen.
 
 The object can be used in a similar fashion to console programming. e.g. moving a cursor around, changing foreground and background colours, "printing" and "reading" strings, "stretching" cells to allow double-height cells, scrolling, and accessing colours and cell values (the 'character' at that position) separately, as well as inverting, flipping and darkening cells using simple cell attributes.
 
-> This class is now at version 2.1. For an overview of the changes to the object, read [its change log][changelog].
+> This class is now at version 2.2. For an overview of the changes to the object, read [its change log][changelog].
 
 # Usage
 ## Alias
@@ -68,7 +68,7 @@ The colours in the palette can be "cycled". That is, shifted - or 'scrolled' in 
 
 "Filling the screen" is very similar to clearing the screen except that it sets every cell in the screen to match the cell that you provide. This allows you to fill the screen with any cell value as well as with any cell attributes.
 
-Parts (or all) of the screen's contents can be copied into a buffer. Multiple buffers can be stored at once. These buffers can then be "pasted" back onto the screen, replacing the cells that they cover. They are pasted starting at the top-left corner of the screen (0, 0) by default but can be pasted elsewhere by providing an offset (which can even be negative). Buffers can even be pasted into stack piles; this creates a number of stack cells in the chosen pile that match the buffer and the locations they should be.
+Parts (or all) of the screen's contents can be copied into a buffer. Multiple buffers can be stored at once. These buffers can then be "pasted" back onto the screen, replacing the cells that they cover. They are pasted starting at the top-left corner of the screen (0, 0) by default but can be pasted elsewhere by providing an offset (which can even be negative). Buffers can even be pasted into stack piles; this creates a number of stack cells in the chosen pile that match the buffer and the locations they should be. Buffers can be added/created and without copying from the screen. The cells of the buffers can also be manipulated directly.
 
 "Reading" is the ability to retrieve information from the cell values. This can be used to get strings from text displayed on the screen. Reading is done very similarly to printing and also uses the two print properties (cursor printing and direct printing).
 
@@ -129,6 +129,9 @@ alias for [sf::Vector2u] used for specifying a specific cell by column and row. 
 - `Offset`  
 alias for [sf::Vector2i] used for specifying an offset by column and row. If added to a print or read stream, the current print properties' location is offset by this amount.
 
+- `Char`  
+A quick class to allow a single character to be passed to the stream without requiring a string.
+
 - `Fg`  
 A quick class to allow the foreground colour to be changed explicitly in the stream. e.g. `<< Fg(10)` changes the foreground colour of the current print properties to palette ID 10. Its constructor takes a Color.
 
@@ -173,6 +176,9 @@ This moves the current print position to (8, 5), changes the foreground colour t
 
 - `cs << "STR";`  
 prints the string, STR, taking into account all character mapping, including mapped cursor commands. This allows cursor control inside the string. For example, "This row has ended.\n" could move the print position to a new line if '\n' is mapped to Cs::CursorCommand::Newline.
+
+- `cs << 'C';`  
+prints the character, C, taking into account all character mapping, including mapped cursor commands. This allows cursor control to be passed as a character. For example, '\n' could move the print position to a new line if '\n' is mapped to Cs::CursorCommand::Newline.
 
 - `<< Cs::Location(x, y)`  
 moves the current print location to the specified Location.
@@ -884,4 +890,4 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::IntRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 
-<sub>(ConsoleScreen v2.1)</sub>
+<sub>(ConsoleScreen v2.2)</sub>
