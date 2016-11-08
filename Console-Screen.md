@@ -3,7 +3,7 @@ A class to draw a console screen.
 
 The object can be used in a similar fashion to console programming. e.g. moving a cursor around, changing foreground and background colours, "printing" and "reading" strings, "stretching" cells to allow double-height cells, scrolling, and accessing colours and cell values (the 'character' at that position) separately, as well as inverting, flipping and darkening cells using simple cell attributes.
 
-> This class is now at version 2.2. For an overview of the changes to the object, read [its change log][changelog].
+> This class is now at version 2.3. For an overview of the changes to the object, read [its change log][changelog].
 
 # Usage
 ## Alias
@@ -62,7 +62,7 @@ The entire screen (all of the cell contents) - or a rectangular selection of cel
 
 The colours in the palette can be "cycled". That is, shifted - or 'scrolled' in one direction in the palette. A range of colours in the palette can be specified to cycle or else the entire palette is cycled. The colours that are shifted/scrolled off the edge of the palette/range wrap onto the opposite side, similarly to the way scroll wrapping works.
 
-"Stack printing" allows you to stack a cell. That is, have multiple characters/tiles displayed on the same cell, layered on top of each other. Stack cells are not used in the same way as the main screen; they are "free" cells that have their own location stored. They can be printed using some special methods which add stack cells to a "pile". There are two piles: under and over. Over allows you to stack cells on top of the main cells. Under allows you to stack cells below the main cells. Note that the under cells are still drawn above (in front of) the background rectangle. Note also that the backgrounds of stack cells are completely ignored. Since they have their own location, scrolling does not affect stack cells. Entire piles can be removed at once but piles are not removed when clearing the screen.
+"Stack printing" allows you to stack a cell. That is, have multiple characters/tiles displayed on the same cell, layered on top of each other. Stack cells are not used in the same way as the main screen; they are "free" cells that have their own location stored. They can be printed using some special methods which add stack cells to a "pile". There are two piles: under and over. Over allows you to stack cells on top of the main cells. Under allows you to stack cells below the main cells. Note that the under cells are still drawn above (in front of) the background rectangle. Note also that the backgrounds of stack cells are completely ignored. Since they have their own location, scrolling does not affect stack cells. Entire piles can be removed at once but piles are not removed when clearing the screen. Stack cells can be given a grid offset when added. That is, a stack cell's position can be moved from its index's position and this position can be off-grid.
 
 "Clearing the screen" is resetting every cell in the screen. This most importantly includes setting the cell values to zero but also sets its colours to the colours in the current print properties although you can specify specific colours to override the print properties.
 
@@ -90,7 +90,7 @@ Used to specify which palette to load (see loadPalette).
 
 - `StretchType`  
 Possible values: None, Top, Bottom or Both.  
-Used to specify the stretch value of the cell or the current stretch type value in print properties. If added to a print stream, the current print properties stretch type value is changed to match. A stretch type of "Both" can also alter the way some cursor commands function.
+Used to specify the stretch value of the cell or the current stretch type value in print properties. If added to a print stream, the current print properties stretch type value is changed to match. A stretch type of "Both" also alters the way some cursor commands function and affects automatic scrolling as well as how the cursor is displayed.
 
 - `CursorCommand`  
 Possible values: None, Newline, Tab, TabReverse, Backspace, Delete, Left, Right, Up, Down, Home, End, HomeLine or EndLine.  
@@ -174,10 +174,10 @@ cs << Cs::Location(8, 5) << Cs::ColorPair(9, 0) << "Some" << Cs::Down(2) << Cs::
 ```
 This moves the current print position to (8, 5), changes the foreground colour to palette colour 9 and the background colour to palette colour 0, prints "Some", moves the print position down two rows, changes the foreground colour to palette colour 10 and then finally prints "text.".
 
-- `cs << "STR";`  
+- `<< "STR";`  
 prints the string, STR, taking into account all character mapping, including mapped cursor commands. This allows cursor control inside the string. For example, "This row has ended.\n" could move the print position to a new line if '\n' is mapped to Cs::CursorCommand::Newline.
 
-- `cs << 'C';`  
+- `<< Cs::Char('C');`  
 prints the character, C, taking into account all character mapping, including mapped cursor commands. This allows cursor control to be passed as a character. For example, '\n' could move the print position to a new line if '\n' is mapped to Cs::CursorCommand::Newline.
 
 - `<< Cs::Location(x, y)`  
@@ -228,7 +228,7 @@ changes the current ColorType colour to either the closest matching palette colo
 - `<< Cs::StretchType::Top`  
 - `<< Cs::StretchType::Bottom`  
 - `<< Cs::StretchType::Both`  
-changes the stretch value of the current print properties to match. "None" means no stretching, "Top" means stretch the top half to fill the cell and "Bottom" means stretch the bottom half to fill the cell. "Both" is special and cause printing to print as if "Top" was chosen but also print the same string on the row below (if there is one) as if "Bottom" was chosen. For this reason, a cell should never be set to "Both"; it should only be used for printing.
+changes the stretch value of the current print properties to match. "None" means no stretching, "Top" means stretch the top half to fill the cell and "Bottom" means stretch the bottom half to fill the cell. "Both" is special and cause printing to print as if "Top" was chosen but also print the same string on the row below (if there is one) as if "Bottom" was chosen. For this reason, a cell should never be set to "Both"; it should only be used for printing. A stretch type of "Both" for the cursor print properties can affect cursor commands, automatic scrolling and how the cursor appears.
 
 - `<< Cs::Affect::None`  
 - `<< (Cs::Affect::Value | Cs::Affect::FgColor)`  
@@ -244,7 +244,7 @@ changes all of the cell attribute flags in the current print properties (the one
 - `<< Cs::CursorCommand::Newline`  
 - `<< Cs::CursorCommand::Backspace`  
 - `<< Cs::CursorCommand::Tab`  
-performs the specified cursor command task. Possible values are: None (does nothing); Newline (moves the print location to the beginning of the row below the current location - note that only cursor printing can cause automatic scrolling); Tab (moves print location to next tab space); TabReverse (move print location to previous tab space); Left, Right, Up and Down (moves print location in that direction by one cell); HomeLine (moves to beginning of current row), EndLine (moves to end of current row), Home (moves to top-left cell), End (moves to bottom-right cell), Delete (clears the cell value at current print location), Backspace (moves the print location left by one cell and clears the cell value at that the new location). Delete and Backspace affect cell contents; Delete only affects cell contents (it doesn't change the print location). If the current stretch value of the current print properties is Cs::StretchType::Both, Delete and Backspace both also clear the cell below the usual cleared cell (if possible) whereas Newline moves down two rows instead of just one. Note that the cursor command affects the current print properties, which is not necessarily the cursor print properties; it can be the direct print properties.
+performs the specified cursor command task. Possible values are: None (does nothing); Newline (moves the print location to the beginning of the row below the current location - note that only cursor printing can cause automatic scrolling); Tab (moves print location to next tab space); TabReverse (move print location to previous tab space); Left, Right, Up and Down (moves print location in that direction by one cell); HomeLine (moves to beginning of current row), EndLine (moves to end of current row), Home (moves to top-left cell), End (moves to bottom-right cell), Delete (clears the cell value at current print location), Backspace (moves the print location left by one cell and clears the cell value at that the new location). Delete and Backspace affect cell contents; Delete only affects cell contents (it doesn't change the print location). If the current stretch value of the current print properties is Cs::StretchType::Both, Delete and Backspace both also clear the cell below the usual cleared cell (if possible) whereas Newline moves down two rows instead of just one. Note that the cursor command affects the current print properties, which is not necessarily the cursor print properties; it can be the direct print properties. Note that if the current stretch type is "Both", the effect of these commands may be altered (mostly uses two rows at a time).
 
 #### Reading
 Only one read can be performed per "stream" but multiple settings can be linked/streamed together like so:
@@ -442,23 +442,23 @@ sets the cell's attributes at the location to the attributeValue provided. The a
 "Under" cells are drawn under (or behind) the main cells (but in front of the cells' background rectangles).  
 Note that the background of all stack cells are ignored completely
 
-- `addOverAt(Location, Cell)`  
-adds the specified cell at the specified location to the "over pile".
+- `addOverAt(Location, Cell, offset)`  
+adds the specified cell at the specified location to the "over pile". The offset ([sf::Vector2f]) specifies how many grid positions to move the cell. The cell can be positioned off-grid by using fractional values. If offset is omitted, offset is zero.
 
-- `addOverAt(Location, char)`  
-adds a cell at the specified location to the "over pile" with the value based of the specified char, using the current print properties.
+- `addOverAt(Location, char, offset)`  
+adds a cell at the specified location to the "over pile" with the value based of the specified char, using the current print properties. The offset ([sf::Vector2f]) specifies how many grid positions to move the cell. The cell can be positioned off-grid by using fractional values. If offset is omitted, offset is zero.
 
-- `addOverAt(Location, string)`  
-adds cells starting from the specified location to the "over pile" with value based on each char in the string, using the current print properties.
+- `addOverAt(Location, string, offset)`  
+adds cells starting from the specified location to the "over pile" with value based on each char in the string, using the current print properties. The offset ([sf::Vector2f]) specifies how many grid positions to move the cell. The cell can be positioned off-grid by using fractional values. If offset is omitted, offset is zero.
 
-- `addUnderAt(Location, Cell)`  
-adds the specified cell at the specified location to the "under pile".
+- `addUnderAt(Location, Cell, offset)`  
+adds the specified cell at the specified location to the "under pile". The offset ([sf::Vector2f]) specifies how many grid positions to move the cell. The cell can be positioned off-grid by using fractional values. If offset is omitted, offset is zero.
 
-- `addUnderAt(Location, char)`  
-adds a cell at the specified location to the "under pile" with the value based of the specified char, using the current print properties.
+- `addUnderAt(Location, char, offset)`  
+adds a cell at the specified location to the "under pile" with the value based of the specified char, using the current print properties. The offset ([sf::Vector2f]) specifies how many grid positions to move the cell. The cell can be positioned off-grid by using fractional values. If offset is omitted, offset is zero.
 
-- `addUnderAt(Location, string)`  
-adds cells starting from the specified location to the "under pile" with value based on each char in the string, using the current print properties.
+- `addUnderAt(Location, string, offset)`  
+adds cells starting from the specified location to the "under pile" with value based on each char in the string, using the current print properties. The offset ([sf::Vector2f]) specifies how many grid positions to move the cell. The cell can be positioned off-grid by using fractional values. If offset is omitted, offset is zero.
 
 - `clearOversAt(Location)`  
 removes all cells from the "over pile" that are located at the specified location.
@@ -501,6 +501,12 @@ removes the buffer specified by the buffer **index**.
 
 - `removeAllBuffers()`  
 removes all stored buffers.
+
+- `addBuffer(size)`  
+adds a buffer of the given size ([sf::Vector2u]). If size is omitted, size becomes 1 x 1. The index of the new buffer is returned.
+
+- `resizeBuffer(index, size)`  
+changes the size of the buffer specified by index to the new size ([sf::Vector2u]) given.
 
 - `pasteOver(offset)`  
 pastes the buffer offset by the specified offset ([sf::Vector2i]) onto the "over pile" by creating "over cells" for each of the cells in the buffer. If offset is omitted, offset becomes (0, 0).
@@ -672,6 +678,9 @@ changes multiple attributes of the cell at index to the value specified by attri
 - `cell(unsigned int index)`  
 returns a reference to the actual cell stored in the class at the index specified. Note that modifying directly cannot cause the screen to be updated automatically.
 
+- `bufferCell(unsigned int bufferIndex, unsigned int cellIndex)`  
+returns a reference to the actual cell specified by cellIndex that is stored in the buffer specifed by bufferIndex. Note that modifying directly cannot cause the screen to be updated automatically.
+
 ## Information
 ### Setup
 - `getMode()`  
@@ -800,6 +809,9 @@ returns an unsigned int of the number of colours in the palette. There must alwa
 - `getNumberOfBuffers()`  
 returns an unsigned int of the number of buffers that are currently stored.
 
+- `getSizeOfBuffer(index)`  
+returns an [sf::Vector2u] of the size of the specified buffer.
+
 ### Direct Manipulation
 - `peek(unsigned int index)`  
 returns a type `Cs::Cell` (a copy of the entire cell) from the cell at index
@@ -890,4 +902,4 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::IntRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 
-<sub>(ConsoleScreen v2.2)</sub>
+<sub>(ConsoleScreen v2.3)</sub>
