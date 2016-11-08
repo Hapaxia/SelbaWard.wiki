@@ -112,7 +112,7 @@ cs.setPosition(sf::Vector2f(window.getSize() / 2u));
 If you run the program now, you will see a screen with a black background in the centre of the window and it has a small, white cursor at the top left of the screen.
 
 ### Printing
-Printing is the primary task in Console Screen; the most common printing task  is outputting strings to the screen.
+Printing is the primary task in Console Screen; the most common printing task is outputting strings to the screen.
 
 Printing is done by streaming directly into a Console Screen object.  
 `cs << "Hello";`
@@ -144,22 +144,24 @@ We change the mode to the number of cells we want.
 
 At the moment, our program shows a screen with fewer cells since we've reduced the mode. However, we want the screen size to be doubled so that each cell is double-sized.
 
-We can simply multiply the size provided by getPerfectSize so that it displays at double size:  
-`cs.setSize(cs.getPerfectSize() * 2.f);`
+We can simply change the scale (as with normal SFML drawables) so that it displays at double size:  
+`cs.setScale({ 2.f, 2.f });`
+
+> We could also multiply the size provided by getPerfectSize and leave the scale at 1.
 
 Now we have a screen of approximately the same size as the original screen but with half the number of columns and approximately half the number of rows and therefore each cell is now shown larger.
 
-Note that changing the mode also clears the screen so we change it before doing any printing.
+Note that changing the mode also clears the screen so we change it before doing any printing. We must also set the mode before the call to getPerfectSize as the perfect size is calculated using the current mode (see below).
 
 > The perfect size is calculated by multiplying the texture tile size by the mode.  
 > This means that our current "perfect" size is:  
 > _columns: 8 x 40 = 320_  
 > _rows: 12 x 22 = 264_  
-> So, our current screen's size is (we are drawing at double size):  
+> So, our current screen's final display size is (we have scaled to double size):  
 > _columns: 8 x 40 x 2 = 640_  
 > _rows: 12 x 22 x 2 = 528_
 >
-> The size used earlier was just the perfect size directly (without doubling):  
+> The size used earlier was just the perfect size directly (without scaling):  
 > _columns: 8 x 80 = 640_  
 > _rows: 12 x 45 = 540_
 
@@ -169,7 +171,7 @@ The screen starts in a clear state and is cleared whenever the mode is changed. 
 For our program, we are going to clear what we have done so far and print something else instead:  
 ```c++
 cs.clear();
-cs << "Welcome to the new world!";
+cs << "Welcome to the new world!" << Cs::CursorCommand::Newline;
 ```
 This goes just after the previous print stream.
 
@@ -178,7 +180,7 @@ Note that the cursor is automatically reset back to the top-left corner of the s
 > A cell's "value" indicates which texture tile it will draw. When the cell is clear - and the value is zero - it is using the very first tile. This texture tile should almost always be a completely transparent rectangle, as it is in the texture we are using.
 
 You can now run the program and see the result - the first text printed is cleared and replaced by the second text, as if the first text never existed:  
-[<img alt="Final" src="http://i.imgur.com/BBnRTGI.png" width="408px">](http://i.imgur.com/BBnRTGI.png)
+[<img alt="Final" src="http://i.imgur.com/bgaEqjy.png" width="408px">](http://i.imgur.com/bgaEqjy.png)
 
 That concludes the tutorial on the basics.
 
@@ -205,13 +207,14 @@ int main()
 	cs.setTextureTileSize({ 8, 12 });
 	cs.setNumberOfTextureTilesPerRow(16);
 	cs.setMode({ 40, 22 });
-	cs.setSize(cs.getPerfectSize() * 2.f);
+	cs.setSize(cs.getPerfectSize());
+	cs.setScale({ 1.f, 1.f });
 	cs.setOrigin(cs.getSize() / 2.f);
 	cs.setPosition(sf::Vector2f(window.getSize() / 2u));
 
 	cs << "Hello" << Cs::CursorCommand::Newline << "World!";
 	cs.clear();
-	cs << "Welcome to the new world!";
+	cs << "Welcome to the new world!" << Cs::CursorCommand::Newline;
 
 	while (window.isOpen())
 	{
