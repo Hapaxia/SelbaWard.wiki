@@ -288,7 +288,7 @@ performs the specified cursor command task. Possible values are: None (does noth
 
 ### Setup
 - `setMode(sf::Vector2u)`  
-takes an [sf::Vector2u] that represents the mode, which is the number of cells used to fit the screen. The mode can be provided in the constructor (see above in declaration) but can also be used here to change the mode at any time.
+takes an [sf::Vector2u] that represents the mode, which is the number of cells used to fit the screen. The mode can be provided in the constructor (see above in declaration) but can also be used here to change the mode at any time. Changing the mode clears the screen and clears the entire stack. However, buffers persist over mode changes so can be used to copy content before changing the mode and pasting the content after a mode change.
 
 ### Texture Setup
 - `setTexture(sf::Texture)`  
