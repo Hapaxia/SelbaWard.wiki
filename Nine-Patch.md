@@ -32,6 +32,9 @@ sets the size ([sf::Vector2f]) of the final object (before transformations)
 - `resetSize()`  
 resets the size ([sf::Vector2f]) of the final object (before transformations) to match the current texture
 
+- `setColor(color)`  
+sets the colour ([sf::Color]) of the Nine Patch.
+
 ### Information
 - `getSize()`  
 returns a [sf::Vector2f] of the current size of the final object (before transformations)
@@ -44,6 +47,9 @@ returns an [sf::FloatRect][sf::Rect] that contains the Nine Patch _after_ any SF
 
 - `getContentArea()`  
 returns an [sf::FloatRect][sf::Rect] that contains the target area designed for content - _after_ any SFML transformations.
+
+- `getColor()`  
+returns an [sf::Color] of the current colour.
 
 # Simple Example
 ```c++
@@ -107,4 +113,4 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 
-<sub>(NinePatch v1.2)</sub>
+<sub>(NinePatch v1.3)</sub>
