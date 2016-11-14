@@ -7,6 +7,7 @@
 <nobr>| |</nobr> [<nobr>Color Pair</nobr>](#color-pair)
 <nobr>| |</nobr> [<nobr>Destination Shortcuts</nobr>](#destination-shortcuts)
 <nobr>| |</nobr> [Palette](#palette)
+<nobr>| |</nobr> [Commands](#commands)
 <nobr>| |</nobr> [<nobr>Clearing The Screen</nobr>](#clearing-the-screen)
 <nobr>| |</nobr> [<nobr>The Final Program</nobr>](#the-final-program)
 
@@ -154,6 +155,80 @@ Although it is a lot longer, it is obviously also a lot clearer.
 > The namespace for the palette enums are "sw::Palette::" + the name of the palette + "::" + the name of the colour.
 > Each palette has its own enum so you must use the correct enum for its palette. If the palette is changed, the enum may no longer represent the colour to which it seems.
 
+### Commands
+A Color can also, instead of storing a palette ID, store a ColorCommand.
+
+These commands represent which colour to use based on its opposite colour.
+
+> "Opposite" means the ColorType _not_ representing this colour i.e. foreground's opposite is background and background's opposite is foreground.
+
+Let's compare. First we set up basic yellow-on-blue colours and print "A":  
+`cs << Cs::ColorPair(sw::Palette::Default::Yellow, sw::Palette::Default::Blue) << "A";`
+
+One possible value of ColorCommand is "Opposite".  
+A Color set to ColorCommand::Opposite will use the colour of its opposite directly.
+
+Although adding a ColorCommand directly to the stream is not possible, the ColorCommand can be used to construct a Color which can be streamed directly (even containing a command). Since the current ColorType is Foreground, we can change the foreground to ColorCommand::Opposite and print "B":  
+`cs << Cs::Color(s::ColorCommand::Opposite) << "B";`
+
+> Here, the background isn't changed and the foreground is changed to match the background. This results in both being identical. Using our text texture makes the text invisible.
+
+Next, we change both colours using ColorPair. The foreground is changed back to yellow but the background is now set to Opposite. We then print "C":  
+`cs << Cs::ColorPair(sw::Palette::Default::Yellow, Cs::ColorCommand::Opposite) << "C";`
+
+> This time, Opposite instructs the background to match the foreground so, again, the text should be invisible but this time yellow.
+
+Lastly, we change the foreground to Opposite and print "D". This means that both background and foreground are Opposite:  
+`cs << Cs::Fg(Cs::ColorCommand::Opposite) << "D" << Cs::CursorCommand::Newline;`
+
+> If foreground and background are both set to a colour command, they both get shown as 0 (black in the default palette).
+
+Another possible value of ColorCommand is "Invert".
+A Color set to Invert will take its opposite colour (as above), invert it (inverts R, G and B components) and then find the closest matching colour in the palette to the resulting inverted colour.
+
+We set the background to blue and the foreground to Invert and print "E":  
+`cs << Cs::ColorPair(Cs::ColorCommand::Invert, sw::Palette::Default::Blue) << "E";`
+
+When updating the screen, the foreground colour of any cells with a Color matching ColorCommand::Invert takes the background colour, which is blue here, and inverts it, which would be yellow in this case. It then finds the closest match in the palette and that is, of course, yellow. The cell then becomes updated as if the foreground colour is the palette ID that is the closest match; in this case, the foreground shows as yellow.
+
+> Cells continue to contain the colour commands until changed. The resulting colour is only calculated during an update. This means that if its opposite colour is changed, the command may result in a differing colour.
+> By default, updates are perfomed automatically whenever a change is applied.
+
+We then changed the background to red, print "F" and add a new line cursor command:  
+`cs << Cs::Bg(sw::Palette::Default::Red) << "F" << Cs::CursorCommand::Newline;`
+
+This shows that how the Invert command is dependant on the colour of its opposite.
+
+We can see this more fully if we output each of the palette colours as backgrounds while leaving the foreground to Invert. We output the palette ID in the foreground colour:
+```c++
+for (unsigned int i{ 0u }; i < cs.getPaletteSize(); ++i)
+	cs << Cs::Bg(i) << std::to_string(i);
+cs << Cs::CursorCommand::Newline;
+```
+
+Note that we've added a newline too.
+
+Looking at the palette output, you can see that number 7 seems invisible. This is because the background colour is mid-grey and inverting mid-grey, you get... mid-grey!
+
+One other possible value for ColorCommand is "Contrast".
+A Color set to Contrast will take its opposite colour (as above), choose black or white depending on which is furthest from that colour and then find the closest matching colour to that chosen black or white (if they aren't stored in the palette.
+
+Again, we can see it in action by outputting the palette as background and using Contrast for the foreground.
+
+First, we set the foreground colour to contrast:  
+`cs << Cs::Fg(Cs::ColorCommand::Contrast);`
+
+Then, we output the palette as before:
+```c++
+for (unsigned int i{ 0u }; i < cs.getPaletteSize(); ++i)
+	cs << Cs::Bg(i) << std::to_string(i);
+cs << Cs::CursorCommand::Newline;
+```
+
+Running the program now, you can see that using Contrast for the foreground forces it to be black when the background is a brighter colour and white when the background is a darker colour.
+
+> Whether a contrasted colour should be black or white is determined by the "relative luminance" of its opposite colour.
+
 ### Clearing The Screen
 When clearing the screen, the empty, clear cells have their colours set to the currently set foreground and background colours. This means that you if you have blue foreground colour and yellow background colour, the entire cleared screen will now have those colours.
 
@@ -163,8 +238,17 @@ You can specify a different pair of colours to use instead of the current ones b
 You can also specify just a Color to use as the screen's cells' background colour; the current foreground colour is still used for the new foreground. This clears the screen with a background colour of cyan (note that the foreground is still red from the previous output so the foreground of the cleared screen's cells is red:  
 `cs.clear(Cs::Color(sw::Palette::Default::Cyan));`
 
+In addition, you can specify a ColorCommand to use as the background for the clear. This uses the current foreground colour along with the specified ColorCommand to determine the background colour with which to clear the screen.
+
+It is even possible to provide a ColorPair that contains a ColorCommand for either the foreground or the background and it will clear the screen with those colour commands (the commands are stored in the colour for that cell):  
+`cs.clear(Cs::ColorPair(Cs::ColorCommand::Invert, sw::Palette::Default::Red));`
+
+This will clear with a red background and the foreground colour of the cells being set to the Invert command. This would display as cyan on red.
+
+Note that, although it is possible to clear with both colours being commands, it is not recommended as it will show as colour zero on colour zero.
+
 Before running the program, make sure that you remove (or comment out) any clear commands that you added during this tutorial. Then, you can run the program and see the result - multiple lines of text in different colours (foreground and backgrounds were changed):  
-[<img alt="Final" src="http://i.imgur.com/DVsjbxq.png" width="408px">](http://i.imgur.com/DVsjbxq.png)
+[<img alt="Final" src="http://i.imgur.com/qZEIATM.png" width="408px">](http://i.imgur.com/qZEIATM.png)
 
 That concludes the tutorial on colour.
 
@@ -185,7 +269,7 @@ int main()
 	if (!csTexture.loadFromFile("PATH/Windows Console ASCII.png"))
 		return EXIT_FAILURE;
 
-	sf::RenderWindow window(sf::VideoMode(800, 600), "Console Screen tutorial - Colour", sf::Style::Default);
+	sf::RenderWindow window(sf::VideoMode(800, 600), "Console Screen tutorial - Colour");
 
 	Cs cs;
 	cs.setTexture(csTexture);
@@ -208,8 +292,30 @@ int main()
 	cs << Cs::ColorPair(0, 14) << "Black on yellow" << Cs::CursorCommand::Newline;
 	cs << Cs::ColorPair(9, 0) << "blue " << Cs::Fg(8) << "grey " << Cs::Fg(10) << "red " << Cs::Bg(7) << "light grey background" << Cs::CursorCommand::Newline;
 	cs << Cs::ColorPair(sw::Palette::Default::Blue, sw::Palette::Default::Black) << "blue " << Cs::Fg(sw::Palette::Default::Gray) << "grey " << Cs::Fg(sw::Palette::Default::Red) << "red " << Cs::Bg(sw::Palette::Default::DarkWhite) << "light grey background" << Cs::CursorCommand::Newline;
+
+	// ColorCommand::Opposite
+	cs << Cs::ColorPair(sw::Palette::Default::Yellow, sw::Palette::Default::Blue) << "A";
+	cs << Cs::Color(Cs::ColorCommand::Opposite) << "B";
+	cs << Cs::ColorPair(sw::Palette::Default::Yellow, Cs::ColorCommand::Opposite) << "C";
+	cs << Cs::Fg(Cs::ColorCommand::Opposite) << "D";
+
+	// ColorCommand::Invert
+	cs << Cs::ColorPair(Cs::ColorCommand::Invert, sw::Palette::Default::Blue) << "E";
+	cs << Cs::Bg(sw::Palette::Default::Red) << "F" << Cs::CursorCommand::Newline;
+	for (unsigned int i{ 0u }; i < cs.getPaletteSize(); ++i)
+		cs << Cs::Bg(i) << std::to_string(i);
+	cs << Cs::CursorCommand::Newline;
+
+	// ColorCommand::Contrast
+	cs << Cs::Fg(Cs::ColorCommand::Contrast);
+	for (unsigned int i{ 0u }; i < cs.getPaletteSize(); ++i)
+		cs << Cs::Bg(i) << std::to_string(i);
+	cs << Cs::CursorCommand::Newline;
+	
+	// clear()
 	//cs.clear(Cs::ColorPair(sw::Palette::Default::Black, sw::Palette::Default::White));
 	//cs.clear(Cs::Color(sw::Palette::Default::Cyan));
+	//cs.clear(Cs::ColorPair(Cs::ColorCommand::Invert, sw::Palette::Default::Red));
 
 	while (window.isOpen())
 	{
@@ -229,7 +335,6 @@ int main()
 
 	return EXIT_SUCCESS;
 }
-
 ```
 
 ----
