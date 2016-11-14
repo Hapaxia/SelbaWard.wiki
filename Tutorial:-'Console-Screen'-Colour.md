@@ -121,23 +121,24 @@ As you can see, you can easily mix ColorPairs, Fgs and Bgs within the stream as 
 ### Palette
 Colours in Console Screen are stored in a palette and then any colour changes used for the output just changes which colour in the palette is used.
 
-The default palette (Console Screen has multiple palettes available) is loaded automatically and has 16 colours i.e. palette ID 0 - 15. The first 8 (0-7) are darker versions of the last 8 (8-15). The colours are:  
-0. black
-1. dark blue
-2. dark red
-3. dark magenta
-4. dark green
-5. dark cyan
-6. dark yellow
-7. dark white (medium gray)
-8. gray (light black/dark gray)
-9. blue
-10. red
-11. magenta
-12. green
-13. cyan
-14. yellow
-15. white
+The default palette (Console Screen has multiple palettes available) is loaded automatically and has 16 colours i.e. palette ID 0 - 15. The first 8 (0-7) are darker versions of the last 8 (8-15). The colours are:
+
+- 0 - black
+- 1 - dark blue
+- 2 - dark red
+- 3 - dark magenta
+- 4 - dark green
+- 5 - dark cyan
+- 6 - dark yellow
+- 7 - dark white (medium gray)
+- 8 - gray (light black/dark gray)
+- 9 - blue
+- 10 - red
+- 11 - magenta
+- 12 - green
+- 13 - cyan
+- 14 - yellow
+- 15 - white
 
 The above colours are the values used in the earlier code to change the colours.
 
