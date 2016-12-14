@@ -33,7 +33,7 @@ Exhibits are parts of a texture with an attached anchor. An exhibit is offset so
 
 Exhibits added range from exhibit number 1 to exhibit number 'number of exhibits'. That is, the exhibition number (for custom added exhibitions) starts at 1, not 0. However, the exhibit number zero can still be used; it always specifies the entire texture with a zeroed anchor. Therefore, any 'setting' methods cannot specify exhibit number zero as it cannot be modified. An attempt to use modify exhibit number zero will result in undefined behaviour.
 
-sw::GallerySprite::Exhibit (hereafter shortened to just Exhibit) has two members: rectangle, which is the texture rectangle ([sf::IntRect]) of the exhibit in the texture, and anchor, which is the exhibit's anchor ([sf::Vector2f]). The anchor is specified as an offset from the exhibit's top-left corner.
+sw::GallerySprite::Exhibit (hereafter shortened to just Exhibit) has two members: rectangle, which is the texture rectangle ([sf::FloatRect]) of the exhibit in the texture, and anchor, which is the exhibit's anchor ([sf::Vector2f]). The anchor is specified as an offset from the exhibit's top-left corner.
 
 - `addExhibit(Exhibit exhibit)`  
 adds an exhibit to the gallery. Also returns the exhibit number. Note that specifying only an [sf::FloatRect] here would implicitly create an exhibit with that rectangle and a zero anchor.
@@ -41,8 +41,8 @@ adds an exhibit to the gallery. Also returns the exhibit number. Note that speci
 - `setExhibit(unsigned int exhibitNumber, Exhibit exhibit)`  
 changes the exhibit specified by exhibitNumber to the supplied exhibit.
 
-- `setRect(unsigned int exhibitNumber, sf::IntRect rect)`  
-changes just the texture rectangle of the exhibit specified by exhibitNumber to the supplied rectangle ([sf::IntRect]).
+- `setRect(unsigned int exhibitNumber, sf::FloatRect rect)`  
+changes just the texture rectangle of the exhibit specified by exhibitNumber to the supplied rectangle ([sf::FloatRect]).
 
 - `setAnchor(unsigned int exhibitNumber, sf::Vector2f anchor)`  
 changes just the anchor of the exhibit specified by exhibitNumber to the supplied anchor ([sf::Vector2f]).
@@ -87,7 +87,7 @@ returns an const reference to the [sf::Texture] used by the Gallery Sprite.
 returns the Exhibit (sw::GallerySprite::Exhibit) specified by exhibitNumber. If exhibitNumber is omitted, exhibit zero is returned. Note that this is a copy of the stored exhibit.
 
 - `getRect(unsigned int exhibitNumber)`  
-returns the texture rectangle ([sf::IntRect]) of the exhibit specified by exhibitNumber. If exhibitNumber is omitted, exhibit zero is used. Note that this is a copy of the stored rectangle.
+returns the texture rectangle ([sf::FloatRect]) of the exhibit specified by exhibitNumber. If exhibitNumber is omitted, exhibit zero is used. Note that this is a copy of the stored rectangle.
 
 - `getAnchor(unsigned int exhibitNumber)`  
 returns the anchor ([sf::Vector2f]) of the exhibit specified by exhibitNumber. If exhibitNumber is omitted, exhibit zero is used. Note that this is a copy of the stored anchor.
@@ -127,10 +127,10 @@ int main()
     if (!texture.loadFromFile("resources/Simple Tileset.png"))
         return EXIT_FAILURE;
     sw::GallerySprite sprite(texture); // create Gallery Sprite that uses 'texture'
-    sprite.addExhibit({ { 0, 0, 32, 32 } }); // add exhibit (number 1) representing top-left tile
-    sprite.addExhibit({ { 32, 0, 32, 32 } }); // add exhibit (number 2) representing top-right tile
-    sprite.addExhibit({ { 0, 32, 32, 32 } }); // add exhibit (number 3) representing bottom-left tile
-    sprite.addExhibit({ { 32, 32, 32, 32 } }); // add exhibit (number 4) representing bottom-right tile
+    sprite.addExhibit({ { 0.f, 0.f, 32.f, 32.f } }); // add exhibit (number 1) representing top-left tile
+    sprite.addExhibit({ { 32.f, 0.f, 32.f, 32.f } }); // add exhibit (number 2) representing top-right tile
+    sprite.addExhibit({ { 0.f, 32.f, 32.f, 32.f } }); // add exhibit (number 3) representing bottom-left tile
+    sprite.addExhibit({ { 32.f, 32.f, 32.f, 32.f } }); // add exhibit (number 4) representing bottom-right tile
     sf::Clock clock;
     while (window.isOpen())
     {
@@ -181,8 +181,7 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
 [sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
-[sf::IntRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [sf::FloatRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [sf::Sprite]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Sprite.php
 
-<sub>(GallerySprite v1.0)</sub>
+<sub>(GallerySprite v1.1)</sub>
