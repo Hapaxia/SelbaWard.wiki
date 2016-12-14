@@ -32,7 +32,7 @@ This class inherits from [sf::Transformable] so it has all the usual SFML transf
 sets the colour of the line to the specified [sf::Color], regardless of whether it's a so-called thick line or infinitely thin line.
 
 - `setThickness(thickness)`  
-changes the width of the line. If the value passed to this method is zero, the line becomes "infinitely thin" and is rendered as a pixel-wide line, otherwise it's rendered as a transformed [sf::RectangleShape] with the given thickness. This is a templated method so the thickness value can be any type that can be cast to a float. This also applies to the thickness parameter in the constructor.
+changes the width of the line. If the value passed to this method is zero, the line becomes "infinitely thin" and is rendered as a pixel-wide line, otherwise it's rendered as a quad with the given thickness. This is a templated method so the thickness value can be any type that can be cast to a float. This also applies to the thickness parameter in the constructor.
 
 - `setPoints(sf::Vector2f startPosition, sf::Vector2f endPosition);`  
 sets both positions of the line to the specified [sf::Vector2f]s.
@@ -54,8 +54,8 @@ The examples will use the first option.
 - `setTexture(sf::Texture)`  
 sets the [sf::Texture] to use for the line if it is a thick line. If the texture is omitted, no texture will be used.
 
-- `setTextureRect(sf::IntRect textureRect)`  
-sets the rectangle ([sf::IntRect]) of the texture to use for a thick line.
+- `setTextureRect(sf::FloatRect textureRect)`  
+sets the rectangle ([sf::FloatRect]) of the texture to use for a thick line. Note that the line's texture is applied as if the line is drawn horizontally, left-to-right.
 
 ## Bounds
 This class inherits from [sf::Transformable] so all the usual [SFML] transformations (setPosition, move, rotate, setOrigin, scale etc.) can be applied to the line.
@@ -65,11 +65,14 @@ Local bounds form the bounding rectangle of the line _before_ [SFML]'s transform
 Global bounds form the bounding rectangle of the line _after_ [SFML]'s transformations have been applied.  
 The [SFML] transformations are based on the origin and may cause unexpected effects if the origin is not explicitly set to where it should be (usually one of the line's ends or its centre).
 
-**Note: the bounds form the bounding rectangle of the line's "points" and therefore _do not_ take into account the width of the line.**
+**Note: the bounds take into account the width of the line.**
 
 ## Information
 - `getPoint(unsigned int pointIndex)`  
-returns a [sf::Vector] representing the position of the point specified by pointIndex, which is an unsigned int and can take all of the same values as the pointIndex in setPoint() above.
+returns an [sf::Vector2f] representing the position of the point specified by pointIndex, which is an unsigned int and can take all of the same values as the pointIndex in setPoint() above.
+
+- `getColor()`  
+returns an [sf::Color] representing the line's current colour.
 
 - `getTexture()`  
 returns a const reference to the texture used by the thick line. Only use if the Line has a texture set.
@@ -118,9 +121,9 @@ The code above displays:
 [sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
 [sf::RectangleShape]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RectangleShape.php
 [sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::IntRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
+[sf::FloatRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
 [sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
 [sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
 
-<sub>(Line v1.1)</sub>
+<sub>(Line v1.2)</sub>
