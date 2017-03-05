@@ -1,6 +1,8 @@
 # Introduction
 A class to draw a composite line, which is made up of multiple smaller lines. The lines can be interpolated either linearly or using Bezier in conjunction with vertex handles to display a (composite) Bezier curve.
 
+The Spline can be infinitely thin - and always drawn as single pixel wide - or have any thickness.
+
 # Usage
 
 ## Declaration
@@ -24,11 +26,14 @@ Spline has its own vertex type which stores its position and two offsets: front 
 ## Manipulation
 
 ### Global
+- `setThickness(thickness)`  
+changes the thickness of the Spline. If **thickness** is zero, the Spline is drawn using sf::LineStrip (or whichever primitive type is chosen - see below) otherwise it is drawn using sf::TriangleStrip. This method is templated so the thickness parameter can be any type (it's casted to a float).
+
 - `setColor(sf::Color)`  
 changes the colour of the spline to the specified [sf::Color]
 
 - `setPrimitiveType(sf::PrimitiveType)`  
-changes the [sf::PrimitiveType] used to display the spline
+changes the [sf::PrimitiveType] used to display the (standard thin) spline
 
 - `reserveVertices(unsigned int)`  
 reserves the memory for a specific (or expected maximum) sized spline. If reservations are required, reserveVertices() should be called after setting interpolation steps
@@ -42,14 +47,14 @@ updates the visual representation of the spline from the current state of the Sp
 - `setInterpolationSteps(unsigned int)`  
 informs the Spline how many times each line segment (between two vertices) should be interpolated. Starting with start and end points for a segment, if interpolation steps is set to 5, there will be 7 points for that segment. Interpolation is unnoticable when the spline is a continous, solid line and linearly interpolated
 
-- `setBezierInterpolationEnabled(bool)`  
+- `setBezierInterpolation(bool)`  
 enables or disables bezier interpolation of line segments. If enabled, the vertices' handles are used create a Bezier curve, otherwise the vertices are interpolated linearly, creating straight lines
 
-- `setHandleMirrorLockEnabled(bool)`  
+- `setHandleMirrorLock(bool)`  
 enables or disables a lock that constrains a handle to the mirror of its opposite - whenever a handle is changed. Mirror Lock and Angle Lock are not exclusive - they can be enabled or disabled separately
 
-- `setHandleAngleLockEnabled(bool)`  
-enables or disables a lock that constrains a handle so that its angle is the mirror of its opposite handle - whenever a handle is changed. The angle is mirror but the constrained handle keeps its length. Mirror Lock and Angle Lock are not exclusive - they can be enabled or disabled separately
+- `setHandleAngleLock(bool)`  
+enables or disables a lock that constrains a handle so that its angle is the mirror of its opposite handle - whenever a handle is changed. The angle is mirrored but the constrained handle keeps its length. Mirror Lock and Angle Lock are not exclusive - they can be enabled or disabled separately
 
 ### Vertices
 - `addVertex(unsigned int index, sf::Vector2f position)`  
@@ -116,13 +121,16 @@ returns the index of the last vertex
 - `getHandlesVisible()`  
 returns bool of the current state of handle visibility
 
+- `getThickness()`  
+returns a float representing the thickness setting of the spline. A zero value is returned for "infinitely thin" splines (does not generate thick spline using a triangle strip).
+
 - `getColor()`  
-returns an [sf::Color] representing the colour of the spline
+returns an [sf::Color] representing the colour of the spline.
 
 - `getInterpolationSteps()`  
 returns the current number of interpolation steps. Zero is no interpolation
 
-- `getBezierInterpolationEnabled()`  
+- `getBezierInterpolation()`  
 returns true if Bezier interpolation is enabled
 
 - `getPrimitiveType()`  
@@ -215,3 +223,5 @@ Note: more examples are available in [the examples folder](https://github.com/Ha
 [sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
 [sf::PrimitiveType]: http://www.sfml-dev.org/documentation/2.3/group__graphics.php#ga5ee56ac1339984909610713096283b1b
+
+<sub>(Spline v1.1)</sub>
