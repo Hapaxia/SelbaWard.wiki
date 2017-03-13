@@ -206,6 +206,74 @@ int main()
 The code above displays:  
 ![Simple Example](http://i.imgur.com/6Xsndt8.png)
 
+# Simple Example 3
+(thick Spline)
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/Spline.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick) simple example", sf::Style::Default);
+    window.setVerticalSyncEnabled(true);
+    const sf::Vector2f windowCenter{ sf::Vector2f(window.getSize() / 2u) };
+    sw::Spline spline;
+    spline.addVertices({ { 150.f, 300.f }, { 150.f, 100.f }, { 300.f, 200.f } }); // 3 vertices
+    spline.setThickness(40); // very thick spline
+    spline.update();
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(spline);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example](http://i.imgur.com/2zzYDrD.png)
+
+# Simple Example 4
+(thick Bezier Spline)
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/Spline.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick and smoothed) simple example", sf::Style::Default);
+    window.setVerticalSyncEnabled(true);
+    const sf::Vector2f windowCenter{ sf::Vector2f(window.getSize() / 2u) };
+    sw::Spline spline;
+    spline.addVertices({ { 150.f, 300.f },{ 150.f, 100.f },{ 300.f, 200.f } }); // 3 vertices
+    spline.setFrontHandle(0, { -100.f, -50.f }); // forward handle of first vertex (toward middle vertex)
+    spline.setBackHandle(2, { -50.f, 100.f }); // backward handle of last vertex (towards middle vertex)
+    spline.setBezierInterpolation(); // enable curvature
+    spline.setInterpolationSteps(30u);
+    spline.setThickness(40); // very thick spline
+    spline.update();
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(spline);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example](http://i.imgur.com/wpNKarD.png)
+
 Note: more examples are available in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples).
 
 
