@@ -16,7 +16,7 @@ Note: you can use the full namespace even if you are having no problems with nam
 
 # SFML
 All of these drawables are designed to work with [SFML] v2, which is required.  
-You can download the latest version [here][SFML Downloads] (the official site).
+Using the latest version is recommended and can be downloaded [here][SFML Downloads] (the official site).
 
 Since it uses the Graphics module, you will need to link to (at least) the following libraries:  
 **sfml-graphics**, **sfml-window**, **sfml-system**  
