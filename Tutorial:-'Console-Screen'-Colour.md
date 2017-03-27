@@ -50,9 +50,7 @@ int main()
 		while (window.pollEvent(event))
 		{
 			if (event.type == sf::Event::Closed)
-			{
 				window.close();
-			}
 		}
 
 		window.clear(sf::Color(128, 128, 128));
@@ -78,7 +76,7 @@ To see the change in colour, we can output some more text:
 `cs << "Hello";`
 
 Since we can chain everything that is streamed, we can put the colour change and the text into one chain. In fact, we can even chain multiple colours and texts as well as a new-line cursor command so we change the above two outputs to:  
-`cs << Cs::Color(12) << "Hello " << Cs::Color(11) << "World" << Cs::Color(14) << "!" << Cs::CursorCommand::Newline;`
+`cs << Cs::Color(11) << "Hello " << Cs::Color(12) << "World" << Cs::Color(9) << "!" << Cs::CursorCommand::Newline;`
 
 If you run the program now, you will see that below the white "Welcome to the new world!" from the starting point, there is now a sentence saying "Hello world!" in different colours: hello in magenta, world in green and the exclamation mark in blue.
 
@@ -87,7 +85,7 @@ The background colour can be considered the rest of the cell that isn't foregrou
 
 > The background of a cell is a solid colour that is drawn below the foreground texture. Any transparencies in the foreground will allow the background to show through.
 
-To change the background colour, we need to change the ColorType:  
+To change the background colour, we can change the ColorType:  
 `cs << Cs::ColorType::Background;`
 
 > A streamed Cs::Color changes the colour of the current destination, which can be the foreground or the background. The destination defaults to foreground. The destination can be changed using Cs::ColorType.
@@ -100,7 +98,7 @@ On running the program, you will notice that the words "yellow" and "cyan" both 
 Of course, we can change both colours in the same stream by using ColorType:  
 `cs << Cs::Color(12) << "blue on green" << Cs::CursorCommand::Newline << Cs::Color(15) << Cs::ColorType::Foreground << Cs::Color(10) << "red on white" << Cs::CursorCommand::Newline;`
 
-Following through the chain, you should be able to work out what that line of code does: the destination colour is still background from the previous line so Cs::Color(12) changes the background to green and the foreground colour is still blue from the previous line, it outputs "blue on green" in blue text on a green background and moves to a new line, since the destination is still background, Cs::Color(15) changes the background to white, Cs::Color::Foreground changes the destination to foreground and then Cs::Color(10) changes the foreground to red, it outputs "red on white" in red text on a white background and finally moves to a new line.
+Following through the chain, you should be able to work out what that line of code does: the destination colour is still background from the previous section so Cs::Color(12) changes the background to green and the foreground colour is still blue from the previous line, it outputs "blue on green" in blue text on a green background and moves to a new line, since the destination is still background, Cs::Color(15) changes the background to white, Cs::ColorType::Foreground changes the destination to foreground and then Cs::Color(10) changes the foreground to red, it outputs "red on white" in red text on a white background and finally moves to a new line.
 
 ### Color Pair
 
@@ -109,13 +107,13 @@ Instead of specifying foreground and background colours separately, we can speci
 
 A ColorPair takes two parameters: the foreground Color and the background Color.
 
-> Although ColorPair takes two Colors, the parameters for ColorPair can be palette IDs and the Colors will be constructed automatically from those.
+> Although ColorPair actually takes two Colors, the parameters for ColorPair can be palette IDs and the Colors will be constructed automatically from those.
 
 ### Destination Shortcuts
 There are shortcuts that change the colour of a specified destination colour directly without the need to change the current destination using ColorType.
 
 To change the foreground directly, we pass a Color (or palette index) to Cs::Fg and to change the background directly, we pass a Color (or palette index) to Cs::Bg:  
-`cs << Cs::ColorPair(9, 0) << "blue " << Cs::Fg(8) << "dark rey " << Cs::Fg(10) << "red " << Cs::Bg(7) << "light grey background" << Cs::CursorCommand::Newline;`
+`cs << Cs::ColorPair(9, 0) << "blue " << Cs::Fg(8) << "dark grey " << Cs::Fg(10) << "red " << Cs::Bg(7) << "light grey background" << Cs::CursorCommand::Newline;`
 
 As you can see, you can easily mix ColorPairs, Fgs and Bgs within the stream as required.
 
@@ -323,9 +321,7 @@ int main()
 		while (window.pollEvent(event))
 		{
 			if (event.type == sf::Event::Closed)
-			{
 				window.close();
-			}
 		}
 
 		window.clear(sf::Color(128, 128, 128));
