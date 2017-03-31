@@ -1,0 +1,132 @@
+# Introduction
+A sprite class that allows you to manipulate the corners of the sprite rectangle individually. This includes offsetting their positions and settings their colours separately.
+
+Elastic Sprite uses an internal shader to interpolate the texture and vertex colours so that the entire quad is taken into account instead of just the two triangles individually. This allows "stretching" of the sprite's texture: offsetting the vertices positions creates a non-affine transformation. The shader can be enabled or disabled; if it's disabled, the sprite is interpolated in the usual way.
+
+# Usage
+## Declaration
+- `sw::ElasticSprite sprite;`  
+creates a Elastic Sprite
+
+- `sw::ElasticSprite sprite(sf::Texture);`  
+creates a Elastic Sprite and sets the texture to use to be the passed [sf::Texture] (see setTexture below)
+
+- `sw::ElasticSprite sprite(sf::Texture, sf::FloatRect);`  
+creates a Elastic Sprite and sets the texture to use to be the passed [sf::Texture] (see setTexture below). It also sets the texture rectangle to the passed [sf::FloatRect] (see setTextureRect blow)
+
+## Drawing
+This class inherits from [sf::Drawable] so it is drawn in the same way as all SFML drawables:  
+`window.draw(sprite);`  
+where **window** is an [sf::RenderWindow].
+
+Note: actually, **window** could be any [sf::RenderTarget].
+
+## Transformations
+This class inherits from [sf::Transformable] so it has all the usual SFML transformations available.
+
+## Manipulation
+### Texture
+- `setTexture(sf::Texture)`  
+takes an [sf::Texture] and stores a pointer to it. This means that the texture should exist (at its current memory position) as long as Elastic Sprite requires it. This texture can be changed whenever you like and should be reset if the current texture is moved in memory. You can also use this method to nullify the texture by omitting the parameter. If no, texture is set, the vertices' colours only are used.
+
+- `setTextureRect(sf::FloatRect)`  
+changes the texture rectangle to the supplied rectangle ([sf::FloatRect]).
+
+### Shader
+- `setUseShader(bool)`  
+sets whether the shader should be used or not. This method returns a bool of the actual state of shader usage (setting to true may fail and return false).
+
+### Visual Representation
+Elastic Sprite updates itself when it is drawn, if anything has changed.
+
+- `setColor()`  
+sets the colour of the Elastic Sprite. This colour, as with a standard [sf::Sprite], is 'multiplied' with the texture. Note that if no texture exists, this becomes the colour of the resulting rectangle. Note also that this sets the colour of all four vertices.
+
+- `setVertexColor(vertexIndex)`  
+sets the colour of the individual vertex. Each vertex (corner) of the sprite can have its own colour. Note that if no texture exists, this becomes the colour of the resulting rectangle. The vertex index _must_ be in the range 0 to 3 (four vertices).
+
+- `setVertexOffset(vertexIndex, offset)`  
+sets the position offset of the vertex represented by the supplied vertex index to the passed [sf::Vector2f], offset. The vertex index _must_ be in the range 0 to 3 (four vertices).
+
+- `resetVertexOffsets()`  
+resets the position offsets of all vertices to (0, 0).
+
+## Information
+### Texture
+- `getTexture()`  
+returns an const reference to the [sf::Texture] used by the Elastic Sprite.
+
+- `getTextureRect()`  
+returns the texture rectangle ([sf::FloatRect]). Note that this is a copy of the stored rectangle.
+
+### Shader
+- `getUseShader()`  
+returns a bool representing whether or not the shader is set to be used.
+
+### Visual Representation
+- `getVertexColor(vertexIndex)`  
+returns an [sf::Color] representing the colour of the vertex specified by vertexIndex. The vertex index _must_ be in the range 0 to 3 (four vertices).
+
+- `getColor()`  
+returns the average colour of all four vertices. If all four vertices' colours are identical, this colour equals them.
+
+### Boundaries
+- `getLocalBounds()`  
+returns an [sf::FloatRect] that contains the Elastic Sprite _before_ any SFML transformations
+
+- `getBaseLocalBounds()`  
+returns an [sf::FloatRect] that contains the local bounds of the Elastic Sprite's base rectangle (ignoring vertex offsets) _before_ any SFML transformations
+
+- `getGlobalBounds()`  
+returns an [sf::FloatRect] that contains the Elastic Sprite _after_ any SFML transformations
+
+- `getBaseGlobalBounds()`  
+returns an [sf::FloatRect] that contains the global bounds of the Elastic Sprite's base rectangle (ignoring vertex offsets) _after_ any SFML transformations
+
+### Vertex Positions
+- `getVertexLocalPosition(vertexIndex)`  
+returns an [sf::Vector2f] of the local (_before_ any SFML transformations) position of the vertex, _including_ its offset.
+
+- `getVertexBaseLocalPosition(vertexIndex)`  
+returns an [sf::Vector2f] of the local (_before_ any SFML transformations) position of the vertex, _ignoring_ its offset.
+
+- `getVertexGlobalPosition(vertexIndex)`  
+returns an [sf::Vector2f] of the global (_after_ any SFML transformations) position of the vertex, _including_ its offset.
+
+- `getVertexBaseGlobalPosition(vertexIndex)`  
+returns an [sf::Vector2f] of the global (_after_ any SFML transformations) position of the vertex, _ignoring_ its offset.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[SFML]: http://www.sfml-dev.org
+[sf::Drawable]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Drawable.php
+[sf::Transformable]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Transformable.php
+[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1RenderWindow.php
+[sf::RenderTarget]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1RenderTarget.php
+[sf::Texture]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Texture.php
+[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Vector2.php
+[sf::Color]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Color.php
+[sf::FloatRect]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Rect.php
+[sf::Sprite]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Sprite.php
+
+<sub>(ElasticSprite v1.0)</sub>
