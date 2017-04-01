@@ -26,8 +26,8 @@ This class inherits from [sf::Transformable] so it has all the usual SFML transf
 
 ## Manipulation
 ### Texture
-- `setTexture(sf::Texture)`  
-takes an [sf::Texture] and stores a pointer to it. This means that the texture should exist (at its current memory position) as long as Elastic Sprite requires it. This texture can be changed whenever you like and should be reset if the current texture is moved in memory. You can also use this method to nullify the texture by omitting the parameter. If no, texture is set, the vertices' colours only are used.
+- `setTexture(sf::Texture, bool)`  
+takes an [sf::Texture] and stores a pointer to it. This means that the texture should exist (at its current memory position) as long as Elastic Sprite requires it. This texture can be changed whenever you like and should be reset if the current texture is moved in memory. You can also use this method to nullify the texture by omitting the parameter. If no, texture is set, the vertices' colours only are used. If the boolean parameter is true (default value is false), the texture rectangle is reset to match the rectangle of the new texture. Note that, unlike [SFML's standard sprite][sf::Sprite], setting a texture when then no texture is currently set _does not_ automatically reset the texture rectangle. This is because Elastic Sprite is designed to be used with or without textures whereas [sf::Sprite] is only designed to be used with a texture.
 
 - `setTextureRect(sf::FloatRect)`  
 changes the texture rectangle to the supplied rectangle ([sf::FloatRect]).
