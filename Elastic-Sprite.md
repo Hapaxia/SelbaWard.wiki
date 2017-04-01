@@ -96,7 +96,104 @@ returns an [sf::Vector2f] of the global (_after_ any SFML transformations) posit
 - `getVertexBaseGlobalPosition(vertexIndex)`  
 returns an [sf::Vector2f] of the global (_after_ any SFML transformations) position of the vertex, _ignoring_ its offset.
 
+# Simple Example - texture
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/ElasticSprite.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(406, 256), "Elastic Sprite simple example - texture");
+    sf::Texture texture;
+    if (!texture.loadFromFile("resources/uv map.jpg"))
+        return EXIT_FAILURE;
+    sw::ElasticSprite sprite(texture);
+    sprite.setVertexOffset(2, { 150.f, -30.f });
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(sprite);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example](http://i.imgur.com/zodshBH.png)
 
+# Simple Example - colour
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/ElasticSprite.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(350, 200), "Elastic Sprite simple example - colour");
+    sw::ElasticSprite sprite;
+    sprite.setTextureRect({ { 0.f, 0.f }, { 200.f, 200.f } });
+    sprite.setVertexOffset(2, { 150.f, -30.f });
+    sprite.setVertexColor(0, sf::Color::Red);
+    sprite.setVertexColor(1, sf::Color::Yellow);
+    sprite.setVertexColor(2, sf::Color::Green);
+    sprite.setVertexColor(3, sf::Color::Blue);
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(sprite);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example](http://i.imgur.com/eorXw2D.png)
+
+# Simple Example - texture and colour
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/ElasticSprite.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(406, 256), "Elastic Sprite simple example - texture and colour");
+    sf::Texture texture;
+    if (!texture.loadFromFile("resources/uv map.jpg"))
+        return EXIT_FAILURE;
+    sw::ElasticSprite sprite(texture);
+    sprite.setTextureRect({ { 0.f, 0.f }, { 200.f, 200.f } });
+    sprite.setVertexOffset(2, { 150.f, -30.f });
+    sprite.setVertexColor(0, sf::Color::Red);
+    sprite.setVertexColor(1, sf::Color::Yellow);
+    sprite.setVertexColor(2, sf::Color::Green);
+    sprite.setVertexColor(3, sf::Color::Blue);
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(sprite);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example](http://i.imgur.com/2Ok37Pn.png)
+
+Note: the texture used in these examples is available, along with more examples, in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples), although you can use your own images.
 
 
 
