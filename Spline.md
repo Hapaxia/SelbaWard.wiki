@@ -214,7 +214,6 @@ The code above displays:
 int main()
 {
     sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick) simple example", sf::Style::Default);
-    window.setVerticalSyncEnabled(true);
     const sf::Vector2f windowCenter{ sf::Vector2f(window.getSize() / 2u) };
     sw::Spline spline;
     spline.addVertices({ { 150.f, 300.f }, { 150.f, 100.f }, { 300.f, 200.f } }); // 3 vertices
@@ -246,7 +245,6 @@ The code above displays:
 int main()
 {
     sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick and smoothed) simple example", sf::Style::Default);
-    window.setVerticalSyncEnabled(true);
     const sf::Vector2f windowCenter{ sf::Vector2f(window.getSize() / 2u) };
     sw::Spline spline;
     spline.addVertices({ { 150.f, 300.f },{ 150.f, 100.f },{ 300.f, 200.f } }); // 3 vertices
