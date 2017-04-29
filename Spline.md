@@ -214,7 +214,6 @@ The code above displays:
 int main()
 {
     sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick) simple example", sf::Style::Default);
-    const sf::Vector2f windowCenter{ sf::Vector2f(window.getSize() / 2u) };
     sw::Spline spline;
     spline.addVertices({ { 150.f, 300.f }, { 150.f, 100.f }, { 300.f, 200.f } }); // 3 vertices
     spline.setThickness(40); // very thick spline
@@ -245,7 +244,6 @@ The code above displays:
 int main()
 {
     sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick and smoothed) simple example", sf::Style::Default);
-    const sf::Vector2f windowCenter{ sf::Vector2f(window.getSize() / 2u) };
     sw::Spline spline;
     spline.addVertices({ { 150.f, 300.f },{ 150.f, 100.f },{ 300.f, 200.f } }); // 3 vertices
     spline.setFrontHandle(0, { -100.f, -50.f }); // forward handle of first vertex (toward middle vertex)
