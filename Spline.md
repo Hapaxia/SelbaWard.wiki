@@ -1,6 +1,8 @@
 # Introduction
 A class to draw a composite line, which is made up of multiple smaller lines. The lines can be interpolated either linearly or using Bezier in conjunction with vertex handles to display a (composite) Bezier curve.
 
+The Spline can be closed, which automatically connects the final vertex to the first vertex.
+
 The Spline can be infinitely thin - and always drawn as single pixel wide - or have any thickness.
 
 # Usage
@@ -14,6 +16,9 @@ A spline with an initial number of vertices:
 
 A spline with an initial number of vertices that all default to the specified position:  
 `sw::Spline spline(unsigned int numberOfVertices, sf::Vector2f position);`
+
+A spline with a set of vertices' positions ([sf::Vector2f]) passed via the initializer list:  
+`sw::Spline spline(std::initializer_list<sf::Vector2f>);`
 
 ## Drawing
 This class inherits from [sf::Drawable] so it is drawn in the same way as all SFML drawables:  
@@ -29,6 +34,9 @@ Spline has its own vertex type which stores its position and two offsets: front 
 - `setThickness(thickness)`  
 changes the thickness of the Spline. If **thickness** is zero, the Spline is drawn using sf::LineStrip (or whichever primitive type is chosen - see below) otherwise it is drawn using sf::TriangleStrip. This method is templated so the thickness parameter can be any type (it's casted to a float).
 
+- `setClosed(bool)`  
+changes the state of the spline to closed, if bool is true, and open, if it is false. A closed spline automatically connects the final vertex to the first vertex as if the first vertex was also included after the final vertex.
+
 - `setColor(sf::Color)`  
 changes the colour of the spline to the specified [sf::Color]
 
@@ -42,7 +50,7 @@ reserves the memory for a specific (or expected maximum) sized spline. If reserv
 reverses the order of the vertices. The handles are also swapped so that the spline looks the same after reversing
 
 - `update()`  
-updates the visual representation of the spline from the current state of the Spline object. It should not be necessary to call this more than once per draw call although it's only required if the object has altered
+updates the visual representation of the spline from the current state of the Spline object. It is most likely not necessary to call this more than once per draw call although it's only required if the object has altered
 
 - `setInterpolationSteps(unsigned int)`  
 informs the Spline how many times each line segment (between two vertices) should be interpolated. Starting with start and end points for a segment, if interpolation steps is set to 5, there will be 7 points for that segment. Interpolation is unnoticable when the spline is a continous, solid line and linearly interpolated
@@ -128,13 +136,22 @@ returns a float representing the thickness setting of the spline. A zero value i
 returns an [sf::Color] representing the colour of the spline.
 
 - `getInterpolationSteps()`  
-returns the current number of interpolation steps. Zero is no interpolation
+returns the current number of interpolation steps. Zero is no interpolation.
 
 - `getBezierInterpolation()`  
-returns true if Bezier interpolation is enabled
+returns true if Bezier interpolation is enabled.
 
 - `getPrimitiveType()`  
-returns an [sf::PrimitiveType] that is used to display the Spline
+returns an [sf::PrimitiveType] that is used to display the Spline.
+
+- `getInterpolatedPosition(interpolationOffset, index)`  
+returns an [sf::Vector2f] of the position of the specified interpolated position. The index represents the Spline's vertex and the interpolationOffset represents the number of interpolated positions from that vertex. The interpolationOffset can, however, extend beyond the range into the following vertex/ices so index can be omitted (it defaults to zero). This method includes an assert to check the validity of the parameters.
+
+- `getInterpolatedPositionCount()`  
+returns an unsigned int representing the number of interpolated positions in the entire Spline (includes actual vertex positions). Note that this does _not_ include the final vertex in a closed Spline; it does include it in an open Spline.
+
+- `getClosed()`  
+returns a bool representing if the Spline is closed or open (i.e. not closed).
 
 #### Vertex
 - `getPosition(unsigned int index)`  
@@ -153,8 +170,7 @@ returns an [sf::Vector2f] representing the back handle offset of the vertex at t
 int main()
 {
     sf::RenderWindow window(sf::VideoMode(800, 600), "Spline simple example");
-    sw::Spline spline;
-    spline.addVertices({ { 100.f, 50.f }, { 150.f, 45.f }, { 200.f, 60.f }, { 30.f, 70.f }, { 40.f, 300.f }, { 600.f, 400.f }, { 700.f, 10.f } });
+    sw::Spline spline{ { 100.f, 50.f }, { 150.f, 45.f }, { 200.f, 60.f }, { 30.f, 70.f }, { 40.f, 300.f }, { 600.f, 400.f }, { 700.f, 10.f } };
     spline.update();
     while (window.isOpen())
     {
@@ -172,7 +188,7 @@ int main()
 }
 ```
 The code above displays:  
-![Simple Example](http://i.imgur.com/p9ya03j.png)
+![Simple Example 1](http://i.imgur.com/p9ya03j.png)
 
 # Simple Example 2
 (smoothed Spline)
@@ -182,8 +198,7 @@ The code above displays:
 int main()
 {
     sf::RenderWindow window(sf::VideoMode(800, 600), "Spline (smoothed) simple example");
-    sw::Spline spline;
-    spline.addVertices({ { 100.f, 50.f }, { 150.f, 45.f }, { 200.f, 60.f }, { 30.f, 70.f }, { 40.f, 300.f }, { 600.f, 400.f }, { 700.f, 10.f } });
+    sw::Spline spline{ { 100.f, 50.f }, { 150.f, 45.f }, { 200.f, 60.f }, { 30.f, 70.f }, { 40.f, 300.f }, { 600.f, 400.f }, { 700.f, 10.f } };
     spline.setBezierInterpolation(); // enable Bezier spline
     spline.setInterpolationSteps(20); // curvature resolution
     spline.smoothHandles(); // automatically position handles to create a smooth curve that passes through the points
@@ -204,7 +219,7 @@ int main()
 }
 ```
 The code above displays:  
-![Simple Example](http://i.imgur.com/6Xsndt8.png)
+![Simple Example 2](http://i.imgur.com/6Xsndt8.png)
 
 # Simple Example 3
 (thick Spline)
@@ -214,8 +229,7 @@ The code above displays:
 int main()
 {
     sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick) simple example", sf::Style::Default);
-    sw::Spline spline;
-    spline.addVertices({ { 150.f, 300.f }, { 150.f, 100.f }, { 300.f, 200.f } }); // 3 vertices
+    sw::Spline spline{ { 150.f, 300.f }, { 150.f, 100.f }, { 300.f, 200.f } }; // 3 vertices
     spline.setThickness(40); // very thick spline
     spline.update();
     while (window.isOpen())
@@ -234,7 +248,7 @@ int main()
 }
 ```
 The code above displays:  
-![Simple Example](http://i.imgur.com/2zzYDrD.png)
+![Simple Example 3](http://i.imgur.com/2zzYDrD.png)
 
 # Simple Example 4
 (thick Bezier Spline)
@@ -244,8 +258,7 @@ The code above displays:
 int main()
 {
     sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick and smoothed) simple example", sf::Style::Default);
-    sw::Spline spline;
-    spline.addVertices({ { 150.f, 300.f },{ 150.f, 100.f },{ 300.f, 200.f } }); // 3 vertices
+    sw::Spline spline{ { 150.f, 300.f },{ 150.f, 100.f },{ 300.f, 200.f } }; // 3 vertices
     spline.setFrontHandle(0, { -100.f, -50.f }); // forward handle of first vertex (toward middle vertex)
     spline.setBackHandle(2, { -50.f, 100.f }); // backward handle of last vertex (towards middle vertex)
     spline.setBezierInterpolation(); // enable curvature
@@ -268,9 +281,50 @@ int main()
 }
 ```
 The code above displays:  
-![Simple Example](http://i.imgur.com/wpNKarD.png)
+![Simple Example 4](http://i.imgur.com/wpNKarD.png)
 
-Note: more examples are available in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples).
+# Simple Example 5
+(thick Bezier closed and duplicated)
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/Spline.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(320, 300), "Spline (closed) simple example", sf::Style::Default, contextSettings);
+    sw::Spline spline{ { 100.f, 250.f }, { 100.f, 50.f }, { 250.f, 150.f } }; // 3 vertices via initializer list
+    spline.setFrontHandle(0, { -100.f, -50.f }); // forward handle of first vertex (toward middle vertex)
+    spline.setBackHandle(2, { -100.f, 25.f }); // backward handle of last vertex (towards middle vertex)
+    spline.setBezierInterpolation(); // enable curvature
+    spline.setInterpolationSteps(30u); // smooth
+    spline.setThickness(40); // very thick spline
+    spline.setClosed(true); // automatically close spline
+    spline.update();
+    sw::Spline splineInner{ spline };
+    splineInner.setThickness(spline.getThickness() / 3);
+    splineInner.setColor(sf::Color::Magenta);
+    splineInner.update();
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(spline);
+        window.draw(splineInner);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example 5](http://i.imgur.com/s6WpgHl.png)  
+Adding anti-alias to the window in the code above displays:  
+![Simple Example 5b](http://i.imgur.com/t85IW67.png)
+
+Note: more Selba Ward examples are available in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples).
 
 
 
@@ -282,10 +336,10 @@ Note: more examples are available in [the examples folder](https://github.com/Ha
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
-[sf::PrimitiveType]: http://www.sfml-dev.org/documentation/2.3/group__graphics.php#ga5ee56ac1339984909610713096283b1b
+[sf::Drawable]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1Drawable.php
+[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1RenderWindow.php
+[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1Vector2.php
+[sf::Color]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1Color.php
+[sf::PrimitiveType]: https://www.sfml-dev.org/documentation/2.4.2/group__graphics.php#ga5ee56ac1339984909610713096283b1b
 
-<sub>(Spline v1.1)</sub>
+<sub>(Spline v1.2)</sub>
