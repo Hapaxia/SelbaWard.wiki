@@ -1,7 +1,7 @@
 # Introduction
 A class to draw a "[nine patch](https://developer.android.com/guide/topics/graphics/2d-graphics.html#nine-patch)".
 
-This version of a Nine Patch is a class that takes a single texture and splits it into nine separate cells/tiles/patches, which are defined by black lines on the outer pixel edge of the texture (the texture - when displayed - does not show the single pixel thick edge around the entire texture). When the Nine Patch is resized, the corner tiles stay the same size whereas the other tiles stretch accordingly.
+This version of a Nine Patch is a class that takes a single texture (or a part of one) and splits it into nine separate cells/tiles/patches, which are defined by black lines on the outer pixel edge of the (part of the) texture (the texture - when displayed - does not show the single pixel thick edge around the entire texture). When the Nine Patch is resized, the corner tiles stay the same size whereas the other tiles stretch accordingly.
 
 Black lines are drawn on the left and top pixel edges to define which parts of the texture stretch when resized.  
 Black lines are drawn on the right and bottom pixel edges to define which parts of the texture should be used to display overlapping content, if required.
@@ -10,12 +10,14 @@ Black lines are drawn on the right and bottom pixel edges to define which parts 
 
 ## Declaration
 `sw::NinePatch ninePatch;`  
-creates a progress bar with the default size
+creates a Nine Patch with the default size
 
 ## Drawing
 This class inherits from [sf::Drawable] so it is drawn in the same way as all SFML drawables:  
 `window.draw(ninePatch);`  
 where **window** is an [sf::RenderWindow].
+
+Note: actually, **window** could be any [sf::RenderTarget].
 
 ## Transformations
 This class inherits from [sf::Transformable] so it has all the usual SFML transformations available.
@@ -27,10 +29,13 @@ This class inherits from [sf::Transformable] so it has all the usual SFML transf
 sets the [sf::Texture] to use. Using this function resets the size to the size of the texture and attempts to extract the new scaling sections from the texture. If resetSize is false, the size of the Nine Patch stays the same size after changing texture. Note that this does not perform minimum size checks. If resetSize is true, the size is set to match the target texture (the entire texture except the pixel border). If resetSize is omitted, it defaults to true.
 
 - `setSize(sf::Vector2f)`  
-sets the size ([sf::Vector2f]) of the final object (before transformations)
+sets the size ([sf::Vector2f]) of the final object (before transformations).
 
 - `resetSize()`  
-resets the size ([sf::Vector2f]) of the final object (before transformations) to match the current texture
+resets the size ([sf::Vector2f]) of the final object (before transformations) to match the current texture (rectangle).
+
+- `setTextureRect(sf::IntRect)`  
+sets the rectangle ([sf::IntRect][sf::Rect]) of the part of the texture to be used.
 
 - `setColor(color)`  
 sets the colour ([sf::Color]) of the Nine Patch.
@@ -45,8 +50,14 @@ returns an [sf::FloatRect][sf::Rect] that contains the Nine Patch _before_ any S
 - `getGlobalBounds()`  
 returns an [sf::FloatRect][sf::Rect] that contains the Nine Patch _after_ any SFML transformations.
 
-- `getContentArea()`  
+- `getLocalContentArea()`  
+returns an [sf::FloatRect][sf::Rect] that contains the target area designed for content - _before_ any SFML transformations.
+
+- `getGlobalContentArea()`  
 returns an [sf::FloatRect][sf::Rect] that contains the target area designed for content - _after_ any SFML transformations.
+
+- `isPointInsideTransformedContentArea(point)`  
+returns a bool representing if the transformated content area contains the passed point ([sf::Vector2f]). Note that this does not use the axis-aligned global content area; instead, it uses the actual non-axis-aligned content area.
 
 - `getColor()`  
 returns an [sf::Color] of the current colour.
@@ -113,4 +124,4 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 
-<sub>(NinePatch v1.3)</sub>
+<sub>(NinePatch v1.4)</sub>
