@@ -354,6 +354,58 @@ The code above displays:
 Adding anti-alias to the window in the code above displays:  
 ![Simple Example 5b](http://i.imgur.com/t85IW67.png)
 
+# Simple Example 6
+(per vertex colours and thickness)
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/Spline.hpp>
+int main()
+{
+    sf::ContextSettings contextSettings;
+    contextSettings.antialiasingLevel = 16;
+    sf::RenderWindow window(sf::VideoMode(320, 300), "Spline (per vertex) simple example", sf::Style::Default, contextSettings);
+    sw::Spline spline{ { 100.f, 250.f }, { 100.f, 50.f }, { 250.f, 100.f }, { 200.f, 175.f } }; // 4 vertices via initializer list
+    spline.setFrontHandle(0, { -100.f, -50.f });
+    spline.setFrontHandle(1, { 50, 0.f });
+    spline.setFrontHandle(2, { 75.f, 50.f });
+    spline.setFrontHandle(3, { -25.f, 25.f });
+    spline.setColor(0, sf::Color::Red); // first vertex red
+    spline.setColor(1, sf::Color::Green); // first vertex green
+    spline.setColor(2, sf::Color::Blue); // first vertex blue
+    spline.setThickness(1, 0.5); // second vertex half thickness
+    spline.setThickness(2, 0.75); // third vertex three quarters thickness
+    spline.setThickness(3, 0.25); // fourth vertex quarter thickness
+    spline.setBezierInterpolation();
+    spline.setInterpolationSteps(30u);
+    spline.setThickness(40); // global thickness
+    spline.setClosed(true);
+    spline.update();
+    sw::Spline splineInner{ spline };
+    splineInner.setThickness(spline.getThickness() / 3);
+    splineInner.setColor(sf::Color::Magenta); // multiply all vertex colours with magenta
+    splineInner.update();
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(spline);
+        window.draw(splineInner);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example 6](http://i.imgur.com/A0FAnV8.png)  
+Again, the same but with added anti-alias:  
+![Simple Example 6b](http://i.imgur.com/yUP6VrZ.png)
+
+
 Note: more Selba Ward examples are available in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples).
 
 
