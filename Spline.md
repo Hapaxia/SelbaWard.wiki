@@ -3,6 +3,8 @@ A class to draw a composite line, which is made up of multiple smaller lines. Th
 
 The Spline can be closed, which automatically connects the final vertex to the first vertex.
 
+Each vertex can be coloured individually and also specify its own thickness. Vertex colours and thicknesses are multiplied by the global colours and thickness; for that reason, the vertex's default thickness and colour are 1 and white respectively.
+
 The Spline can be infinitely thin - and always drawn as single pixel wide - or have any thickness.
 
 # Usage
@@ -25,6 +27,8 @@ This class inherits from [sf::Drawable] so it is drawn in the same way as all SF
 `window.draw(spline);`  
 where **window** is an [sf::RenderWindow].
 
+Note: actually, **window** could be any [sf::RenderTarget].
+
 ## Vertex Type
 Spline has its own vertex type which stores its position and two offsets: front handle and back handle. The spline is made up of multiple of these vertices, which can be used to display a polyline (when handles are both zero) or a polybezier
 
@@ -32,13 +36,13 @@ Spline has its own vertex type which stores its position and two offsets: front 
 
 ### Global
 - `setThickness(thickness)`  
-changes the thickness of the Spline. If **thickness** is zero, the Spline is drawn using sf::LineStrip (or whichever primitive type is chosen - see below) otherwise it is drawn using sf::TriangleStrip. This method is templated so the thickness parameter can be any type (it's casted to a float).
+changes the global thickness of the Spline. If **thickness** is zero, the Spline is drawn using sf::LineStrip (or whichever primitive type is chosen - see below) otherwise it is drawn using sf::TriangleStrip. This method is templated so the thickness parameter can be any type (it's casted to a float). This global thickness value is multiplied with the vertex thickness.
 
 - `setClosed(bool)`  
 changes the state of the spline to closed, if bool is true, and open, if it is false. A closed spline automatically connects the final vertex to the first vertex as if the first vertex was also included after the final vertex.
 
 - `setColor(sf::Color)`  
-changes the colour of the spline to the specified [sf::Color]
+changes the global colour of the spline to the specified [sf::Color]. This colour is multiplied with the vertex colour.
 
 - `setPrimitiveType(sf::PrimitiveType)`  
 changes the [sf::PrimitiveType] used to display the (standard thin) spline
@@ -110,6 +114,14 @@ resets both handles of the vertices starting from the specified index. If number
 - `setHandlesVisible(bool)`  
 enables or disables the visual representation of the handles
 
+### Thickness
+- `setThickness(unsigned int index, thickness)`  
+sets the thickness of the vertex at the specified index to the specified thickness. This thickness is multiplied with the global thickness. This method is templated so the thickness parameter can be any type (it's casted to a float).
+
+### Colour
+- `setColor(unsigned int index, color)`  
+sets the colour of the vertex at the specified index to the specified color ([sf::Color]). This colour is multiplied with the global colour.
+
 ### Information
 
 #### Global
@@ -130,10 +142,16 @@ returns the index of the last vertex
 returns bool of the current state of handle visibility
 
 - `getThickness()`  
-returns a float representing the thickness setting of the spline. A zero value is returned for "infinitely thin" splines (does not generate thick spline using a triangle strip).
+returns a float representing the global thickness setting of the spline. A zero value is returned for "infinitely thin" splines (does not generate thick spline using a triangle strip).
+
+- `getThickness(unsigned int index)`  
+returns a float representing the thickness value of the vertex specified by index.
 
 - `getColor()`  
-returns an [sf::Color] representing the colour of the spline.
+returns an [sf::Color] representing the global colour of the spline.
+
+- `getColor(unsigned int index)`  
+returns an [sf::Color] representing the colour value of the vertex specified by index.
 
 - `getInterpolationSteps()`  
 returns the current number of interpolation steps. Zero is no interpolation.
@@ -146,6 +164,18 @@ returns an [sf::PrimitiveType] that is used to display the Spline.
 
 - `getInterpolatedPosition(interpolationOffset, index)`  
 returns an [sf::Vector2f] of the position of the specified interpolated position. The index represents the Spline's vertex and the interpolationOffset represents the number of interpolated positions from that vertex. The interpolationOffset can, however, extend beyond the range into the following vertex/ices so index can be omitted (it defaults to zero). This method includes an assert to check the validity of the parameters.
+
+- `getInterpolatedPositionTangent(interpolationOffset, index)`  
+returns an [sf::Vector2f] representing a unit vector of the tangent/direction at the specified interpolated position. The interpolationOffset and index are used as above (see getInterpolatedPosition).
+
+- `getInterpolatedPositionNormal(interpolationOffset, index)`  
+returns an [sf::Vector2f] representing a unit vector of the normal at the specified interpolated position. The interpolationOffset and index are used as above (see getInterpolatedPosition). This vector is the tangent rotated 90 degrees anti-clockwise.
+
+- `getInterpolatedPositionThickness(interpolationOffset, index)`  
+returns a float representing the thickness at the specified interpolated position. The interpolationOffset and index are used as above (see getInterpolatedPosition). This value is the linear interpolation of the two surrounding vertices' thicknesses.
+
+- `getInterpolatedPositionThicknessCorrectionScale(interpolationOffset, index)`  
+returns a float representing the thickness correction scale at the specified interpolated position. The interpolationOffset and index are used as above (see getInterpolatedPosition). The correction scale is the amount that the thickness is scaled so that the thickness is constant regardless of curvature. This scale is highest at sharp corners and is one at straight sections.
 
 - `getInterpolatedPositionCount()`  
 returns an unsigned int representing the number of interpolated positions in the entire Spline (includes actual vertex positions). Note that this does _not_ include the final vertex in a closed Spline; it does include it in an open Spline.
@@ -338,8 +368,9 @@ Note: more Selba Ward examples are available in [the examples folder](https://gi
 [SFML]: http://www.sfml-dev.org
 [sf::Drawable]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1Drawable.php
 [sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1RenderWindow.php
+[sf::RenderTarget]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1RenderTarget.php
 [sf::Vector2f]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1Vector2.php
 [sf::Color]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1Color.php
 [sf::PrimitiveType]: https://www.sfml-dev.org/documentation/2.4.2/group__graphics.php#ga5ee56ac1339984909610713096283b1b
 
-<sub>(Spline v1.2)</sub>
+<sub>(Spline v1.3)</sub>
