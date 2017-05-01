@@ -116,12 +116,13 @@ Note: the texture for this example is available, along with more examples, in [t
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
-[sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
-[sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
+[sf::Drawable]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Drawable.php
+[sf::Transformable]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Transformable.php
+[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1RenderWindow.php
+[sf::RenderTarget]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1RenderTarget.php
+[sf::Texture]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Texture.php
+[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Vector2.php
+[sf::Color]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Color.php
+[sf::Rect]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Rect.php
 
 <sub>(NinePatch v1.4)</sub>
