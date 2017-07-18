@@ -113,8 +113,11 @@ sets the attribute for all glyphs represented by a character in the string
 
 Kerning :
 
-- `setKerning(int kerning, const std::string& glyphs)`  
-sets the kerning for the given glyph pair (the string parameter _must_ have a length of two)
+- `setKerning(int kerning, const std::string& glyphPairs)`  
+sets the kerning for the given glyph pairs (the string parameter should have a length that is a multiple of 2)
+
+- `setKerning(int kerning, const std::vector<std::string>& glyphPairs)`  
+sets the kerning for the given glyph pairs (each string in the vector _must_ have a length of 2)
 
 ## Displaying
 This is a font class, not a text class, so it cannot be drawn directly. It returns a pointer to the texture that it is set up to use and returns information about its glyphs. You can use this information to display the correct part of the texture based on the text you would like to display.  
@@ -180,3 +183,5 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [Selba Ward Setup]: https://github.com/Hapaxia/SelbaWard/wiki/Setup
+
+<sub>(Bitmap Font v1.1)</sub>
