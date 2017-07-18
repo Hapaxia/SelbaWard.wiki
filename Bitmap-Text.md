@@ -12,35 +12,35 @@ Bitmap Text also allows you to set the text's tracking - the global letter spaci
 Bitmap Text includes [[Bitmap Font|Bitmap-Font]].
 
 - `setBitmapFont(sw::BitmapFont&)`  
-sets which [[bitmap font|Bitmap-Font]] to use
+sets which [[bitmap font|Bitmap-Font]] to use. If the parameter is omitted, a font is no longer used (the text no longer displays anything until a font is set).
 
 - `setString(std::string&)`  
-sets the string of the text
+sets the string of the text.
 
 - `setColor(sf::Color&)`  
-sets the [sf::Color] with which to multiply the font texture (white is the original texture)
+sets the [sf::Color] with which to multiply the font texture (white is the original texture).
 
 - `setScale(sf::Vector2u)`  
 `setScale(unsigned int scaleX, unsigned int scaleY)`  
-sets the scale of the bitmap text
+sets the scale of the bitmap text.
 
 - `setScale(unsigned int)`  
-sets both x and y scale of the bitmap text identically
+sets both x and y scale of the bitmap text identically.
 
 - `setTracking(int)`  
 sets the tracking i.e. the global letter spacing. Negative values are also accepted.
 
 - `getColor()`  
-returns the current [sf::Color] that is multiplied with the font texture
+returns the current [sf::Color] that is multiplied with the font texture.
 
 - `getTracking()`  
-returns a signed integer representing the current tracking
+returns a signed integer representing the current tracking.
 
 - `getLocalBounds()`  
-returns an [sf::FloatRect] that contains the Bitmap Text* _before_ any SFML transformations
+returns an [sf::FloatRect] that contains the Bitmap Text* _before_ any SFML transformations.
 
 - `getGlobalBounds()`  
-returns an [sf::FloatRect] that contains the Bitmap Text* _after_ any SFML transformations
+returns an [sf::FloatRect] that contains the Bitmap Text* _after_ any SFML transformations.
 
 \* The bounds are taken from the entire rectangular glyphs, not just the visible parts. This means that transparent parts of glyphs count as a part of that glyph/character and are therefore included in the bounds calculations.
 
@@ -114,3 +114,5 @@ Note: the texture for this example is available, along with more examples, in [t
 [SFML drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
 [SFML transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
 [Selba Ward Setup]: https://github.com/Hapaxia/SelbaWard/wiki/Setup
+
+<sub>(Bitmap Text v1.1)</sub>
