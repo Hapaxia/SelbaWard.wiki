@@ -1,7 +1,7 @@
 # Introduction
 A sprite class that allows you to manipulate the corners of the sprite rectangle individually. This includes offsetting their positions and settings their colours separately.
 
-Elastic Sprite uses an internal shader to interpolate the texture and vertex colours so that the entire quad is taken into account instead of just the two triangles individually. This allows "stretching" of the sprite's texture: offsetting the vertices positions creates a non-affine transformation. The shader can be enabled or disabled; if it's disabled, the sprite is interpolated in the usual way.
+Elastic Sprite uses an internal shader to interpolate the texture and vertex colours so that the entire quad is taken into account instead of just the two triangles individually. This allows "stretching" of the sprite's texture: offsetting the vertices positions creates a non-affine transformation. The shader can be enabled or disabled; if it's disabled, the sprite is interpolated in the usual way. Interpolation can be one of two types: bi-linear or perspective; perspective interpolation disabled RGB components of the sprite's colour.
 
 # Usage
 ## Declaration
@@ -36,6 +36,13 @@ changes the texture rectangle to the supplied rectangle ([sf::FloatRect]).
 - `setUseShader(bool)`  
 sets whether the shader should be used or not. This method returns a bool of the actual state of shader usage (setting to true may fail and return false).
 
+### Interpolation
+- `activateBilinearInterpolation()`  
+activates bi-linear interpolation that is used when shader is used. Perspective interpolation is disabled.
+
+- `activatePerspectiveInterpolation()`  
+activates perspective interpolation that is used when shader is used. Bi-linear interpolation is disabled. Note that with perspective interpolation, the RGB components of the sprite's colour are ignored; the alpha component is still used as normal.
+
 ### Visual Representation
 Elastic Sprite updates itself when it is drawn, if anything has changed.
 
@@ -62,6 +69,13 @@ returns the texture rectangle ([sf::FloatRect]). Note that this is a copy of the
 ### Shader
 - `getUseShader()`  
 returns a bool representing whether or not the shader is set to be used.
+
+### Interpolation
+- `isActiveBilinearInterpolation()`  
+returns a bool representing if bi-linear interpolation is currently active.
+
+- `isActivePerspectiveInterpolation()`  
+returns a bool representing if perspective interpolation is currently active.
 
 ### Visual Representation
 - `getVertexColor(vertexIndex)`  
@@ -193,6 +207,37 @@ int main()
 The code above displays:  
 ![Simple Example](http://i.imgur.com/2Ok37Pn.png)
 
+# Simple Example - perspective interpolation
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/ElasticSprite.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(406, 256), "Elastic Sprite simple example - perspective interpolation");
+    sf::Texture texture;
+    if (!texture.loadFromFile("resources/uv map.jpg"))
+        return EXIT_FAILURE;
+    sw::ElasticSprite sprite(texture);
+    sprite.setVertexOffset(2, { 150.f, -30.f });
+    sprite.activatePerspectiveInterpolation();
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(sprite);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example](http://i.imgur.com/gcg39PI.png)
+
 Note: the texture used in these examples is available, along with more examples, in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples), although you can use your own images.
 
 
@@ -226,4 +271,4 @@ Note: the texture used in these examples is available, along with more examples,
 [sf::FloatRect]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Rect.php
 [sf::Sprite]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Sprite.php
 
-<sub>(ElasticSprite v1.0)</sub>
+<sub>(ElasticSprite v1.1)</sub>
