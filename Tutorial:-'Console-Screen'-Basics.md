@@ -87,10 +87,14 @@ Now that we have a texture, we need to tell Console Screen to use it:
 Console Screen needs to know how the texture is broken up into the parts that it needs so you needs to specify the how the grid in the texture is formed.
 
 First, we need to specify the size of each part (or tile). Remember that this is the size of that tile in the texture, not necessarily the size that it will be drawn. For the texture we are using, the tiles are 8 x 12 pixels.  
-`cs.setTextureTileSize({ 8, 12 });`  
+`cs.setTextureTileSize({ 8, 12 });`
+
+> The texture tile size is set to a default size of 8x8 until it is changed.
 
 We also need to specify how many tiles that are on each row in the texture. If you have a look at the texture we are using in this case, you can see that there are 16 tiles per row.  
 `cs.setNumberOfTextureTilesPerRow(16);`
+
+> The number of texture tiles per row is set to a default value of 16 until it is changed. This means that we didn't technically need to change this here but it's good practice to make sure you set things how you need them. The value used for the default might be changed in the future.
 
 ### Drawing
 To see that screen, it needs to be drawn to the window. Console Screen can be drawn like any standard SFML drawable:  
