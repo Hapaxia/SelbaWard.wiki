@@ -18,7 +18,7 @@
 ----
 
 ### Introduction
-Progress is a C++ class for displaying a progress bar to a render window.
+Progress Bar is a C++ class for displaying a progress bar to a render window.
 
 _Note that this tutorial makes use of C++11 features and Progress Bar itself uses C++11 features so a C++11 compatible compiler is required._
 
