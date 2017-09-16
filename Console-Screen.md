@@ -112,7 +112,7 @@ Possible values: Begin or End.
 Used to specify the beginning or the end of a session of direct printing. This can only be used in a print or read stream where it sets the print properties to the direct set if in a session or to the cursor set if not in a session. Note that direct print properties are reset to the default print properties for each session. This is an enum instead of an enum class so that it is possible to use the value without the need for its enum name e.g. just `Cs::Begin` instead of `Cs::Direct::Begin`
 
 - `Affect`  
-Provided values: None (0 / 0x00), Value (1 / 0x01), FgColor (2 / 0x02), BgColor (4 / 0x04), Stretch (8 / 0x08), Inverse (16 / 0x10), Bright (32 / 0x20), FlipX (64 / 0x40), FlipY (128 / 0x80), Print (Value + FgColor + Stretch), Default (Print + BgColor), Attribs (Inverse + Bright + FlipX + FlipY), Paint (FgColor + BgColor), All (255 / 0xFF).  
+Provided values: None (0 / 0x00), Value (1 / 0x01), FgColor (2 / 0x02), BgColor (4 / 0x04), Stretch (8 / 0x08), Inverse (16 / 0x10), Dark (32 / 0x20), FlipX (64 / 0x40), FlipY (128 / 0x80), Print (Value + FgColor + Stretch), Default (Print + BgColor), Attribs (Inverse + Dark + FlipX + FlipY), Paint (FgColor + BgColor), All (255 / 0xFF).  
 Used to indicate specific parts of a cell. If modifying the cell, only the parts indicated here will be affected. If getting information (getAttributeAt), only one part should be specified as specifying multiple parts will result in only one being used and the others ignored. Which part used cannot be relied upon as the precedence may change at any time. If added to the print stream, the current print properties' affect mask is modified to match.  
 To specify multiple parts, you can simply "or" the parts together. e.g. to affect value, stretch and inverse: (Affect::Value | Affect::Stretch | Affect::Inverse). The actual value can be anything from 0 (None, 0x00) to 255 (All, 0xFF).
 
@@ -245,7 +245,7 @@ alters which parts of the cell are affected by any printing that follows. Multip
 - `<< Cs::CellAttributes(Cs::Affect::Inverse | Cs::Affect::FlipX)`  
 - `<< Cs::CellAttributes()`  
 - `<< Cs::CellAttributes(false, false, false, false)`  
-changes all of the cell attribute flags in the current print properties (the ones that will be used when printing) to match the cell attributes you pass as a parameter. The parameter can be a single value representing which attributes are set, which can be found by "orring" Cs::Affect values together (see above), can be omitted to use default attribute flags (all off/false except bright) or all flags can be specified directly using multiple bool parameters. The order is: inverse, dark, flip x and flip y. Note that this overwrites all of the attribute flags in the current print properties.
+changes all of the cell attribute flags in the current print properties (the ones that will be used when printing) to match the cell attributes you pass as a parameter. The parameter can be a single value representing which attributes are set, which can be found by "orring" Cs::Affect values together (see above), can be omitted to use default attribute flags (all off/false) or all flags can be specified directly using multiple bool parameters. The order is: inverse, dark, flip x and flip y. Note that this overwrites all of the attribute flags in the current print properties.
 
 - `<< Cs::CursorCommand::Newline`  
 - `<< Cs::CursorCommand::Backspace`  
