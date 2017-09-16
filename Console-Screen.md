@@ -3,7 +3,7 @@ A class to draw a console screen.
 
 The object can be used in a similar fashion to console programming. e.g. moving a cursor around, changing foreground and background colours, "printing" and "reading" strings, "stretching" cells to allow double-height cells, scrolling, and accessing colours and cell values (the 'character' at that position) separately, as well as inverting, flipping and darkening cells using simple cell attributes.
 
-> This class is now at version 2.3. For an overview of the changes to the object, read [its change log][changelog].
+> This class is now at version 2.4. For an overview of the changes to the object, read [its change log][changelog].
 
 # Usage
 ## Alias
@@ -11,7 +11,7 @@ The class name is ConsoleScreen and exists in the selbaward namespace thus: selb
 
 [The selbaward namespace has an alias][swalias] that allows it to be specified using just "sw". For Console Screen, that would be: sw::ConsoleScreen.
 
-However, Console Screen also includes an alias for itself. "Cs" is the alias for selbaward::ConsoleScreen so bypasses the selbaward namespace and the need for the full class name. As with the selbaward namespace, the shortcut can be disabled. To disable the "Cs" alias, just use `#define SELBAWARD_CONSOLESCREEN_NO_CLASSNAME_SHORTCUT`, which must be defined before the inclusion of Console Screen.
+However, Console Screen also includes an alias for itself. "Cs" is the alias for selbaward::ConsoleScreen so bypasses the selbaward namespace and the need for the full class name. As with the selbaward namespace alias, this shortcut alias can be disabled. To disable the "Cs" alias, just use `#define SELBAWARD_CONSOLESCREEN_NO_CLASSNAME_SHORTCUT`, which must be defined before the inclusion of Console Screen.
 
 > Any use of Console Screen in this documentation will use the shortcut alias, Cs. The Console Screen object will also be a short version: cs.
 
@@ -44,7 +44,7 @@ Each cell has:
 - a background colour that determines the background of the cell. This is a solid rectangle drawn directly behind the foreground tile,
 - a stretch value that determines which part of the tile to draw. This can be the entire tile or just the top or bottom half of the tile,
 - an inverse attribute that determines whether the foreground and background colours should be swapped when drawn,
-- a bright attribute that determines if both colours should be drawn at full intensity. It defaults to true. If it is false, darkened versions of both colours are used when drawing the cell,
+- a dark attribute that determines if both colours should be drawn at full intensity or darker. It defaults to false. If it is true, darkened versions of both colours are used when drawing the cell,
 - a flip x attribute that determines if the tile should be flipped horizontally,
 - and a flip y attribute that determines if the tile should be flipped vertically.
 
@@ -62,9 +62,9 @@ The entire screen (all of the cell contents) - or a rectangular selection of cel
 
 The colours in the palette can be "cycled". That is, shifted - or 'scrolled' in one direction in the palette. A range of colours in the palette can be specified to cycle or else the entire palette is cycled. The colours that are shifted/scrolled off the edge of the palette/range wrap onto the opposite side, similarly to the way scroll wrapping works.
 
-"Stack printing" allows you to stack a cell. That is, have multiple characters/tiles displayed on the same cell, layered on top of each other. Stack cells are not used in the same way as the main screen; they are "free" cells that have their own location stored. They can be printed using some special methods which add stack cells to a "pile". There are two piles: under and over. Over allows you to stack cells on top of the main cells. Under allows you to stack cells below the main cells. Note that the under cells are still drawn above (in front of) the background rectangle. Note also that the backgrounds of stack cells are completely ignored. Since they have their own location, scrolling does not affect stack cells. Entire piles can be removed at once but piles are not removed when clearing the screen. Stack cells can be given a grid offset when added. That is, a stack cell's position can be moved from its index's position and this position can be off-grid.
+"Stack printing" allows you to stack a cell. That is, have multiple characters/tiles displayed on the same cell, layered on top of each other. Stack cells are not used in the same way as the main screen; they are "free" cells that have their own location stored. They can be printed using some special methods which add stack cells to a "pile". There are two piles: under and over. Over allows you to stack cells on top of the main cells. Under allows you to stack cells below the main cells. Note that the under cells are still drawn above (in front of) the background rectangle. Note also that the backgrounds of stack cells are completely ignored. Since they have their own location, scrolling does not affect stack cells. Entire piles can be removed at once but piles are not removed when clearing the screen. Stack cells can be given a grid offset when added. That is, a stack cell's position can be moved from its index's position and this position can be "off-grid".
 
-"Clearing the screen" is resetting every cell in the screen. This most importantly includes setting the cell values to zero but also sets its colours to the colours in the current print properties although you can specify specific colours to override the print properties.
+"Clearing the screen" is resetting every cell in the screen. This most importantly includes resetting the cell values but also sets its colours to the colours in the current print properties although you can specify specific colours to override the print properties. The default value to which a cell is reset is zero but this value can be modified to any cell value; it can also be set by using a char, which is mapped using Console Screen character mapping (see above).
 
 "Filling the screen" is very similar to clearing the screen except that it sets every cell in the screen to match the cell that you provide. This allows you to fill the screen with any cell value as well as with any cell attributes.
 
@@ -72,7 +72,7 @@ Parts (or all) of the screen's contents can be copied into a buffer. Multiple bu
 
 "Reading" is the ability to retrieve information from the cell values. This can be used to get strings from text displayed on the screen. Reading is done very similarly to printing and also uses the two print properties (cursor printing and direct printing).
 
-"Colour commands" are ways of specifying colours based on some other information. They can be stored instead of almost any colour as a colour ID can also hold colour commands. Colour commands can be "opposite" that will just use the colour specified by the opposite colour (foreground is opposite of background), "invert" that will invert the opposite colour (e.g. FFA020 inverted is 005FDF), "contrast" that will choose fully black or fully white to be in contrast to the opposite colour.
+"Colour commands" are ways of specifying colours based on some other information. They can be stored instead of almost any colour as a colour ID can also hold colour commands. Colour commands can be "opposite" that will just use the colour specified by the opposite colour (foreground is opposite of background), "invert" that will invert the opposite colour (e.g. FFA020 inverted is 005FDF), "contrast" that will choose fully black or fully white to be in contrast to the opposite colour. Once a 'target' colour has been chosen, the closest match to that colour in the palette will be used.
 
 "Cursor commands" are ways of specifying tasks for the cursor. Tasks include moving left, right, up or down; moving to the beginning of the row below; moving to the next or previous tab space and moving to the beginning or end of the row or entire screen. Cursor commands can also be mapped to a character so that certain characters inside a string can trigger cursor tasks.
 
@@ -112,9 +112,9 @@ Possible values: Begin or End.
 Used to specify the beginning or the end of a session of direct printing. This can only be used in a print or read stream where it sets the print properties to the direct set if in a session or to the cursor set if not in a session. Note that direct print properties are reset to the default print properties for each session. This is an enum instead of an enum class so that it is possible to use the value without the need for its enum name e.g. just `Cs::Begin` instead of `Cs::Direct::Begin`
 
 - `Affect`  
-Provided values: None (0), Value (1), FgColor (2), BgColor (4), Stretch (8), Inverse (16), Bright (32), FlipX (64), FlipY (128), Print (Value + FgColor + Stretch), Default (Print + BgColor), Attribs (Inverse + Bright + FlipX + FlipY), Paint (FgColor + BgColor), All (255).  
+Provided values: None (0 / 0x00), Value (1 / 0x01), FgColor (2 / 0x02), BgColor (4 / 0x04), Stretch (8 / 0x08), Inverse (16 / 0x10), Bright (32 / 0x20), FlipX (64 / 0x40), FlipY (128 / 0x80), Print (Value + FgColor + Stretch), Default (Print + BgColor), Attribs (Inverse + Bright + FlipX + FlipY), Paint (FgColor + BgColor), All (255 / 0xFF).  
 Used to indicate specific parts of a cell. If modifying the cell, only the parts indicated here will be affected. If getting information (getAttributeAt), only one part should be specified as specifying multiple parts will result in only one being used and the others ignored. Which part used cannot be relied upon as the precedence may change at any time. If added to the print stream, the current print properties' affect mask is modified to match.  
-To specify multiple parts, you can simply "or" the parts together. e.g. to affect value, stretch and inverse: (Affect::Value | Affect::Stretch | Affect::Inverse). The actual value can be anything from 0 (None) to 255 (All).
+To specify multiple parts, you can simply "or" the parts together. e.g. to affect value, stretch and inverse: (Affect::Value | Affect::Stretch | Affect::Inverse). The actual value can be anything from 0 (None, 0x00) to 255 (All, 0xFF).
 
 - `ColorType`  
 Possible values: Foreground, Background.  
@@ -131,6 +131,9 @@ alias for [sf::Vector2i] used for specifying an offset by column and row. If add
 
 - `Char`  
 A quick class to allow a single character to be passed to the stream without requiring a string.
+
+- `Number`  
+A quick class to allow a number to be automatically converted to a string when passed to the stream.
 
 - `Fg`  
 A quick class to allow the foreground colour to be changed explicitly in the stream. e.g. `<< Fg(10)` changes the foreground colour of the current print properties to palette ID 10. Its constructor takes a Color.
@@ -157,7 +160,7 @@ Stores a "colour ID" which can represent either a palette ID (positive value) or
 Stores a foreground Color and a background Color. Its constructor can take a foreground Color and a background Color. If parameters are omitted, the background colour is set to a palette ID of zero and the foreground colour is set to a palette ID of one. If added to a print stream, the colours in the current print properties are modified to match.
 
 - `CellAttributes`  
-Stores the attribute flags for a cell. It has a bool for each: inverse, bright, flipX and flipY. Its constructor takes all four bools in order or an attribute mask (built from Affect - see above). If parameters are omitted, the attributes are set to their default values (all false except bright).
+Stores the attribute flags for a cell. It has a bool for each: inverse, dark, flipX and flipY. Its constructor takes all four bools in order or an attribute mask (built from Affect - see above). If parameters are omitted, the attributes are set to their default values (all false).
 
 - `Cell`  
 Stores the information required for a single cell of the screen. Each cell stores a value (an unsigned int that represents the texture tile that is displayed in that cell), a ColorPair (foreground and background colours), a StretchType (the type of stretching that should be applied to this cell) and CellAttributes (the four attribute flags). This is how the information for each cell is stored in Console Screen. Using cell() gives you direct access to the actual Cell stored whereas using peek() returns a copy of that cell. An entire Cell can be "set" (see setCellAt), poked (see poke) or a copy retrieved using getCellAt() or peek(). A Cell is required as a parameter for fill() as this method fills every cell with the cell parameter. A stack cell can be created by passing a Location and a Cell (see addOverAt and addUnderAt).
@@ -179,6 +182,9 @@ prints the string, STR, taking into account all character mapping, including map
 
 - `<< Cs::Char('C');`  
 prints the character, C, taking into account all character mapping, including mapped cursor commands. This allows cursor control to be passed as a character. For example, '\n' could move the print position to a new line if '\n' is mapped to Cs::CursorCommand::Newline.
+
+- `<< Cs::Number(35);`  
+prints the number, 35, by first automatically converting it to a string (using std::to_string).
 
 - `<< Cs::Location(x, y)`  
 moves the current print location to the specified Location.
@@ -234,12 +240,12 @@ changes the stretch value of the current print properties to match. "None" means
 - `<< (Cs::Affect::Value | Cs::Affect::FgColor)`  
 - `<< Cs::Affect::Print`  
 - `<< Cs::Affect::All`  
-alters which parts of the cell are affected by any printing that follows. Multiple values can be "orred" together. Possible values for the parts are: Value (cell value), FgColor (foreground Color), BgColor (background Color), Stretch (StretchType - see above), Inverse (inverse attribute flag), Bright (bright attribute flag), FlipX (flip horizontally attribute flag) and FlipY (flip vertically attribute flag). Other values are predefined combinations of these parts: None (no parts), All (all parts), Print (Value, FgColor and Stretch), Default (Print and BgColor), Attribs (Inverse, Bright, FlipX and FlipY - the attribute flags), Paint (FgColor and BgColor - for colouring cells without affecting anything else including their values).
+alters which parts of the cell are affected by any printing that follows. Multiple values can be "orred" together. Possible values for the parts are: Value (cell value), FgColor (foreground Color), BgColor (background Color), Stretch (StretchType - see above), Inverse (inverse attribute flag), Dark (dark attribute flag), FlipX (flip horizontally attribute flag) and FlipY (flip vertically attribute flag). Other values are predefined combinations of these parts: None (no parts), All (all parts), Print (Value, FgColor and Stretch), Default (Print and BgColor), Attribs (Inverse, Dark, FlipX and FlipY - the attribute flags), Paint (FgColor and BgColor - for colouring cells without affecting anything else including their values).
 
 - `<< Cs::CellAttributes(Cs::Affect::Inverse | Cs::Affect::FlipX)`  
 - `<< Cs::CellAttributes()`  
-- `<< Cs::CellAttributes(false, true, false, false)`  
-changes all of the cell attribute flags in the current print properties (the ones that will be used when printing) to match the cell attributes you pass as a parameter. The parameter can be a single value representing which attributes are set, which can be found by "orring" Cs::Affect values together (see above), can be omitted to use default attribute flags (all off/false except bright) or all flags can be specified directly using multiple bool parameters. The order is: inverse, bright, flip x and flip y. Note that this overwrites all of the attribute flags in the current print properties.
+- `<< Cs::CellAttributes(false, false, false, false)`  
+changes all of the cell attribute flags in the current print properties (the ones that will be used when printing) to match the cell attributes you pass as a parameter. The parameter can be a single value representing which attributes are set, which can be found by "orring" Cs::Affect values together (see above), can be omitted to use default attribute flags (all off/false except bright) or all flags can be specified directly using multiple bool parameters. The order is: inverse, dark, flip x and flip y. Note that this overwrites all of the attribute flags in the current print properties.
 
 - `<< Cs::CursorCommand::Newline`  
 - `<< Cs::CursorCommand::Backspace`  
@@ -290,6 +296,14 @@ performs the specified cursor command task. Possible values are: None (does noth
 - `setMode(sf::Vector2u)`  
 takes an [sf::Vector2u] that represents the mode, which is the number of cells used to fit the screen. The mode can be provided in the constructor (see above in declaration) but can also be used here to change the mode at any time. Changing the mode clears the screen and clears the entire stack. However, buffers persist over mode changes so can be used to copy content before changing the mode and pasting the content after a mode change.
 
+- `setClearValue(unsigned int)`  
+takes an unsigned int that represents the value that a cell will have when 'clearing' a cell.
+
+- `setClearChar(char)`  
+takes a char that represents the character that a cell will have when 'clearing' a cell. Note that this char is mapped using Console Screen's character mapping and then that resulting value is the value that is stored and used.
+
+- `setClearChar(char)`  
+takes a char that represents the character that a cell will have when 'clearing' a cell. Note that this char is mapped using Console Screen's character mapping and then that resulting value is the value that is stored and used.
 ### Texture Setup
 - `setTexture(sf::Texture)`  
 takes an [sf::Texture] and stores a pointer to it. This means that the texture should exist (at its current memory position) as long as Console Screen requires it. This texture can be changed whenever you like and should be reset if the current texture is moved in memory. You can also use this method to nullify the texture by omitting the parameter.
@@ -298,10 +312,13 @@ takes an [sf::Texture] and stores a pointer to it. This means that the texture s
 takes an [sf::Vector2u] that specifies the size of each tile (the section of texture to be shown in each cell).
 
 - `setTextureOffset(sf::Vector2u)`  
-takes an [sf::Vector2u] that specifies the offset to use inside the texture for that actual texture rectangles.
+takes an [sf::Vector2u] that specifies the offset to use inside the texture for the actual texture rectangles.
 
 - `setNumberOfTextureTilesPerRow(unsigned int)`  
 takes an unsigned int that informs Console Screen how many texture tiles there are per row in the texture.
+
+- `setTexture(texture, numberOfTilesPerRow, tileSize, offset)`  
+sets all texture values at once. **texture** is the [sf::Texture] to be used, **numberOfTilesPerRow** is an unsigned int representing how many tiles there are per row in the texture, **tileSize** is an [sf::Vector2u] representing the size of each tile and **offset** is an [sf::Vector2u] representing the offset position of the tileset within the actual texture. See above for information.
 
 ### Switches
 These methods enable or disable the switch depending on the value of the bool. The descriptions here are for when the switches are enabled.  
@@ -390,7 +407,7 @@ returns an std::string by reading the string starting at the current read/print 
 - `read(Location)`  
 returns an std::string by reading the string starting at the specified location, using the current read length, following the same newline-when-end-of-column-is-reached method as printing and moves the read/print location to the cell to the right of the final character.
 
-- `print(Location, unsigned int length)`  
+- `read(Location, unsigned int length)`  
 returns an std::string by reading the string starting at the specified location, using the specified length, following the same newline-when-end-of-column-is-reached method as printing and moves the read/print location to the cell to the right of the final character.
 
 ### Cursor
@@ -539,13 +556,13 @@ scrolls the screen left (all cells are moved to the left) by amount. If amount i
 - `scrollUp(unsigned int amount, sf::IntRect selectionRectangle)`  
 scrolls the cells within the specified selection rectangle ([sf::IntRect]) up by the amount specified.
 
-- `scrollDown(unsigned int amount)`  
+- `scrollDown(unsigned int amount, sf::IntRect selectionRectangle)`  
 scrolls the cells within the specified selection rectangle ([sf::IntRect]) down by the amount specified.
 
-- `scrollRight(unsigned int amount)`  
+- `scrollRight(unsigned int amount, sf::IntRect selectionRectangle)`  
 scrolls the cells within the specified selection rectangle ([sf::IntRect]) right the amount specified.
 
-- `scrollLeft(unsigned int amount)`  
+- `scrollLeft(unsigned int amount, sf::IntRect selectionRectangle)`  
 scrolls the cells within the specified selection rectangle ([sf::IntRect]) left by the amount specified.
 
 ### Character Mapping
@@ -608,6 +625,9 @@ A 2-colour palette: first colour is black; second colour is white.
 
 - `Cs::Palette::Colors2WhiteBlack`  
 A 2-colour palette: first colour is white; second colour is black.
+
+- `Cs::Palette::Colors8Rgb`  
+An 8-colour palette: all combinations of the three components (RGB) at fully on and fully off.
 
 - `Cs::Palette::Colors16Greenscale`  
 A 16-colour palette: 16 shades of green from full black (0, 0, 0) to full green (0, 255, 0).
@@ -688,6 +708,15 @@ returns an [sf::Vector2u] of the current mode (number of cells in each dimension
 
 - `getNumberOfCells()`  
 returns an unsigned int of the total number of cells. This is equivalent to getMode().x * getMode().y
+
+- `getClearValue()`  
+returns an unsigned int representing the value to which a cell is set when it is cleared.
+
+- `getClearChar()`  
+returns a char representing the value to which a cell is set when it is cleared after 'unmapping' (if possible) the value to a char.
+
+- `getDarkAttributeMultiplier()`  
+returns a float representing the value that is multiplied to the colours in a cell when its dark attribute is true.
 
 ### Texture Setup
 - `getNumberOfTilesInTexture2d()`  
@@ -902,4 +931,4 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::IntRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 [sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
 
-<sub>(ConsoleScreen v2.3)</sub>
+<sub>(ConsoleScreen v2.4)</sub>
