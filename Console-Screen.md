@@ -297,25 +297,26 @@ performs the specified cursor command task. Possible values are: None (does noth
 takes an [sf::Vector2u] that represents the mode, which is the number of cells used to fit the screen. The mode can be provided in the constructor (see above in declaration) but can also be used here to change the mode at any time. Changing the mode clears the screen and clears the entire stack. However, buffers persist over mode changes so can be used to copy content before changing the mode and pasting the content after a mode change.
 
 - `setClearValue(unsigned int)`  
-takes an unsigned int that represents the value that a cell will have when 'clearing' a cell.
+takes an unsigned int that represents the value that a cell will have when 'clearing' a cell. If parameter is omitted, this value defaults to zero.
 
 - `setClearChar(char)`  
 takes a char that represents the character that a cell will have when 'clearing' a cell. Note that this char is mapped using Console Screen's character mapping and then that resulting value is the value that is stored and used.
 
-- `setClearChar(char)`  
-takes a char that represents the character that a cell will have when 'clearing' a cell. Note that this char is mapped using Console Screen's character mapping and then that resulting value is the value that is stored and used.
+- `setDarkAttributeMultiplier(float)`  
+takes a float that represents the value to which a cell's colours are multiplied when its dark attribute is used. If parameter is omitted, this value defaults to 0.5f.
+
 ### Texture Setup
 - `setTexture(sf::Texture)`  
 takes an [sf::Texture] and stores a pointer to it. This means that the texture should exist (at its current memory position) as long as Console Screen requires it. This texture can be changed whenever you like and should be reset if the current texture is moved in memory. You can also use this method to nullify the texture by omitting the parameter.
 
 - `setTextureTileSize(sf::Vector2u)`  
-takes an [sf::Vector2u] that specifies the size of each tile (the section of texture to be shown in each cell).
+takes an [sf::Vector2u] that specifies the size of each tile (the section of texture to be shown in each cell). If parameter is omitted, this defaults to 8x8
 
 - `setTextureOffset(sf::Vector2u)`  
-takes an [sf::Vector2u] that specifies the offset to use inside the texture for the actual texture rectangles.
+takes an [sf::Vector2u] that specifies the offset to use inside the texture for the actual texture rectangles. If parameter is omitted, this defaults to (0, 0).
 
 - `setNumberOfTextureTilesPerRow(unsigned int)`  
-takes an unsigned int that informs Console Screen how many texture tiles there are per row in the texture.
+takes an unsigned int that informs Console Screen how many texture tiles there are per row in the texture. If parameter is omitted, this default to 16.
 
 - `setTexture(texture, numberOfTilesPerRow, tileSize, offset)`  
 sets all texture values at once. **texture** is the [sf::Texture] to be used, **numberOfTilesPerRow** is an unsigned int representing how many tiles there are per row in the texture, **tileSize** is an [sf::Vector2u] representing the size of each tile and **offset** is an [sf::Vector2u] representing the offset position of the tileset within the actual texture. See above for information.
@@ -610,11 +611,11 @@ sets the palette to contain "size" number of colours. If the size is greater tha
 - `removePaletteColor(Color)`  
 removes the palette colour specified by Color (colour commands are not allowed here).
 
-- `cyclePaletteUp(amount, Color firstColor, Color lastColor)`  
-cycles the colours in the palette between the specified colours (inclusive) by shifting the colours to higher colour IDs. Colours that would be shifted past lastColor are wrapped to the range, starting from firstColor. If the colours are omitted, the entire palette is cycled. If all parameters are omitted, the entire palette is cycled once (one step).
+- `cyclePaletteUp(Color firstColor, Color lastColor, amount)`  
+cycles the colours in the palette between the specified colours (inclusive) by shifting the colours to higher colour IDs. Colours that would be shifted past lastColor are wrapped to the range, starting from firstColor. If the colours are omitted, the entire palette is cycled. **amount** specified how many steps of cycle are performed. If **amount** is omitted, amount defaults to 1.
 
-- `cyclePaletteDown(amount, Color firstColor, Color lastColor)`  
-cycles the colours in the palette between the specified colours (inclusive) by shifting the colours to lower colour IDs. Colours that would be shifted past firstColor are wrapped to the range, starting from lastColor. If the colours are omitted, the entire palette is cycled. If all parameters are omitted, the entire palette is cycled once (one step).
+- `cyclePaletteDown(Color firstColor, Color lastColor, amount)`  
+cycles the colours in the palette between the specified colours (inclusive) by shifting the colours to lower colour IDs. Colours that would be shifted past firstColor are wrapped to the range, starting from lastColor. If the colours are omitted, the entire palette is cycled. **amount** specified how many steps of cycle are performed. If **amount** is omitted, amount defaults to 1.
 
 #### Available Palette Enum Values
 - `Cs::Palette::Default`  
@@ -751,6 +752,12 @@ returns an [sf::FloatRect][sf::Rect] that contains the Console Screen _before_ a
 - `getGlobalBounds()`  
 returns an [sf::FloatRect][sf::Rect] that contains the Console Screen _after_ any SFML transformations.
 
+- `getLocationAtCoord(coord)`  
+returns an [sf::Vector2f] that represents the cell's location that is at the co-ordinate passed by coord ([sf::Vector2f]). This return value is not an [sf::Vector2u] as this also shows which part of the cell is at the co-ordinate.
+
+- `getCoordAtLocation(location)`  
+returns an [sf::Vector2f] that represents the co-ordinate of the the passed cell location ([sf::Vector2f]). This parameter is not an [sf::Vector2u] as this allows any part of the cell to be specified.
+
 ### Print Properties
 The PrintType parameter, which can be omitted, for each of the print properties method specifies from which set of print properties the information is retrieved.  
 Possible PrintType values are:  
@@ -772,6 +779,9 @@ returns a Cs::StretchType indicating the current stretch type value in the speci
 
 - `getCellAttributes(PrintType)`  
 returns a Cs::CellAttributes that contains all cell attribute flags in the specified print properties.
+
+- `getCellAttributesBitmask(PrintType)`  
+returns an unsigned int representing the "affect (bit)mask" of all the CellAttributes in the specified print properties. As all attributes in the Affect enum are of values within the first nibble of the byte, this return value will always be either zero or be between 0x10 (16) and 0xF0 (240), with the second nibble always being zero.
 
 - `getAffectBitmask(PrintType)`  
 returns an unsigned int representing the "affect (bit)mask" in the specified print properties.
@@ -860,9 +870,7 @@ int main()
     if (!csTexture.loadFromFile("resources/Windows Console ASCII.png"))
         return EXIT_FAILURE;
     Cs cs({ 16, 9 });
-    cs.setTexture(csTexture);
-    cs.setTextureTileSize({ 8, 12 });
-    cs.setNumberOfTextureTilesPerRow(16);
+    cs.setTexture(csTexture, 16, { 8, 12 }); // texture, number of tiles per row, tile size
     cs.setSize({ 256.f, 216.f }); // scaled x2
     cs.setOrigin(cs.getLocalBounds().width / 2.f, cs.getLocalBounds().height / 2.f);
     cs.setPosition(sf::Vector2f(window.getSize() / 2u));
