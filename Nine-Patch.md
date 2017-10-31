@@ -25,8 +25,11 @@ This class inherits from [sf::Transformable] so it has all the usual SFML transf
 ## Manipulation
 
 ### Visual Representation
-- `setTexture(sf::Texture texture, bool resetSize)`  
-sets the [sf::Texture] to use. Using this function resets the size to the size of the texture and attempts to extract the new scaling sections from the texture. If resetSize is false, the size of the Nine Patch stays the same size after changing texture. Note that this does not perform minimum size checks. If resetSize is true, the size is set to match the target texture (the entire texture except the pixel border). If resetSize is omitted, it defaults to true.
+- `setTexture(sf::Texture texture, bool resetSize, bool resetRect)`  
+sets the [sf::Texture] to use. Using this function resets the size to the size of the texture and attempts to extract the new scaling sections from the texture. If resetSize is false, the size of the Nine Patch stays the same size after changing texture. Note that this does not perform minimum size checks. If resetSize is true, the size is set to match the target texture (the entire texture except the pixel border). If resetSize is omitted, it defaults to true. If resetRect is false, the texture rectangle is not changed from its current value. If resetRect is true, the texture rectangle is changed to cover the entire texture. If resetRect is omitted, it default to true.
+
+- `setTexture()`  
+resets the texture to null. This allows the Nine Patch to be used as a coloured rectangle while it has no texture. Note that the scaling and content area sections are not updated until a new texture is set so the content area persists after removing the texture.
 
 - `setSize(sf::Vector2f)`  
 sets the size ([sf::Vector2f]) of the final object (before transformations).
@@ -34,8 +37,8 @@ sets the size ([sf::Vector2f]) of the final object (before transformations).
 - `resetSize()`  
 resets the size ([sf::Vector2f]) of the final object (before transformations) to match the current texture (rectangle).
 
-- `setTextureRect(sf::IntRect)`  
-sets the rectangle ([sf::IntRect][sf::Rect]) of the part of the texture to be used.
+- `setTextureRect(sf::IntRect, bool resetSize)`  
+sets the rectangle ([sf::IntRect][sf::Rect]) of the part of the texture to be used. If resetSize is true, the size of the Nine Patch is altered to match the texture rectangle otherwise the size stays the same size. Note that this does not perform minimum size checks. If resetSize is omitted, it defaults to true.
 
 - `setColor(color)`  
 sets the colour ([sf::Color]) of the Nine Patch.
