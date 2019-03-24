@@ -1,7 +1,7 @@
 # Introduction
 A sprite class that allows you to manipulate the corners of the sprite rectangle individually. This includes offsetting their positions and settings their colours separately.
 
-Elastic Sprite uses an internal shader to interpolate the texture and vertex colours so that the entire quad is taken into account instead of just the two triangles individually. This allows "stretching" of the sprite's texture: offsetting the vertices positions creates a non-affine transformation. The shader can be enabled or disabled; if it's disabled, the sprite is interpolated in the usual way. Interpolation can be one of two types: bi-linear or perspective; perspective interpolation disabled RGB components of the sprite's colour.
+Elastic Sprite uses an internal shader to interpolate the texture and vertex colours so that the entire quad is taken into account instead of just the two triangles individually. This allows "stretching" of the sprite's texture: offsetting the vertices positions creates a non-affine transformation. The shader can be enabled or disabled; if it's disabled, the sprite is interpolated in the usual way. Interpolation can be one of two types: bi-linear or perspective; perspective interpolation reverts the interpolation of any vertex colours to the 'normal', default method.
 
 # Usage
 ## Declaration
@@ -41,7 +41,7 @@ sets whether the shader should be used or not. This method returns a bool of the
 activates bi-linear interpolation that is used when shader is used. Perspective interpolation is disabled.
 
 - `activatePerspectiveInterpolation()`  
-activates perspective interpolation that is used when shader is used. Bi-linear interpolation is disabled. Note that with perspective interpolation, the RGB components of the sprite's colour are ignored; the alpha component is still used as normal.
+activates perspective interpolation that is used when shader is used. Bi-linear interpolation is disabled. Note that with perspective interpolation, the vertex colours reverts to the 'normal', default method of interpolation; that is, it treats the two triangles separately (this is only for the colours; the textures are interpolated using perspective).
 
 ### Visual Representation
 Elastic Sprite updates itself when it is drawn, if anything has changed.
@@ -271,4 +271,4 @@ Note: the texture used in these examples is available, along with more examples,
 [sf::FloatRect]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Rect.php
 [sf::Sprite]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Sprite.php
 
-<sub>(ElasticSprite v1.1)</sub>
+<sub>(ElasticSprite v1.2)</sub>
