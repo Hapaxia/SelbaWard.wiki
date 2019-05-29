@@ -3,9 +3,13 @@ A class to draw a composite line, which is made up of multiple smaller lines. Th
 
 The Spline can be closed, which automatically connects the final vertex to the first vertex.
 
-Each vertex can be coloured individually and also specify its own thickness. Vertex colours and thicknesses are multiplied by the global colours and thickness; for that reason, the vertex's default thickness and colour are 1 and white respectively.
+Each interpolated vertex can be offset by a random amount - within a specified range.
 
-The Spline can be infinitely thin - and always drawn as single pixel wide - or have any thickness.
+Each vertex can be coloured individually and also specify its own thickness and range for random offset. Vertex colours, thicknesses and ranges are multiplied by the global colour, thickness and range; for that reason, the vertex's default thickness, range and colour are 1, 1 and white respectively.
+
+The Spline can be infinitely thin - and always drawn as single pixel wide - or have any thickness, including 1.
+
+The Spline's corners and caps can be customised.
 
 # Usage
 
@@ -32,11 +36,16 @@ Note: actually, **window** could be any [sf::RenderTarget].
 ## Vertex Type
 Spline has its own vertex type which stores its position and two offsets: front handle and back handle. The spline is made up of multiple of these vertices, which can be used to display a polyline (when handles are both zero) or a polybezier
 
+Each vertex also stores its own thickness, colour and range (for random normal offsets). These are multiplied by the global values for each of these. When vertices are interpolated, these values are also interpolated at that point.
+
 ## Manipulation
 
 ### Global
 - `setThickness(thickness)`  
 changes the global thickness of the Spline. If **thickness** is zero, the Spline is drawn using sf::LineStrip (or whichever primitive type is chosen - see below) otherwise it is drawn using sf::TriangleStrip. This method is templated so the thickness parameter can be any type (it's casted to a float). This global thickness value is multiplied with the vertex thickness.
+
+- `setRandomNormalOffsetRange(float randomNormalOffsetRange)`  
+changes the range of the random normal offset of the Spline. This method is templated so the thickness parameter can be any type (it's casted to a float). This global randomNormalOffsetRange value is multiplied with the vertex randomNormalOffsetRange.
 
 - `setClosed(bool)`  
 changes the state of the spline to closed, if bool is true, and open, if it is false. A closed spline automatically connects the final vertex to the first vertex as if the first vertex was also included after the final vertex.
@@ -54,7 +63,28 @@ reserves the memory for a specific (or expected maximum) sized spline. If reserv
 reverses the order of the vertices. The handles are also swapped so that the spline looks the same after reversing
 
 - `update()`  
-updates the visual representation of the spline from the current state of the Spline object. It is most likely not necessary to call this more than once per draw call although it's only required if the object has altered
+updates the visual representation of the spline from the current state of the Spline object. This includes recalculating the interpolations. It is most likely not necessary to call this more than once per draw call although it's only required if the object has altered. This also updates output vertices. If nothing has changed to affected interpolated vertices, this can be skipped and updateOutputVertices() can be called directly.
+
+- `updateOutputVertices()`  
+updates the actual visual representation of the spline from the current stored calculations of the interpolated Spline. It is most likely not necessary to call this more than once per draw call although it's only required if the object has altered. Although update() calls this automatically, this can be called directly instead if nothing has changed the interpolated vertices. This is useful if something else has changed e.g. corners or caps type changed or the range for random normal offsets
+
+- `setThickCornerType(cornerType)`  
+changes the corner type for thick Splines. The type for cornerType is selbaward::Spline::ThickCornerType (an enum class) and can be any of the three types: Point, Bevel or Round
+
+- `setRoundedThickCornerInterpolationLevel(interpolationLevel)`  
+changes the interpolation level of the corners for thick Splines. This is the number of points along the arc on each corner. Note that this does not include the start and end point of the arc so zero interpolation level is visually equivalent to a bevelled corner.
+
+- `setThickStartCapType(capType)`  
+changes the cap type of the start point for thick Splines. The type for capType is selbaward::Spline::ThickCapType (an enum class) and can be any of the three types: None, Extended or Round. These types may be known by other names elsewhere: None (AKA flat/butt), Extended (AKA projected/square), Round (AKA circle)
+
+- `setRoundedThickStartCapInterpolationLevel(interpolationLevel)`  
+changes the interpolation level of the start cap for thick Splines. This is the number of points along the arc (semi-circle) on the cap. Note that this does not include the start and end point of the arc so zero interpolation level is visually equivalent to a cap with type None.
+
+- `setThickEndCapType(capType)`  
+changes the cap type of the end point for thick Splines. The type for capType is selbaward::Spline::ThickCapType (an enum class) and can be any of the three types: None, Extended or Round. These types may be known by other names elsewhere: None (AKA flat/butt), Extended (AKA projected/square), Round (AKA circle)
+
+- `setRoundedThickEndCapInterpolationLevel(interpolationLevel)`  
+changes the interpolation level of the end cap for thick Splines. This is the number of points along the arc (semi-circle) on the cap. Note that this does not include the start and end point of the arc so zero interpolation level is visually equivalent to a cap with type None.
 
 - `setInterpolationSteps(unsigned int)`  
 informs the Spline how many times each line segment (between two vertices) should be interpolated. Starting with start and end points for a segment, if interpolation steps is set to 5, there will be 7 points for that segment. Interpolation is unnoticable when the spline is a continous, solid line and linearly interpolated
@@ -122,6 +152,10 @@ sets the thickness of the vertex at the specified index to the specified thickne
 - `setColor(unsigned int index, color)`  
 sets the colour of the vertex at the specified index to the specified color ([sf::Color]). This colour is multiplied with the global colour.
 
+### Random Normal Offset Range
+- `setRandomNormalOffsetRange(unsigned int index, randomNormalOffsetRange)`  
+sets the range for the random normal offset of the vertex at the specified index to the specified range. This range is multiplied with the global range. This method is templated so the range parameter can be any type (it's casted to a float).
+
 ### Information
 
 #### Global
@@ -152,6 +186,12 @@ returns an [sf::Color] representing the global colour of the spline.
 
 - `getColor(unsigned int index)`  
 returns an [sf::Color] representing the colour value of the vertex specified by index.
+
+- `getRandomNormalOffsetRange()`  
+returns a float representing the global range (for random normal offsets) setting of the spline.
+
+- `getRandomNormalOffsetRange(unsigned int index)`  
+returns a float representing the range (for random normal offsets) value of the vertex specified by index.
 
 - `getInterpolationSteps()`  
 returns the current number of interpolation steps. Zero is no interpolation.
@@ -406,7 +446,7 @@ Again, the same but with added anti-alias:
 ![Simple Example 6b](http://i.imgur.com/yUP6VrZ.png)
 
 
-Note: more Selba Ward examples are available in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples).
+Note: more Selba Ward examples are available in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples). This includes examples that uses some of the features unused in these simple example such as change caps and corners as well as using random normal offsets.
 
 
 
@@ -425,4 +465,4 @@ Note: more Selba Ward examples are available in [the examples folder](https://gi
 [sf::Color]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1Color.php
 [sf::PrimitiveType]: https://www.sfml-dev.org/documentation/2.4.2/group__graphics.php#ga5ee56ac1339984909610713096283b1b
 
-<sub>(Spline v1.3)</sub>
+<sub>(Spline v1.4)</sub>
