@@ -69,7 +69,7 @@ updates the visual representation of the spline from the current state of the Sp
 updates the actual visual representation of the spline from the current stored calculations of the interpolated Spline. It is most likely not necessary to call this more than once per draw call although it's only required if the object has altered. Although update() calls this automatically, this can be called directly instead if nothing has changed the interpolated vertices. This is useful if something else has changed e.g. corners or caps type changed or the range for random normal offsets
 
 - `setThickCornerType(cornerType)`  
-changes the corner type for thick Splines. The type for cornerType is selbaward::Spline::ThickCornerType (an enum class) and can be any of the three types: Point, Bevel or Round
+changes the corner type for thick Splines. The type for cornerType is selbaward::Spline::ThickCornerType (an enum class) and can be any of the three types: Point, PointLimit, PointClip, Bevel or Round. Point extends the corners of the rectangles - that make up the thick line between two points - to the point where they meet. Bevel joins the corners of the rectangles with a straight edge. Round joins the corners with a circle sector with a diameter equal to the line's thickness. PointClip creates a Point-type corner but if its length (from the point to the Spline vertex position) is greater than the maximum corner point length (see setMaxCornerPointLength below), the corner is converted to a Bevel-style corner. PointLimit also creates a Point-type corner and modifies it if its length is greater than the maximum. However, PointLimit moves the point inwards so that its length is equal to that maximum. Note that if the maximum length is less than half of the line's thickness, the corner is 'pulled inwards' and when the maximum length is zero, the appearance is equivalent to two overlapping rectangles with no corner join.
 
 - `setRoundedThickCornerInterpolationLevel(interpolationLevel)`  
 changes the interpolation level of the corners for thick Splines. This is the number of points along the arc on each corner. Note that this does not include the start and end point of the arc so zero interpolation level is visually equivalent to a bevelled corner.
@@ -88,6 +88,9 @@ changes the interpolation level of the end cap for thick Splines. This is the nu
 
 - `setInterpolationSteps(unsigned int)`  
 informs the Spline how many times each line segment (between two vertices) should be interpolated. Starting with start and end points for a segment, if interpolation steps is set to 5, there will be 7 points for that segment. Interpolation is unnoticable when the spline is a continous, solid line and linearly interpolated
+
+- `setMaxCornerPointLength(float)`  
+changes the maximum allowed length for a pointed corner when using the PointLimit or PointClip thick corner types. See setThickCornerType above.
 
 - `setBezierInterpolation(bool)`  
 enables or disables bezier interpolation of line segments. If enabled, the vertices' handles are used create a Bezier curve, otherwise the vertices are interpolated linearly, creating straight lines
@@ -186,6 +189,27 @@ returns an [sf::Color] representing the global colour of the spline.
 
 - `getColor(unsigned int index)`  
 returns an [sf::Color] representing the colour value of the vertex specified by index.
+
+- `getThickCornerType()`  
+returns a value of type sw::Spline::ThickCornerType that represents the type of corners used for the visual representation of the spline. See setThickCornerType above for more information.
+
+- `getRoundedThickCornerInterpolationLevel()`  
+returns an unsigned int representing the level of interpolation applied to corner of a thick spline. See setRoundedThickCornerInterpolationLevel above.
+
+- `getThickStartCapType()`  
+returns a value of type sw::Spline::ThickCapType that represents the type of cap used at the start vertex in the visual representation of the spline. See setThickStartCapType above.
+
+- `getRoundedThickStartCapInterpolationLevel()`  
+returns an unsigned int representing the level of interpolation applied to the cap used at the start vertex in a thick spline. See setRoundedThickStartCapInterpolationLevel() above.
+
+- `getThickEndCapType()`  
+returns a value of type sw::Spline::ThickCapType that represents the type of cap used at the end vertex in the visual representation of the spline. See setThickEndCapType above.
+
+- `getRoundedThickEndCapInterpolationLevel()`  
+returns an unsigned int representing the level of interpolation applied to the cap used at the end vertex in a thick spline. See setRoundedThickEndCapInterpolationLevel() above.
+
+- `getMaxCornerPointLength()`  
+returns a float representing the maximum allowed length of a point corner of a thick spline when the thick corner type is PointLimit or PointClip. See setThickCornerType and setMaxCornerPointLength above.
 
 - `getRandomNormalOffsetRange()`  
 returns a float representing the global range (for random normal offsets) setting of the spline.
@@ -465,4 +489,4 @@ Note: more Selba Ward examples are available in [the examples folder](https://gi
 [sf::Color]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1Color.php
 [sf::PrimitiveType]: https://www.sfml-dev.org/documentation/2.4.2/group__graphics.php#ga5ee56ac1339984909610713096283b1b
 
-<sub>(Spline v1.4)</sub>
+<sub>(Spline v1.5)</sub>
