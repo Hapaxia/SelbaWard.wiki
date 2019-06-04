@@ -344,6 +344,39 @@ int main()
 The code above displays:  
 ![Simple Example 3](http://i.imgur.com/2zzYDrD.png)
 
+# Simple Example 3b
+(thick Spline with rounded corners and caps)
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/Spline.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick and rounded) simple example", sf::Style::Default);
+    sw::Spline spline{ { 150.f, 300.f },{ 150.f, 100.f },{ 300.f, 200.f } }; // 3 vertices
+    spline.setThickness(40); // very thick spline
+    spline.setThickCornerType(sw::Spline::ThickCornerType::Round); // rounded corners
+    spline.setThickStartCapType(sw::Spline::ThickCapType::Round); // rounded start cap
+    spline.setThickEndCapType(sw::Spline::ThickCapType::Round); // rounded end cap
+    spline.update();
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(spline);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+
+```
+The code above displays:  
+![Simple Example 3b](https://i.imgur.com/JzyDo0i.png)
+
 # Simple Example 4
 (thick Bezier Spline)
 ```c++
@@ -376,6 +409,42 @@ int main()
 ```
 The code above displays:  
 ![Simple Example 4](http://i.imgur.com/wpNKarD.png)
+
+# Simple Example 4b
+(thick Bezier Spline with rounded corners and caps)
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/Spline.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick, smoothed and rounded) simple example", sf::Style::Default);
+    sw::Spline spline{ { 150.f, 300.f },{ 150.f, 100.f },{ 300.f, 200.f } }; // 3 vertices
+    spline.setFrontHandle(0, { -100.f, -50.f }); // forward handle of first vertex (toward middle vertex)
+    spline.setBackHandle(2, { -50.f, 100.f }); // backward handle of last vertex (towards middle vertex)
+    spline.setBezierInterpolation(); // enable curvature
+    spline.setInterpolationSteps(30u);
+    spline.setThickness(40); // very thick spline
+    spline.setThickCornerType(sw::Spline::ThickCornerType::Round); // rounded corners
+    spline.setThickStartCapType(sw::Spline::ThickCapType::Round); // rounded start cap
+    spline.setThickEndCapType(sw::Spline::ThickCapType::Round); // rounded end cap
+    spline.update();
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(spline);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example 4b](https://i.imgur.com/AZTZiQd.png)
 
 # Simple Example 5
 (thick Bezier closed and duplicated)
