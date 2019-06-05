@@ -257,7 +257,7 @@ returns an [sf::Vector2f] representing the front handle offset of the vertex at 
 - `getBackHandle(unsigned int index)`  
 returns an [sf::Vector2f] representing the back handle offset of the vertex at the specified index
 
-# Simple Example
+# Simple Example 1
 ```c++
 #include <SFML/Graphics.hpp>
 #include <SelbaWard/Spline.hpp>
@@ -282,7 +282,36 @@ int main()
 }
 ```
 The code above displays:  
-![Simple Example 1](http://i.imgur.com/p9ya03j.png)
+![Simple Example 1](https://i.imgur.com/p9ya03j.png)
+
+# Simple Example 1b
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard/Spline.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(800, 600), "Spline (lightning) simple example");
+    sw::Spline spline{ { 100.f, 50.f }, { 150.f, 45.f }, { 200.f, 60.f }, { 30.f, 70.f }, { 40.f, 300.f }, { 600.f, 400.f }, { 700.f, 10.f } };
+    spline.setRandomNormalOffsetRange(20.f);
+    spline.setInterpolationSteps(30u);
+    spline.update();
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        window.clear();
+        window.draw(spline);
+        window.display();
+    }
+    return EXIT_SUCCESS;
+}
+```
+The code above displays:  
+![Simple Example 1b](https://i.imgur.com/xdliudn.png)
 
 # Simple Example 2
 (smoothed Spline)
@@ -313,7 +342,7 @@ int main()
 }
 ```
 The code above displays:  
-![Simple Example 2](http://i.imgur.com/6Xsndt8.png)
+![Simple Example 2](https://i.imgur.com/6Xsndt8.png)
 
 # Simple Example 3
 (thick Spline)
@@ -342,7 +371,7 @@ int main()
 }
 ```
 The code above displays:  
-![Simple Example 3](http://i.imgur.com/2zzYDrD.png)
+![Simple Example 3](https://i.imgur.com/2zzYDrD.png)
 
 # Simple Example 3b
 (thick Spline with rounded corners and caps)
@@ -408,7 +437,7 @@ int main()
 }
 ```
 The code above displays:  
-![Simple Example 4](http://i.imgur.com/wpNKarD.png)
+![Simple Example 4](https://i.imgur.com/wpNKarD.png)
 
 # Simple Example 4b
 (thick Bezier Spline with rounded corners and caps)
@@ -483,9 +512,9 @@ int main()
 }
 ```
 The code above displays:  
-![Simple Example 5](http://i.imgur.com/s6WpgHl.png)  
+![Simple Example 5](https://i.imgur.com/s6WpgHl.png)  
 Adding anti-alias to the window in the code above displays:  
-![Simple Example 5b](http://i.imgur.com/t85IW67.png)
+![Simple Example 5b](https://i.imgur.com/t85IW67.png)
 
 # Simple Example 6
 (per vertex colours and thickness)
@@ -534,9 +563,8 @@ int main()
 }
 ```
 The code above displays:  
-![Simple Example 6](http://i.imgur.com/A0FAnV8.png)  
-Again, the same but with added anti-alias:  
-![Simple Example 6b](http://i.imgur.com/yUP6VrZ.png)
+![Simple Example 6](https://i.imgur.com/yUP6VrZ.png)  
+(anti-aliasing included in code)
 
 
 Note: more Selba Ward examples are available in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples). This includes examples that uses some of the features unused in these simple example such as change caps and corners as well as using random normal offsets.
