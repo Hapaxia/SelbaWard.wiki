@@ -3,6 +3,7 @@
 # Console Screen
 - [[Basics|Tutorial:-'Console-Screen'-Basics]]
 - [[Colour|Tutorial:-'Console-Screen'-Colour]]
+- [[Cursor|Tutorial:-'Console-Screen'-Cursor]]
 
 # Gallery Sprite
 - [[Basics|Tutorial:-'Gallery-Sprite'-Basics]]
