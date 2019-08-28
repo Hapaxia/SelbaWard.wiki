@@ -253,9 +253,6 @@ At this point, you will notice that the cursor actually moves down by two rows i
 You can now switch off double-height printing:  
 `cs << Cs::StretchType::None;`
 
-We also need to update the screen at this point to refresh the cells as a part of the cursor may be left visible:  
-`cs.update();`
-
 > If you switch off double-height printing _before_ performing the newline command, the cursor only moves down by a single row (as normal) so it would then be in the bottom half of the double print.
 > Feel free to try it: move the Cs::StretchType::None so that it is before the Cs::CursorCommand::Newline and notice where the cursor is now.
 > Remember to move it back again so that the stretch type is reset after the newline command.
@@ -440,7 +437,6 @@ int main()
 	cs << "Double Height";
 	cs << Cs::CursorCommand::Newline;
 	cs << Cs::StretchType::None;
-	cs.update();
 
 	sf::Clock clock;
 	while (window.isOpen())
