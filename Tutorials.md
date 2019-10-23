@@ -5,6 +5,9 @@
 - [[Colour|Tutorial:-'Console-Screen'-Colour]]
 - [[Cursor|Tutorial:-'Console-Screen'-Cursor]]
 
+# Spline
+- [[Basics|Tutorial:-'Spline'-Basics]]
+
 # Gallery Sprite
 - [[Basics|Tutorial:-'Gallery-Sprite'-Basics]]
 
