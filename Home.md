@@ -31,6 +31,7 @@ For guided usage help, follow the [[Tutorials|Tutorials]].
 [![Alt text for your video](https://img.youtube.com/vi/Yjs-oRhn2fE/0.jpg)](https://www.youtube.com/watch?v=Yjs-oRhn2fE)
 
 ## Still To Come
+- Pixel Display specific 'retro' graphics interface emulators
 - upgrades
 
 Suggestions welcome!
