@@ -11,6 +11,8 @@ The Spline can be infinitely thin - and always drawn as single pixel wide - or h
 
 The Spline's corners and caps can be customised.
 
+Splines can be connected to other Splines and/or combined.
+
 # Usage
 
 ## Declaration
@@ -46,6 +48,9 @@ changes the global thickness of the Spline. If **thickness** is zero, the Spline
 
 - `setRandomNormalOffsetRange(float randomNormalOffsetRange)`  
 changes the range of the random normal offset of the Spline. This method is templated so the thickness parameter can be any type (it's casted to a float). This global randomNormalOffsetRange value is multiplied with the vertex randomNormalOffsetRange.
+
+- `setRandomNormalOffsetsActivated(bool)`  
+sets whether the random normal offsets are activated or not. If they are, the random normal offsets (see setRandomNormalOffsetRange above) are applied to each vertex (including interpolated vertices), if they are not activated, the random normal offsets are not calculated at all, reducing the random number calculations when not needed. Note that from v1.6, this is deactivated by default so needs to be activated before they can be used.
 
 - `setClosed(bool)`  
 changes the state of the spline to closed, if bool is true, and open, if it is false. A closed spline automatically connects the final vertex to the first vertex as if the first vertex was also included after the final vertex.
@@ -100,6 +105,9 @@ enables or disables a lock that constrains a handle to the mirror of its opposit
 
 - `setHandleAngleLock(bool)`  
 enables or disables a lock that constrains a handle so that its angle is the mirror of its opposite handle - whenever a handle is changed. The angle is mirrored but the constrained handle keeps its length. Mirror Lock and Angle Lock are not exclusive - they can be enabled or disabled separately
+
+- `rotate(angle, origin)`  
+rotates the entire Spline around **origin** by **angle** degrees. note that this permanently modifies the actual vertices.
 
 ### Vertices
 - `addVertex(unsigned int index, sf::Vector2f position)`  
@@ -159,6 +167,45 @@ sets the colour of the vertex at the specified index to the specified color ([sf
 - `setRandomNormalOffsetRange(unsigned int index, randomNormalOffsetRange)`  
 sets the range for the random normal offset of the vertex at the specified index to the specified range. This range is multiplied with the global range. This method is templated so the range parameter can be any type (it's casted to a float).
 
+### External Splines
+
+#### Adding
+- `addSplineToFront(spline)`  
+adds the vertices of **spline** to the beginning (before all vertices).
+
+- `addSplineToBack(spline)`  
+adds the vertices of **spline** to the end (after all vertices).
+
+#### Connecting
+Note that the connection is _from_ the current Spline _to_ the external Spline. e.g. connecting back-to-front moves the back to the external Spline's front.
+
+- `connectFrontToFrontOf(spline, bool rotate, bool move)`  
+connects the front vertex to the front vertex of **spline**. If **move** is true, all vertices are moved the same distance (the Spline's shape is maintained). If **rotate** is true, the spline is rotated (around the front vertex) so that the front vertex's tangent is in the opposite direction to the front vertex's tangent of **spline**. Note that **rotate** and **move** have defaults of true. Also note that they can be used together or independently.
+
+- `connectFrontToBackOf(spline, bool rotate, bool move)`  
+connects the front vertex to the back vertex of **spline**. If **move** is true, all vertices are moved the same distance (the Spline's shape is maintained). If **rotate** is true, the spline is rotated (around the front vertex) so that the front vertex's tangent is in the same direction as the back vertex's tangent of **spline**. Note that **rotate** and **move** have defaults of true. Also note that they can be used together or independently.
+
+- `connectBackToFrontOf(spline, bool rotate, bool move)`  
+connects the back vertex to the front vertex of **spline**. If **move** is true, all vertices are moved the same distance (the Spline's shape is maintained). If **rotate** is true, the spline is rotated (around the back vertex) so that the back vertex's tangent is in the same direction to the front vertex's tangent of **spline**. Note that **rotate** and **move** have defaults of true. Also note that they can be used together or independently.
+
+- `connectBackToBackOf(spline, bool rotate, bool move)`  
+connects the back vertex to the back vertex of **spline**. If **move** is true, all vertices are moved the same distance (the Spline's shape is maintained). If **rotate** is true, the spline is rotated (around the back vertex) so that the back vertex's tangent is in the opposite direction to the back vertex's tangent of **spline**. Note that **rotate** and **move** have defaults of true. Also note that they can be used together or independently.
+
+#### Adding With Connection
+Note that connection is _from_ the external Spline _to_ the current Spline. e.g. connecting front-to-back moves the front of the external Spline to the back.
+
+- `addSplineConnectFrontToFront(spline, bool rotate, bool move)`  
+adds **spline** by connecting its front to the front. All of the vertices of **spline** are inserted at the beginning except one; this one is the one that is matched and is combined with the one already there. Its handles are also combined.
+
+- `addSplineConnectFrontToBack(spline, bool rotate, bool move)`  
+adds **spline** by connecting its front to the back. All of the vertices of **spline** are added at the end except one; this one is the one that is matched and is combined with the one already there. Its handles are also combined.
+
+- `addSplineConnectBackToFront(spline, bool rotate, bool move)`  
+adds **spline** by connecting its back to the front. All of the vertices of **spline** are inserted at the beginning except one; this one is the one that is matched and is combined with the one already there. Its handles are also combined.
+
+- `addSplineConnectBackToBack(spline, bool rotate, bool move)`  
+adds **spline** by connecting its back to the back. All of the vertices of **spline** are added at the end except one; this one is the one that is matched and is combined with the one already there. Its handles are also combined.
+
 ### Information
 
 #### Global
@@ -216,6 +263,9 @@ returns a float representing the global range (for random normal offsets) settin
 
 - `getRandomNormalOffsetRange(unsigned int index)`  
 returns a float representing the range (for random normal offsets) value of the vertex specified by index.
+
+- `getRandomNormalOffsetsActivated()`  
+returns a boolean representing if the random normal offsets are activated. See setRandomNormalOffsetsActivated above for more details.
 
 - `getInterpolationSteps()`  
 returns the current number of interpolation steps. Zero is no interpolation.
@@ -292,6 +342,7 @@ int main()
 {
     sf::RenderWindow window(sf::VideoMode(800, 600), "Spline (lightning) simple example");
     sw::Spline spline{ { 100.f, 50.f }, { 150.f, 45.f }, { 200.f, 60.f }, { 30.f, 70.f }, { 40.f, 300.f }, { 600.f, 400.f }, { 700.f, 10.f } };
+    spline.setRandomNormalOffsetsActivated(true); // required as of v1.6 if random normal offsets are used.
     spline.setRandomNormalOffsetRange(20.f);
     spline.setInterpolationSteps(30u);
     spline.update();
@@ -586,4 +637,4 @@ Note: more Selba Ward examples are available in [the examples folder](https://gi
 [sf::Color]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1Color.php
 [sf::PrimitiveType]: https://www.sfml-dev.org/documentation/2.4.2/group__graphics.php#ga5ee56ac1339984909610713096283b1b
 
-<sub>(Spline v1.5)</sub>
+<sub>(Spline v1.6)</sub>
