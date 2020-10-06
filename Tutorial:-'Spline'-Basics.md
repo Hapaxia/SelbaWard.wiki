@@ -191,6 +191,11 @@ Obviously this looks useless but interpolation is important for a couple of feat
 ### Lightning
 A Spline can offset each vertex - or technically, each interpolated point/position - by a random amount. They are offset it by its normal - the direction perpendicular to its tangent (the direction of the line at this point).
 
+First, we need to activate this feature:  
+`spline.setRandomNormalOffsetsActivated(true);`
+> This is required since v1.6 if random normal offsets are used.
+> It is disabled by default so that many calculations using random numbers are not made unless required.
+
 Let's see it in action. Let's allow it a range of 1:  
 `spline.setRandomNormalOffsetRange(1.f);`
 
@@ -319,6 +324,7 @@ int main()
 	//spline.setThickness(0);
 	//spline.setPrimitiveType(sf::PrimitiveType::LineStrip);
 	spline.setInterpolationSteps(50u);
+	spline.setRandomNormalOffsetsActivated(true);
 	spline.setRandomNormalOffsetRange(30.f);
 
 	sw::Spline spline2{ spline };
