@@ -283,4 +283,4 @@ Note: the texture used in these examples is available, along with more examples,
 [sf::FloatRect]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Rect.php
 [sf::Sprite]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Sprite.php
 
-<sub>(ElasticSprite v1.2)</sub>
+<sub>(ElasticSprite v1.3)</sub>
