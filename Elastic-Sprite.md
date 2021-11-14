@@ -32,6 +32,12 @@ takes an [sf::Texture] and stores a pointer to it. This means that the texture s
 - `setTextureRect(sf::FloatRect)`  
 changes the texture rectangle to the supplied rectangle ([sf::FloatRect]).
 
+- `setTextureFlipX(bool)`  
+will force the texture to be flipped horizontally when drawn. This works with both interpolation shaders as well as without a shader. Can be reset by setting to false. Can be combined with setTextureFlipY.
+
+- `setTextureFlipY(bool)`  
+will force the texture to be flipped vertically when drawn. This works with both interpolation shaders as well as without a shader. Can be reset by setting to false. Can be combined with setTextureFlipX.
+
 ### Shader
 - `setUseShader(bool)`  
 sets whether the shader should be used or not. This method returns a bool of the actual state of shader usage (setting to true may fail and return false).
@@ -65,6 +71,12 @@ returns an const reference to the [sf::Texture] used by the Elastic Sprite.
 
 - `getTextureRect()`  
 returns the texture rectangle ([sf::FloatRect]). Note that this is a copy of the stored rectangle.
+
+- `getTextureFlipX()`  
+returns a boolean representing whether or not the texture is being flipped horizontally.
+
+- `getTextureFlipY()`  
+returns a boolean representing whether or not the texture is being flipped vertically.
 
 ### Shader
 - `getUseShader()`  
