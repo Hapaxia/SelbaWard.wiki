@@ -11,7 +11,6 @@ For guided usage help, follow the [[Tutorials|Tutorials]].
 ## Drawables
 - [[Bitmap Text|Bitmap-Text]]
 - [[Console Screen|Console-Screen]]
-- [[Console Screen Old (v1)|Console-Screen-Old-(v1)]]
 - [[Crosshair|Crosshair]]
 - [[Elastic Sprite|Elastic-Sprite]]
 - [[Gallery Sprite|Gallery-Sprite]]
