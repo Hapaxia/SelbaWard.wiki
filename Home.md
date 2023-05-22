@@ -44,5 +44,8 @@ Some objects may require C++11 or later.
 All examples are likely to require C++11; this does not indicate that the object itself also requires it.
 </sup>
 
+To use Selba Ward with the currently-in-development SFML 3 (SFML's master branch), you can use the [SFML3 branch][SFML3 Branch] of Selba Ward.
+
 [SFML]: http://sfml-dev.org
 [Licence]: https://github.com/Hapaxia/SelbaWard/blob/master/licence.txt
+[SFML3 Branch]: https://github.com/Hapaxia/SelbaWard/tree/sfml3
