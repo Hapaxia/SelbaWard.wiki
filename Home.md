@@ -25,6 +25,7 @@ For guided usage help, follow the [[Tutorials|Tutorials]].
 - [[Spline|Spline]]
 - [[Sprite 3D|Sprite-3D]]
 - [[Starfield|Starfield]]
+- Starfield 3D
 - [[Tile Map|Tile-Map]]
 
 ## Demo Animation
