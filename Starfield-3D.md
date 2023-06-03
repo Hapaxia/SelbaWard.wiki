@@ -122,6 +122,36 @@ The code above displays something similar to:
 ![Simple Example](https://i.imgur.com/Vu9c35P.png)  
 The example animates (scrolls with parallax, including _forward_) the starfield, which cannot be seen in the screenshot.
 
+# Simple Example 2
+```c++
+#include <SelbaWard.hpp>
+#include <SFML/Graphics.hpp>
+int main()
+{
+    sf::ContextSettings contextSettings;
+    contextSettings.antialiasingLevel = 16u;
+    sf::RenderWindow window(sf::VideoMode(400u, 300u), "Starfield 3D simple example 2", sf::Style::Default, contextSettings);
+    sw::Starfield3d starfield(sf::Vector2f(window.getSize()));
+    starfield.setFrontScale(5.f);
+    sf::Clock clock;
+    float previousTime{ 0.f };
+    while (window.isOpen())
+    {
+        sf::Event event; while (window.pollEvent(event)) if (event.type == sf::Event::Closed) window.close();
+        const float time{ clock.getElapsedTime().asSeconds() };
+        const float frameTime{ time - previousTime };
+        previousTime = time;
+        starfield.move({ frameTime * 100.f * -std::cos(time), 0.f, frameTime * 300.f * std::sin(time) });
+        window.clear();
+        window.draw(starfield);
+        window.display();
+    }
+}
+```
+The code above displays something similar to:  
+![Simple Example 2](https://i.imgur.com/3NnjF8r.gif)  
+> Note that this GIF animation is looped so there is a noticeable jump when the animation restarts. This does not occur in the actual code.
+
 
 
 
