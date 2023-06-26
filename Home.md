@@ -18,7 +18,7 @@ For guided usage help, follow the [[Tutorials|Tutorials]].
 - [[Nine Patch|Nine-Patch]]
 - [[Pie Chart|Pie-Chart]]
 - [[Pixel Display|Pixel-Display]]
-- Polygon
+- [[Polygon|Polygon]]
 - [[Progress Bar|Progress-Bar]]
 - [[Ring|Ring]]
 - [[Spinning Card|Spinning-Card]]
