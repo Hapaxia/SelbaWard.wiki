@@ -109,6 +109,12 @@ enables or disables a lock that constrains a handle so that its angle is the mir
 - `rotate(angle, origin)`  
 rotates the entire Spline around **origin** by **angle** degrees. note that this permanently modifies the actual vertices.
 
+- `scale(scaleFactor, origin, scaleThickness, scaleHandles)`  
+scales the entire Spline from/to **origin** by **scaleFactor**. If **scaleThickness** is true, the global thickness is also scaled by the same factor. If **scaleHandles** is true, the handle lengths are scaled by the same factor. **scaleThickness** and **scaleHandles** are true by default (if omitted). note that this permanently modifies the actual vertices.
+
+- `move(offset)`  
+moves the entire Spline by **offset** ([sf::Vector2f]). note that this permanently modifies the actual vertices.
+
 ### Vertices
 - `addVertex(unsigned int index, sf::Vector2f position)`  
 inserts a vertex with the specified position before the vertex at the specified index. If index is omitted, the vertex is added to the end. If position is omitted, the position is (0, 0)
@@ -306,6 +312,15 @@ returns an [sf::Vector2f] representing the front handle offset of the vertex at 
 
 - `getBackHandle(unsigned int index)`  
 returns an [sf::Vector2f] representing the back handle offset of the vertex at the specified index
+
+### Export
+
+#### Global
+- `exportAllPositions()`  
+returns an **std::vector** of [sf::Vector2f]s containing all of the vertex positions.
+
+- `exportAllInterpolatedPositions()`  
+returns an **std::vector** of [sf::Vector2f]s containing all of the interpolated positions.
 
 # Simple Example 1
 ```c++
@@ -637,4 +652,4 @@ Note: more Selba Ward examples are available in [the examples folder](https://gi
 [sf::Color]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1Color.php
 [sf::PrimitiveType]: https://www.sfml-dev.org/documentation/2.4.2/group__graphics.php#ga5ee56ac1339984909610713096283b1b
 
-<sub>(Spline v1.6)</sub>
+<sub>(Spline v1.7)</sub>
