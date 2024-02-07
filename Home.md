@@ -25,7 +25,7 @@ For guided usage help, follow the [[Tutorials|Tutorials]].
 - [[Spinning Card|Spinning-Card]]
 - [[Spline|Spline]]
 - [[Sprite 3D|Sprite-3D]]
-- Sprite Batch
+- [[Sprite Batch|Sprite-Batch]]
 - [[Starfield|Starfield]]
 - [[Starfield 3D|Starfield-3D]]
 - [[Tile Map|Tile-Map]]
