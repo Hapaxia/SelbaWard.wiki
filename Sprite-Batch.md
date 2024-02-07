@@ -9,6 +9,8 @@ It automatically executes the update phase when it is drawn but only if an updat
 
 Only one texture (per Sprite Batch) can be used as it is a single draw call. However, as normal, each sprite can have its own texture rectangle.
 
+> Note that Sprite Batch is a drawable that stores internal sprites and allows standard [sf::Sprite] access them and is able to make some optimizations and extra functionality due to storing them internally. If what you are looking for is just an automatic batcher for sprites that you use externally, you can use [this Simple Sprite Batcher](https://github.com/SFML/SFML/wiki/Source%3A-Simple-Sprite-Batcher)
+
 # Usage
 ## Declaration
 - `sw::SpriteBatch spriteBatch;`  
@@ -245,17 +247,18 @@ The code above displays something similar to:
 
 
 
-
+```
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Drawable.php
-[sf::Transformable]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Transformable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1RenderWindow.php
-[sf::RenderTarget]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1RenderTarget.php
-[sf::Vector2i]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Vector2.php
-[sf::Vector2u]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Vector2.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Color.php
-[sf::IntRect]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Rect.php
-[sf::FloatRect]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Rect.php
-
+[sf::Drawable]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Drawable.php
+[sf::Transformable]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Transformable.php
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1RenderWindow.php
+[sf::RenderTarget]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1RenderTarget.php
+[sf::Sprite]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Sprite.php
+[sf::Vector2i]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Vector2.php
+[sf::Vector2u]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Vector2.php
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Vector2.php
+[sf::Color]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Color.php
+[sf::IntRect]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Rect.php
+[sf::FloatRect]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Rect.php
+```
 <sub>(Sprite Batch v1.0)</sub>
