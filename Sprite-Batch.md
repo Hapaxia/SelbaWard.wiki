@@ -247,7 +247,7 @@ The code above displays something similar to:
 
 
 
-```
+
 [SFML]: http://www.sfml-dev.org
 [sf::Drawable]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Drawable.php
 [sf::Transformable]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Transformable.php
@@ -260,5 +260,5 @@ The code above displays something similar to:
 [sf::Color]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Color.php
 [sf::IntRect]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Rect.php
 [sf::FloatRect]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Rect.php
-```
+
 <sub>(Sprite Batch v1.0)</sub>
