@@ -7,6 +7,8 @@ The filled area is made of triangles only and is automatically triangulated. The
 
 As of v1.2, Polygon can also take points that describe holes inside the polygon area and will cut them out from the polygon area.
 
+As of v1.3, Polygon can also display a wireframe, showing the edges of all triangulated triangles.
+
 Each vertex (the points that describe the borders) is simply a position. Note that, currently, textures or vertex colours cannot be used with Polygon.
 
 > The points that describe the borders must be provided together - the holes' borders after all of the polygon border - as a single collection of vertices (although they can be set individually or all at once).
