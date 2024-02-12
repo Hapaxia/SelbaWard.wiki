@@ -49,6 +49,11 @@ sets the triangulation method from a selection given in the enum class. Currentl
 sets the mesh refinement method from a selection given in the enum class. Currently, there is only one choice: None.
 > This method is reserved in advance for future updates but currently serves no purpose. However, you can be explicit with it now in case a future addition becomes the default and you want to keep the same "none" results.
 
+- `setTriangleLimit(std::size_t)`  
+sets the triangle limit. This is the maximum amount of triangles that Polygon will create before halting the update.
+> The triangles created before this limit is reached will still be present.
+
+
 
 ### Vertices
 - `setNumberOfVertices(std::size_t)`  
@@ -82,6 +87,21 @@ removes all hole start indices. This allows a 'clean slate' to which to add hole
 sets all hole start indices. Note that this also removes any previously given hole start indices. Indices is a std::vector of std::size_t
 
 
+
+### Wireframe
+The wireframe is an extra drawable. It is a collection of lines (sf::PrimitiveType::Lines) that are drawn around each triangle after triangulation.
+
+- `setShowWireframe(bool)`  
+sets whether or not the wireframe should be shown.
+> Note that this setting not only determines whether or not it is drawn but also whether or not it is built (updated) in the first place.  
+> This means that if this is set to "not shown", the wireframe will be cleared and not be created, meaning that if it is not wasting any time processing the wireframe if it is not required.  
+> Also note that the default value is "false" (not to show).
+
+- `setWireframeColor(sf::Color)`  
+sets the colour to use for the wireframe. This is only altered during a Polygon update.
+
+
+
 ### Information
 - `getTriangulationMethod()`  
 returns the current triangulation method (enum class: sw::Polygon::TriangulationMethod)
@@ -89,11 +109,20 @@ returns the current triangulation method (enum class: sw::Polygon::Triangulation
 - `getMeshRefinementMethod()`  
 returns the current mesh refinement method (enum class: sw::Polygon::MeshRefinementMethod)
 
+- `getTriangleLimite()`  
+returns the current triangle limit (std::size_t)
+
 - `getNumberOfVertices()`  
 returns the current number of vertices (std::size_t)
 
 - `getVertexPosition(vertexIndex)`  
 returns the current position of the given vertex index, which is a std::size_t ([sf::Vector2f])
+
+- `getShowWireframe()`  
+returns the current state of whether or not to show the wireframe (bool)
+
+- `getWireframeColor()`  
+returns the current colour to use for the update of wireframe ([sf::Color])
 
 - `exportTriangulatedPositions()`  
 returns the triangulation positions after the triangulations have been processed. This call does not cause the triangulation to be performed; it uses the most recent triangulation results. Returned is a vector of positions in a multiple of 3, each 3 positions representing a single triangle. (std::vector<[sf::Vector2f]>)
@@ -190,4 +219,4 @@ The code above displays something similar to:
 [sf::Vector2f]: https://www.sfml-dev.org/documentation/2.6.0/classsf_1_1Vector2.php
 [sf::Color]: https://www.sfml-dev.org/documentation/2.6.0/classsf_1_1Color.php
 
-<sub>(Polygon v1.2)</sub>
+<sub>(Polygon v1.3)</sub>
