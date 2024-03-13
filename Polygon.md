@@ -11,7 +11,7 @@ As of v1.3, Polygon can also display a wireframe, showing the edges of all trian
 
 As of v1.4, Polygon can also process vertices in the opposite order (if activated), and many new features such as colour and texture!
 
-Each vertex (the points that describe the borders) is simply a position. Note that, currently, textures or vertex colours cannot be used with Polygon.
+Each vertex (the points that describe the borders) is a full vertex so it holds a position, a colour and a texture co-ordinate, allowing colouring and texturing.
 
 > The points that describe the borders must be provided together - the holes' borders after all of the polygon border - as a single collection of vertices (although they can be set individually or all at once).
 > The index of the first vertex of each hole must also be provided so that Polygon knows where each hole starts.
