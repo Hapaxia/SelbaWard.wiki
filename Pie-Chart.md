@@ -66,27 +66,22 @@ returns an [sf::FloatRect][sf::Rect] that contains all of the vertices (_after_ 
 #include <SelbaWard/PieChart.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(200, 200), "Pie Chart simple example");
+    sf::RenderWindow window(sf::VideoMode({ 200u, 200u }), "Pie Chart simple example");
     sw::PieChart pieChart;
     pieChart.slices.resize(3);
-    pieChart.slices[0].color = sf::Color::Red;
-    pieChart.slices[1].color = sf::Color::Green;
-    pieChart.slices[2].color = sf::Color::Blue;
-    pieChart.slices[0].size = 0.65f;
-    pieChart.slices[1].size = 0.075f;
-    pieChart.slices[2].size = 0.275f;
+    pieChart.slices[0u].color = sf::Color::Red;
+    pieChart.slices[1u].color = sf::Color::Green;
+    pieChart.slices[2u].color = sf::Color::Blue;
+    pieChart.slices[0u].size = 0.65f;
+    pieChart.slices[1u].size = 0.075f;
+    pieChart.slices[2u].size = 0.275f;
     pieChart.setSize({ 150.f, 150.f });
     pieChart.update();
     pieChart.setOrigin(pieChart.getSize() / 2.f);
     pieChart.setPosition(window.getView().getCenter());
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(pieChart);
         window.display();
@@ -103,28 +98,23 @@ The code above displays:
 #include <SelbaWard/PieChart.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(200, 200), "Pie Chart simple example with explosion");
+    sf::RenderWindow window(sf::VideoMode({ 200u, 200u }), "Pie Chart simple example with explosion");
     sw::PieChart pieChart;
     pieChart.slices.resize(3);
-    pieChart.slices[0].color = sf::Color::Red;
-    pieChart.slices[1].color = sf::Color::Green;
-    pieChart.slices[2].color = sf::Color::Blue;
-    pieChart.slices[0].size = 0.65f;
-    pieChart.slices[1].size = 0.075f;
-    pieChart.slices[2].size = 0.275f;
-    pieChart.slices[1].explode = 0.3f;
+    pieChart.slices[0u].color = sf::Color::Red;
+    pieChart.slices[1u].color = sf::Color::Green;
+    pieChart.slices[2u].color = sf::Color::Blue;
+    pieChart.slices[0u].size = 0.65f;
+    pieChart.slices[1u].size = 0.075f;
+    pieChart.slices[2u].size = 0.275f;
+    pieChart.slices[1u].explode = 0.3f;
     pieChart.setSize({ 150.f, 150.f });
     pieChart.update();
     pieChart.setOrigin(pieChart.getSize() / 2.f);
     pieChart.setPosition(window.getView().getCenter());
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(pieChart);
         window.display();
@@ -141,23 +131,23 @@ The code above displays:
 #include <SelbaWard/PieChart.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(200, 200), "Pie Chart simple example with scale");
+    sf::RenderWindow window(sf::VideoMode({ 200u, 200u }), "Pie Chart simple example with scale");
     sw::PieChart pieChart;
-    pieChart.slices.resize(11);
-    for (unsigned int slice{ 0 }; slice < pieChart.slices.size(); ++slice)
+    pieChart.slices.resize(11u);
+    for (std::size_t slice{ 0 }; slice < pieChart.slices.size(); ++slice)
     {
         pieChart.slices[slice].size = 1.f / pieChart.slices.size();
-        switch (slice % 3)
+        switch (slice % 3u)
         {
-        case 2:
+        case 2u:
             pieChart.slices[slice].color = sf::Color::Green;
             pieChart.slices[slice].scale = 1.f;
             break;
-        case 1:
+        case 1u:
             pieChart.slices[slice].color = sf::Color::Blue;
             pieChart.slices[slice].scale = 0.75f;
             break;
-        case 0:
+        case 0u:
         default:
             pieChart.slices[slice].color = sf::Color::Red;
             pieChart.slices[slice].scale = 0.5f;
@@ -169,12 +159,7 @@ int main()
     pieChart.setPosition(window.getView().getCenter());
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(pieChart);
         window.display();
@@ -200,9 +185,11 @@ The code above displays:
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
-[sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
-[sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Rect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+
+<sub>(Pie Chart v1.0)</sub>
