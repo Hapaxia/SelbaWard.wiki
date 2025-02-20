@@ -54,16 +54,11 @@ returns a [sf::Vector2f] representing the current position of the crosshair's fo
 #include <SelbaWard/Crosshair.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(400, 300), "Crosshair simple example");
+    sf::RenderWindow window(sf::VideoMode({ 400u, 300u }), "Crosshair simple example");
     sw::Crosshair crosshair(sf::Color::Green, sf::Color::Red, window);
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(crosshair);
         window.display();
@@ -89,9 +84,9 @@ The code above displays:
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 <sub>(Crosshair v1.0)</sub>
