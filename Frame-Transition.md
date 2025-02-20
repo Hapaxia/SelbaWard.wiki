@@ -338,7 +338,7 @@ This is an example of a push/slide.
 Note: the textures used in these examples are available, along with more examples, in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples), although you can use your own images.
 
 This Frame Transition example (https://github.com/Hapaxia/SelbaWard/blob/master/examples/frameTransitionExample.cpp) was used to create this video that demonstrates multiple forms of transitions:  
-https://www.youtube.com/watch?v=ZyX9dB2xWn8
+[![Frame Transition example](https://img.youtube.com/vi/ZyX9dB2xWn8/0.jpg)](https://www.youtube.com/watch?v=ZyX9dB2xWn8)
 
 
 
