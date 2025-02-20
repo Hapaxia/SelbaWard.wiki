@@ -125,20 +125,15 @@ returns the anchor point ([sf::Vector2f]) of the _bottom_ of the current progres
 #include <SelbaWard/ProgressBar.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(100, 30), "Progress Bar simple example", sf::Style::Default);
-    sw::ProgressBar progressBar;
+    sf::RenderWindow window(sf::VideoMode({ 100u, 30u }), "Progress Bar simple example", sf::Style::Default);
+    sw::ProgressBar progressBar{};
     progressBar.setShowBackgroundAndFrame(true);
     progressBar.setPosition((sf::Vector2f(window.getSize()) - progressBar.getSize()) / 2.f);
     bool isIncreasing{ true };
-    sf::Clock clock;
+    sf::Clock clock{};
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         const float frame{ clock.restart().asSeconds() * 0.3f };
         const float target{ isIncreasing ? progressBar.getRatio() + frame : progressBar.getRatio() - frame };
         if (target < 0.f)
@@ -171,12 +166,12 @@ The code above displays (it animates to full and empty):
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
-[sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
-[sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Rect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 <sub>(Progress Bar v1.1)</sub>
