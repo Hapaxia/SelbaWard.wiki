@@ -13,7 +13,7 @@ For guided usage help, follow the [[Tutorials|Tutorials]].
 - [[Console Screen|Console-Screen]]
 - [[Crosshair|Crosshair]]
 - [[Elastic Sprite|Elastic-Sprite]]
-- Frame Transition
+- [[Frame Transition|Frame-Transition]]
 - [[Gallery Sprite|Gallery-Sprite]]
 - [[Line|Line]]
 - [[Nine Patch|Nine-Patch]]
