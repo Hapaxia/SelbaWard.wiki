@@ -236,22 +236,20 @@ returns the positions used by the wireframe. These are in pairs (of [sf::Vector2
 #include <SelbaWard/Polygon.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(960u, 540u), "Selba Ward Polygon simple example");
-    sw::Polygon polygon;
-    polygon.setScale({ 0.5f, 0.5f }); // vertices provided fit within a range of 1920x1080 and the both of the window's dimensions are half of that range.
-    polygon.importVertexPositions({ { 274.f, 618.f }, { 638.f, 693.f }, { 748.f, 344.f }, { 801.f, 726.f }, { 1070.f, 780.f }, { 1275.f, 512.f },
-                                    { 1670.f, 455.f }, { 1353.f, 323.f }, { 1214.f, 76.f }, { 832.f, 158.f }, { 934.f, 481.f }, { 964.f, 207.f },
-                                    { 1210.f, 224.f }, { 1242.f, 461.f }, { 869.f, 563.f }, { 706.f, 154.f }, { 881.f, 37.f }, { 563.f, 116.f } });
-    polygon.update();
-    while (window.isOpen())
-    {
-        sf::Event event;
-        while (window.pollEvent(event))
-            if (event.type == sf::Event::Closed) window.close();
-        window.clear();
-        window.draw(polygon);
-        window.display();
-    }
+	sf::RenderWindow window(sf::VideoMode({ 960u, 540u }), "Selba Ward Polygon simple example");
+	sw::Polygon polygon;
+	polygon.setScale({ 0.5f, 0.5f }); // vertices provided fit within a range of 1920x1080 and the both of the window's dimensions are half of that range.
+	polygon.importVertexPositions({	{ 274.f, 618.f }, { 638.f, 693.f }, { 748.f, 344.f }, { 801.f, 726.f }, { 1070.f, 780.f }, { 1275.f, 512.f },
+									{ 1670.f, 455.f }, { 1353.f, 323.f }, { 1214.f, 76.f }, { 832.f, 158.f }, { 934.f, 481.f }, { 964.f, 207.f },
+									{ 1210.f, 224.f }, { 1242.f, 461.f }, { 869.f, 563.f }, { 706.f, 154.f }, { 881.f, 37.f }, { 563.f, 116.f } });
+	polygon.update();
+	while (window.isOpen())
+	{
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
+		window.clear();
+		window.draw(polygon);
+		window.display();
+	}
 }
 ```
 The code above displays something similar to:  
@@ -264,36 +262,34 @@ The code above displays something similar to:
 #include <vector>
 const std::vector<sf::Vector2f> polygonVertices
 { {
-    // polygon
-    { 274.f, 618.f }, { 638.f, 693.f }, { 748.f, 344.f }, { 801.f, 726.f }, { 1070.f, 780.f }, { 1275.f, 512.f },
-    { 1670.f, 455.f }, { 1353.f, 323.f }, { 1214.f, 76.f }, { 832.f, 158.f }, { 934.f, 481.f }, { 964.f, 207.f },
-    { 1210.f, 224.f }, { 1242.f, 461.f }, { 869.f, 563.f }, { 706.f, 154.f }, { 881.f, 37.f }, { 563.f, 116.f },
-    // hole 1
-    { 435.f, 517.f }, { 630.f, 292.f }, { 574.f, 630.f },
-    // hole 2
-    { 1012.f, 586.f }, { 1089.f, 641.f }, { 1021.f, 695.f },
-    // hole 3
-    { 1362.f, 387.f }, { 1442.f, 410.f }, { 1370.f, 472.f }, { 1310.f, 402.f },
+	// polygon
+	{ 274.f, 618.f }, { 638.f, 693.f }, { 748.f, 344.f }, { 801.f, 726.f }, { 1070.f, 780.f }, { 1275.f, 512.f },
+	{ 1670.f, 455.f }, { 1353.f, 323.f }, { 1214.f, 76.f }, { 832.f, 158.f }, { 934.f, 481.f }, { 964.f, 207.f },
+	{ 1210.f, 224.f }, { 1242.f, 461.f }, { 869.f, 563.f }, { 706.f, 154.f }, { 881.f, 37.f }, { 563.f, 116.f },
+	// hole 1
+	{ 435.f, 517.f }, { 630.f, 292.f }, { 574.f, 630.f },
+	// hole 2
+	{ 1012.f, 586.f }, { 1089.f, 641.f }, { 1021.f, 695.f },
+	// hole 3
+	{ 1362.f, 387.f }, { 1442.f, 410.f }, { 1370.f, 472.f }, { 1310.f, 402.f },
 } };
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(960u, 540u), "Selba Ward Polygon simple example 2");
-    sw::Polygon polygon;
-    polygon.setTriangulationMethod(sw::Polygon::TriangulationMethod::EarClip);
-    polygon.setColor(sf::Color::Red);
-    polygon.setScale({ 0.5f, 0.5f }); // vertices provided fit within a range of 1920x1080 and the both of the window's dimensions are half of that range.
-    polygon.importVertexPositions(polygonVertices);
-    polygon.setHoleStartIndices({ 18u, 21u, 24u });
-    polygon.update();
-    while (window.isOpen())
-    {
-        sf::Event event;
-        while (window.pollEvent(event))
-            if (event.type == sf::Event::Closed) window.close();
-        window.clear();
-        window.draw(polygon);
-        window.display();
-    }
+	sf::RenderWindow window(sf::VideoMode({ 960u, 540u }), "Selba Ward Polygon simple example 2");
+	sw::Polygon polygon;
+	polygon.setTriangulationMethod(sw::Polygon::TriangulationMethod::EarClip);
+	polygon.setColor(sf::Color::Red);
+	polygon.setScale({ 0.5f, 0.5f }); // vertices provided fit within a range of 1920x1080 and the both of the window's dimensions are half of that range.
+	polygon.importVertexPositions(polygonVertices);
+	polygon.setHoleStartIndices({ 18u, 21u, 24u });
+	polygon.update();
+	while (window.isOpen())
+	{
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
+		window.clear();
+		window.draw(polygon);
+		window.display();
+	}
 }
 ```
 The code above displays something similar to:  
@@ -319,7 +315,7 @@ const std::vector<sf::Vector2f> polygonVertices
 } };
 int main()
 {
-	sf::RenderWindow window(sf::VideoMode(960u, 540u), "Selba Ward Polygon simple example 3");
+	sf::RenderWindow window(sf::VideoMode({ 960u, 540u }), "Selba Ward Polygon simple example 3");
 	sw::Polygon polygon;
 	polygon.setTriangulationMethod(sw::Polygon::TriangulationMethod::EarClip);
 	polygon.setColor(sf::Color::Red);
@@ -331,9 +327,7 @@ int main()
 	polygon.update(); // wireframe is build at this point
 	while (window.isOpen())
 	{
-		sf::Event event;
-		while (window.pollEvent(event))
-			if (event.type == sf::Event::Closed) window.close();
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
 		window.clear();
 		window.draw(polygon);
 		window.display();
@@ -360,11 +354,11 @@ The code above displays something similar to:
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: https://www.sfml-dev.org/documentation/2.6.0/classsf_1_1Drawable.php
-[sf::RenderWindow]: https://www.sfml-dev.org/documentation/2.6.0/classsf_1_1RenderWindow.php
-[sf::RenderTarget]:https://www.sfml-dev.org/documentation/2.6.0/classsf_1_1RenderTarget.php
-[sf::Transformable]: https://www.sfml-dev.org/documentation/2.6.0/classsf_1_1Transformable.php
-[sf::Vector2f]: https://www.sfml-dev.org/documentation/2.6.0/classsf_1_1Vector2.php
-[sf::Color]: https://www.sfml-dev.org/documentation/2.6.0/classsf_1_1Color.php
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderTarget]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 <sub>(Polygon v1.4)</sub>
