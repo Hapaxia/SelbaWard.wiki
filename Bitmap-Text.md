@@ -58,29 +58,24 @@ This is a drawable text class and can be drawn similarly to any [SFML drawable]:
 #include <iostream>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(250, 40), "Bitmap Font/Bitmap Text simple example");
+    sf::RenderWindow window(sf::VideoMode({ 250u, 40u }), "Bitmap Font/Bitmap Text simple example");
     sw::BitmapFont font;
     sw::BitmapText text;
     sf::Texture fontTexture;
     if (!fontTexture.loadFromFile("resources/Selba Ward Bitmap Font 0001.png")) // available from https://github.com/Hapaxia/SelbaWard/tree/master/examples/resources
     {
-        std::cout << "Could not load font texture." << std::endl;
+        std::cerr << "Could not load font texture." << std::endl;
         return EXIT_FAILURE;
     }
     font.setExternalTexture(fontTexture);
-    font.setNumberOfTilesPerRow(16);
-    font.setDefaultTextureRect({ 0, 0, 8, 8 });
+    font.setNumberOfTilesPerRow(16u);
+    font.setDefaultTextureRect({ { 0, 0 }, { 8, 8 } });
     text.setBitmapFont(font);
     text.setString("This is a bitmap font.");
-    text.setPosition({ 10, 20 });
+    text.setPosition({ 10.f, 20.f });
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(text);
         window.display();
@@ -88,7 +83,7 @@ int main()
     return EXIT_SUCCESS;
 }
 ```
-The code above displays a single string displayed using a [[bitmap font|Bitmap-Font]]:  
+The code above displays a single string displayed using a [[Bitmap Font|Bitmap-Font]]:  
 ![Simple Example](http://i.imgur.com/Er0fpAZ.png)
 
 Note: the texture for this example is available, along with more examples, in [the examples folder](https://github.com/Hapaxia/SelbaWard/tree/master/examples), although you can use your own images.
@@ -108,11 +103,11 @@ Note: the texture for this example is available, along with more examples, in [t
 
 [SFML]: http://www.sfml-dev.org
 
-[sf::Text]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Text.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
-[sf::FloatRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
-[SFML drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
-[SFML transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
+[sf::Text]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::FloatRect]:https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[SFML drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[SFML transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 [Selba Ward Setup]: https://github.com/Hapaxia/SelbaWard/wiki/Setup
 
 <sub>(Bitmap Text v1.1)</sub>
