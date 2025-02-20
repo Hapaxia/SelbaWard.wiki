@@ -101,21 +101,21 @@ takes an [sf::Vector2f] and 'pans' the view in the direction of this vector as i
 #include <SFML/Graphics.hpp>
 int main()
 {
-    sf::ContextSettings contextSettings;
-    contextSettings.antialiasingLevel = 16u;
-    sf::RenderWindow window(sf::VideoMode(400u, 300u), "Starfield 3D simple example", sf::Style::Default, contextSettings);
-    sw::Starfield3d starfield(sf::Vector2f(window.getSize()));
-    starfield.setFrontScale(5.f);
-    sf::Clock clock;
-    while (window.isOpen())
-    {
-        sf::Event event; while (window.pollEvent(event)) if (event.type == sf::Event::Closed) window.close();
-        const float frameTime{ clock.restart().asSeconds() };
-        starfield.move({ frameTime * 100.f, 0.f, frameTime * 300.f });
-        window.clear();
-        window.draw(starfield);
-        window.display();
-    }
+	sf::ContextSettings contextSettings;
+	contextSettings.antiAliasingLevel = 16u;
+	sf::RenderWindow window(sf::VideoMode({ 400u, 300u }), "Starfield 3D simple example", sf::Style::Default, sf::State::Windowed, contextSettings);
+	sw::Starfield3d starfield(sf::Vector2f(window.getSize()));
+	starfield.setFrontScale(5.f);
+	sf::Clock clock;
+	while (window.isOpen())
+	{
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
+		const float frameTime{ clock.restart().asSeconds() };
+		starfield.move({ frameTime * 100.f, 0.f, frameTime * 300.f });
+		window.clear();
+		window.draw(starfield);
+		window.display();
+	}
 }
 ```
 The code above displays something similar to:  
@@ -128,24 +128,24 @@ The example animates (scrolls with parallax, including _forward_) the starfield,
 #include <SFML/Graphics.hpp>
 int main()
 {
-    sf::ContextSettings contextSettings;
-    contextSettings.antialiasingLevel = 16u;
-    sf::RenderWindow window(sf::VideoMode(400u, 300u), "Starfield 3D simple example 2", sf::Style::Default, contextSettings);
-    sw::Starfield3d starfield(sf::Vector2f(window.getSize()));
-    starfield.setFrontScale(5.f);
-    sf::Clock clock;
-    float previousTime{ 0.f };
-    while (window.isOpen())
-    {
-        sf::Event event; while (window.pollEvent(event)) if (event.type == sf::Event::Closed) window.close();
-        const float time{ clock.getElapsedTime().asSeconds() };
-        const float frameTime{ time - previousTime };
-        previousTime = time;
-        starfield.move({ frameTime * 100.f * -std::cos(time), 0.f, frameTime * 300.f * std::sin(time) });
-        window.clear();
-        window.draw(starfield);
-        window.display();
-    }
+	sf::ContextSettings contextSettings;
+	contextSettings.antiAliasingLevel = 16u;
+	sf::RenderWindow window(sf::VideoMode({ 400u, 300u }), "Starfield 3D simple example 2", sf::Style::Default, sf::State::Windowed, contextSettings);
+	sw::Starfield3d starfield(sf::Vector2f(window.getSize()));
+	starfield.setFrontScale(5.f);
+	sf::Clock clock;
+	float previousTime{ 0.f };
+	while (window.isOpen())
+	{
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
+		const float time{ clock.getElapsedTime().asSeconds() };
+		const float frameTime{ time - previousTime };
+		previousTime = time;
+		starfield.move({ frameTime * 100.f * -std::cos(time), 0.f, frameTime * 300.f * std::sin(time) });
+		window.clear();
+		window.draw(starfield);
+		window.display();
+	}
 }
 ```
 The code above displays something similar to:  
