@@ -363,14 +363,14 @@ This Frame Transition example (https://github.com/Hapaxia/SelbaWard/blob/master/
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/classsf_1_1Drawable.html
-[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/classsf_1_1RenderWindow.html
-[sf::RenderTarget]: https://www.sfml-dev.org/documentation/3.0.0/classsf_1_1RenderTarget.html
-[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/classsf_1_1Transformable.html
-[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/classsf_1_1Vector2.html
-[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/classsf_1_1Color.html
-[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/classsf_1_1Texture.html
-[sf::IntRect]: https://www.sfml-dev.org/documentation/3.0.0/classsf_1_1Rect.html
-[sf::FloatRect]: https://www.sfml-dev.org/documentation/3.0.0/classsf_1_1Rect.html
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderTarget]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::IntRect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::FloatRect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 <sub>(Frame Transition v1.0)</sub>
