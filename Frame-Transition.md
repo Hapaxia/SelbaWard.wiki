@@ -264,6 +264,15 @@ The value of Frame B's zoom type can be **ZoomType_B_Crop** or **ZoomType_B_Scal
 ### Special
 The special value of **None** can be used in place of any or all values that end with "None".  
 
+### Directions
+The direction for TexCrop type transitions can be one of four values that represent Right, Left, Down and Up.  
+It's not immediately obvious what this means (unless you apply it to a transition and see it in action, of course!).
+
+It is the direction that the dividing edge - that joins both frames - moves.  
+So, when it is at its default, right, when the amount is at its start position (ratio = 0), only Frame A will be visible (full size) and Frame B will be infinitely thin, but... it will be on the left side of Frame A. As the amount progresses, Frame B will stretch out towards the right (the direction) and fill the space while Frame A will squash towards the right (the direction) until invisible.  
+This definition applies to all directions (the dividing edge moves in that direction).  
+In fact, this applies for all TexCrop transitions. Only the cropping affects the style of the transition.
+
 # Simple Example 1
 ```c++
 #include <SFML/Graphics.hpp>
