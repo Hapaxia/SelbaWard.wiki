@@ -16,7 +16,7 @@ creates a ring with the radius specified and the default hole ratio of 0.5 and t
 `sw::Ring ring(float radius, float hole);`  
 creates a ring with the radius and hole ratio that are specified, while the number of sides is the default of 36
 
-`sw::Ring ring(float radius, float hole, unsigned int numberOfSides);`  
+`sw::Ring ring(float radius, float hole, std::size_t numberOfSides);`  
 creates a ring with the radius, hole ratio, and number of sides specified
 
 ## Drawing
@@ -36,7 +36,7 @@ sets the radius of the ring. This defines the size of the base circle
 - `setHole(float hole)`  
 sets the hole ratio. This sets the ratio of the hole's radius to the base circle's radius. This value is designed to be used in the range of 0 to 1 but can accept any value, including greater than 1 and less than -1.
 
-- `setNumberOfSides(unsigned int numberOfSides)`  
+- `setNumberOfSides(std::size_t numberOfSides)`  
 sets the number of sides on the ring. This defines the number of edges used to approximate the circular shape and is used for both the outer and inner circles.
 
 - `setSectorOffset(float sectorOffset)`  
@@ -63,7 +63,7 @@ returns the base circle's radius (float)
 returns the hole's ratio to the base circle (float)
 
 - `getNumberOfSides()`  
-returns the number of sides on the ring (unsigned int)
+returns the number of sides on the ring (std::size_t)
 
 - `getColor()`  
 returns the colour of the ring ([sf::Color])
@@ -92,17 +92,12 @@ int main()
     sf::Texture texture;
     if (!texture.loadFromFile("resources/uv map.jpg"))
         return EXIT_FAILURE;
-    sf::RenderWindow window(sf::VideoMode(200, 200), "Ring simple example");
+    sf::RenderWindow window(sf::VideoMode({ 200u, 200u }), "Ring simple example");
     sw::Ring ring(100.f);
     ring.setTexture(texture);
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(ring);
         window.display();
@@ -129,13 +124,13 @@ Note: the texture for this example is available, along with more examples, in [t
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
-[sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
-[sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
-[sf::CircleShape]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1CircleShape.php
+[sf::Drawable]:https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Rect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::CircleShape]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 <sub>(Ring v1.1)</sub>
