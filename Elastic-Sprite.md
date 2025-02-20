@@ -128,20 +128,15 @@ returns an [sf::Vector2f] of the global (_after_ any SFML transformations) posit
 #include <SelbaWard/ElasticSprite.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(406, 256), "Elastic Sprite simple example - texture");
+    sf::RenderWindow window(sf::VideoMode({ 406u, 256u }), "Elastic Sprite simple example - texture");
     sf::Texture texture;
     if (!texture.loadFromFile("resources/uv map.jpg"))
         return EXIT_FAILURE;
     sw::ElasticSprite sprite(texture);
-    sprite.setVertexOffset(2, { 150.f, -30.f });
+    sprite.setVertexOffset(2u, { 150.f, -30.f });
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(sprite);
         window.display();
@@ -158,22 +153,17 @@ The code above displays:
 #include <SelbaWard/ElasticSprite.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(350, 200), "Elastic Sprite simple example - colour");
+    sf::RenderWindow window(sf::VideoMode({ 350u, 200u }), "Elastic Sprite simple example - colour");
     sw::ElasticSprite sprite;
     sprite.setTextureRect({ { 0.f, 0.f }, { 200.f, 200.f } });
-    sprite.setVertexOffset(2, { 150.f, -30.f });
-    sprite.setVertexColor(0, sf::Color::Red);
-    sprite.setVertexColor(1, sf::Color::Yellow);
-    sprite.setVertexColor(2, sf::Color::Green);
-    sprite.setVertexColor(3, sf::Color::Blue);
+    sprite.setVertexOffset(2u, { 150.f, -30.f });
+    sprite.setVertexColor(0u, sf::Color::Red);
+    sprite.setVertexColor(1u, sf::Color::Yellow);
+    sprite.setVertexColor(2u, sf::Color::Green);
+    sprite.setVertexColor(3u, sf::Color::Blue);
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(sprite);
         window.display();
@@ -190,25 +180,20 @@ The code above displays:
 #include <SelbaWard/ElasticSprite.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(406, 256), "Elastic Sprite simple example - texture and colour");
+    sf::RenderWindow window(sf::VideoMode({ 406u, 256u }), "Elastic Sprite simple example - texture and colour");
     sf::Texture texture;
     if (!texture.loadFromFile("resources/uv map.jpg"))
         return EXIT_FAILURE;
     sw::ElasticSprite sprite(texture);
     sprite.setTextureRect({ { 0.f, 0.f }, { 200.f, 200.f } });
-    sprite.setVertexOffset(2, { 150.f, -30.f });
-    sprite.setVertexColor(0, sf::Color::Red);
-    sprite.setVertexColor(1, sf::Color::Yellow);
-    sprite.setVertexColor(2, sf::Color::Green);
-    sprite.setVertexColor(3, sf::Color::Blue);
+    sprite.setVertexOffset(2u, { 150.f, -30.f });
+    sprite.setVertexColor(0u, sf::Color::Red);
+    sprite.setVertexColor(1u, sf::Color::Yellow);
+    sprite.setVertexColor(2u, sf::Color::Green);
+    sprite.setVertexColor(3u, sf::Color::Blue);
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(sprite);
         window.display();
@@ -225,21 +210,16 @@ The code above displays:
 #include <SelbaWard/ElasticSprite.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(406, 256), "Elastic Sprite simple example - perspective interpolation");
+    sf::RenderWindow window(sf::VideoMode({ 406u, 256u }), "Elastic Sprite simple example - perspective interpolation");
     sf::Texture texture;
     if (!texture.loadFromFile("resources/uv map.jpg"))
         return EXIT_FAILURE;
     sw::ElasticSprite sprite(texture);
-    sprite.setVertexOffset(2, { 150.f, -30.f });
+    sprite.setVertexOffset(2u, { 150.f, -30.f });
     sprite.activatePerspectiveInterpolation();
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(sprite);
         window.display();
@@ -273,14 +253,14 @@ Note: the texture used in these examples is available, along with more examples,
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Drawable.php
-[sf::Transformable]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Transformable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1RenderWindow.php
-[sf::RenderTarget]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1RenderTarget.php
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Texture.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Color.php
-[sf::FloatRect]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Rect.php
-[sf::Sprite]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Sprite.php
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderTarget]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::FloatRect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Sprite]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 <sub>(ElasticSprite v1.3)</sub>
