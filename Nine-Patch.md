@@ -72,26 +72,20 @@ returns an [sf::Color] of the current colour.
 #include <iostream>
 int main()
 {
-	sf::Texture texture;
+	sf::Texture texture{};
 	if (!texture.loadFromFile("resources/pixelcyan9patch.png"))
 	{
 		std::cerr << "Unable to load texture." << std::endl;
 		return EXIT_FAILURE;
 	}
-	sf::RenderWindow window(sf::VideoMode(800, 600), "Nine Patch simple example");
-	sw::NinePatch ninePatch;
+	sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Nine Patch simple example");
+	sw::NinePatch ninePatch{};
 	ninePatch.setTexture(texture);
 	while (window.isOpen())
 	{
-		sf::Event event;
-		while (window.pollEvent(event))
-		{
-			if (event.type == sf::Event::Closed)
-				window.close();
-		}
-		const sf::Vector2f mousePosition{ window.mapPixelToCoords(sf::Mouse::getPosition(window)) };
-		ninePatch.setSize(mousePosition);
-		window.clear(sf::Color(196, 128, 64));
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
+		ninePatch.setSize(window.mapPixelToCoords(sf::Mouse::getPosition(window)));
+		window.clear(sf::Color(196u, 128u, 64u));
 		window.draw(ninePatch);
 		window.display();
 	}
@@ -119,13 +113,13 @@ Note: the texture for this example is available, along with more examples, in [t
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Drawable.php
-[sf::Transformable]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Transformable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1RenderWindow.php
-[sf::RenderTarget]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1RenderTarget.php
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Texture.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Color.php
-[sf::Rect]: http://www.sfml-dev.org/documentation/2.4/classsf_1_1Rect.php
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderTarget]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Rect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 <sub>(NinePatch v1.4)</sub>
