@@ -33,40 +33,40 @@ The level definition should be stored in a supported container or raw memory of 
 - `setLevel()`  
 resets the internal pointer so that it is no longer connected to level data. Note that this also resets the level width to zero.
 
-- `setLevel(std::vector<T>& level, unsigned long int width)`  
+- `setLevel(std::vector<T>& level, std::size_t width)`  
 sets the internal pointer so that it is connected to the level data stored in the passed vector of **T**. The passed vector is actually const so the original is not modified. If **width** is omitted, the level width is not changed whereas if it is present, the level width is updated.
 
-- `setLevel(std::deque<T>& level, unsigned long int width)`  
+- `setLevel(std::deque<T>& level, std::size_t width)`  
 sets the internal pointer so that it is connected to the level data stored in the passed deque of **T**. The passed deque is actually const so the original is not modified. If **width** is omitted, the level width is not changed whereas if it is present, the level width is updated.
 
-- `setLevel(T* level, unsigned long int size, unsigned long int width)`  
+- `setLevel(T* level, std::size_t size, std::size_t width)`  
 sets the internal pointer so that it is connected to the level data stored in the raw data pointed to by **level**. The passed data is const so the original is not modified. The **size** is required as it specifies the size of the raw data. If **width** is omitted, the level width is not changed whereas if it is present, the level width is updated.
 
-- `setLevelWidth(unsigned long int width)`  
+- `setLevelWidth(std::size_t width)`  
 sets the width of the level. This is the amount of data per row of the level. For example, a level with 100 values and a width of 25 would have 4 rows.
 
 #### Map/Grid
 - `setSize(sf::Vector2f)`  
 takes an [sf::Vector2f] that represents the size of the final rendered tile map image.
 
-- `setGridSize(sf::Vector2u)`  
-takes an [sf::Vector2u] that represents the size of the grid used. This represents the number of entire cells that can fit inside the final tile map.
+- `setGridSize(sf::Vector2<std::size_t>)`  
+takes an [sf::Vector2] with components of type std::size_t that represents the size of the grid used. This represents the number of entire cells that can fit inside the final tile map.
 
-- `setOutOfBoundsTile(unsigned long int)`  
-takes an unsigned long int that represents the number of the tile in the texture to display when there is no level data available for that tile, such as past the edge bounds of the map.
+- `setOutOfBoundsTile(std::size_t)`  
+takes an std::size_t that represents the number of the tile in the texture to display when there is no level data available for that tile, such as past the edge bounds of the map.
 
 #### Texture
 - `setTexture(sf::Texture)`  
 takes an [sf::Texture] and stores a pointer to it. This means that the texture should exist (at its current memory position) as long as Tile Map requires it. This texture can be changed whenever you like and should be reset if the current texture is moved in memory. You can also use this method to nullify the texture by omitting the parameter.
 
-- `setTextureTileSize(sf::Vector2u)`  
-takes an [sf::Vector2u] that specifies the size of each tile (the section of texture to be shown in each cell).
+- `setTextureTileSize(sf::Vector2<std::size_t>)`  
+takes an [sf::Vector2] with components of type std::size_t that specifies the size of each tile (the section of texture to be shown in each cell).
 
-- `setNumberOfTextureTilesPerRow(unsigned int)`  
-takes an unsigned int that informs Tile Map how many texture tiles there are per row in the texture.
+- `setNumberOfTextureTilesPerRow(std::size_t)`  
+takes an std::size_t that informs Tile Map how many texture tiles there are per row in the texture.
 
-- `setTextureOffset(sf::Vector2u)`  
-takes an [sf::Vector2u] that specifies an offset in the texture, which is the top-left of the tile set.
+- `setTextureOffset(sf::Vector2<std::size_t>)`  
+takes an [sf::Vector2] with components of type std::size_t that specifies an offset in the texture, which is the top-left of the tile set.
 
 #### Visual Representation
 - `setSmooth(bool)`  
@@ -99,19 +99,19 @@ re-renders the tilemap using its current state.
 returns an [sf::Vector2f] of the current size of the final rendered tile map image.
 
 - `getGridSize()`  
-returns an [sf::Vector2u] of the current grid size (number of entire tiles that fit into the rendered image)
+returns an [sf::Vector2] with components of type std::size_t of the current grid size (number of entire tiles that fit into the rendered image)
 
 - `getTotalGridSize()`  
-returns an unsigned int of the current total grid size (number of entire tiles that fit into the rendered image). This is equivalent to getGridSize().x * getGridSize().y
+returns an std::size_t of the current total grid size (number of entire tiles that fit into the rendered image). This is equivalent to getGridSize().x * getGridSize().y
 
 - `getTextureTileSize()`  
-returns an [sf::Vector2u] representing the size of each tile image within the texture
+returns an [sf::Vector2] with components of type std::size_t representing the size of each tile image within the texture
 
 - `getTextureOffset()`  
-returns an [sf::Vector2u] representing the offset - the position in the texture of the top-left - of the tile set
+returns an [sf::Vector2] with components of type std::size_t representing the offset - the position in the texture of the top-left - of the tile set
 
 - `getLevelWidth()`  
-returns an unsigned long int representing the width of the level in number of data items per row.
+returns an std::size_t representing the width of the level in number of data items per row.
 
 - `getCamera()`  
 returns the [sf::Vector2f] representing the current camera position (map offset). See [`setCamera()`](#update) above for more information
@@ -132,7 +132,7 @@ returns the [sf::Color] that is used to draw the tiles. This multiplies the colo
 returns an [sf::Vector2i] representing the level position at the specified co-ordinate. This takes into account all transformations
 
 - `getTileAtCoord(sf::Vector2f)`  
-returns an unsigned long int representing the tile value at the specified co-ordinate. This takes into account all transformations
+returns an std::size_t representing the tile value at the specified co-ordinate. This takes into account all transformations
 
 - `getCoordAtLevelGridPosition(sf::Vector2f levelGridPosition)`  
 returns an [sf::Vector2f] representing the final (transformed) co-ordinate of the specified part of the specified level tile. e.g. (10.5, 3.0) = top-centre of level grid tile at position (10, 3)
@@ -146,38 +146,33 @@ returns an [sf::Vector2f] representing the display size of a tile (before transf
 #include <SelbaWard/TileMap.hpp>
 int main()
 {
-	sf::RenderWindow window(sf::VideoMode(288, 288), "Tile Map 2 simple example");
-	sf::Texture tileMapTexture;
+	sf::RenderWindow window(sf::VideoMode({ 288u, 288u }), "Tile Map 2 simple example");
+	sf::Texture tileMapTexture{};
 	if (!tileMapTexture.loadFromFile("resources/Simple Tileset.png"))
 		return EXIT_FAILURE;
-	std::vector<unsigned char> levelData(10000); // tile number can be any integer type
+	std::vector<unsigned char> levelData(10000u); // tile number can be any integer type
 	for (auto& tile : levelData)
-		tile = rand() % 4; // pick one of the four available tiles at "random"
-	sw::TileMap<unsigned char> tileMap; // data type must match type used in level definition data
+		tile = rand() % 4u; // pick one of the four available tiles at "random"
+	sw::TileMap<unsigned char> tileMap{}; // data type must match type used in level definition data
 	tileMap.setLevel(levelData); // connect level data
-	tileMap.setLevelWidth(125); // width of 125 means that the level data gets processed as if it is 125 x 80
-	tileMap.setSize({ 288, 288 }); // size of tile map's rendered image
-	tileMap.setGridSize({ 9, 9 }); // size of tile map grid (number of tiles)
+	tileMap.setLevelWidth(125u); // width of 125 means that the level data gets processed as if it is 125 x 80
+	tileMap.setSize({ 288.f, 288.f }); // size of tile map's rendered image
+	tileMap.setGridSize({ 9u, 9u }); // size of tile map grid (number of tiles)
 	tileMap.setTexture(tileMapTexture);
-	tileMap.setNumberOfTextureTilesPerRow(2);
-	tileMap.setTextureTileSize({ 32, 32 }); // actual size of tiles within the texture
+	tileMap.setNumberOfTextureTilesPerRow(2u);
+	tileMap.setTextureTileSize({ 32u, 32u }); // actual size of tiles within the texture
 	tileMap.update();
 	const float movementAmount{ 0.1f }; // frame-time dependent. use time-based movement for consistent results
 	while (window.isOpen())
 	{
-		sf::Event event;
-		while (window.pollEvent(event))
-		{
-			if (event.type == sf::Event::Closed)
-				window.close();
-		}
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up))
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up))
 			tileMap.setCamera(tileMap.getCamera() + sf::Vector2f(0.f, -movementAmount));
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down))
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down))
 			tileMap.setCamera(tileMap.getCamera() + sf::Vector2f(0.f, movementAmount));
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left))
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
 			tileMap.setCamera(tileMap.getCamera() + sf::Vector2f(-movementAmount, 0.f));
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
 			tileMap.setCamera(tileMap.getCamera() + sf::Vector2f(movementAmount, 0.f));
 		tileMap.update(); // update is only necessary if something changes. we're just updating every frame here to shorten the example
 		window.clear();
@@ -205,14 +200,14 @@ Note: the texture for this example is available, along with more examples, in [t
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
-[sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
-[sf::RenderTexture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderTexture.php
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Vector2i]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Vector2u]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderTexture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2i]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2u]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 <sub>(Tile Map v2.0)</sub>
