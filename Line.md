@@ -1,7 +1,7 @@
 # Introduction
 Simple and small class to draw lines of any thickness from one point to another.
 
-Thin lines are infinitly thin and always represented as a single pixel wide.  
+Thin lines are infinitely thin and always represented as a single pixel wide.  
 Thick lines are finitely thick and can also be textured.
 
 # Usage
@@ -37,16 +37,14 @@ changes the width of the line. If the value passed to this method is zero, the l
 - `setPoints(sf::Vector2f startPosition, sf::Vector2f endPosition);`  
 sets both positions of the line to the specified [sf::Vector2f]s.
 
-- `setPoint(unsigned int pointIndex, sf::Vector2f position);`  
+- `setPoint(std::size_t pointIndex, sf::Vector2f position);`  
 sets the position of the single point specified by the pointIndex to the specified [sf::Vector2f]. A pointIndex of 0 represents the start point and 1 represent the end point. To be more clear in your code (or to match a preference of style), there is a variety of options for specifying this ID. See the information below.
 
 The start point ID can be specified as:  
-`line.getStartIndex()`, `line.PointIndex.Start`, `line.Start` (using line as the object name), or  
-`sw::Line::PointIndex::Start`, `sw::Line::Start`, or `0`.
+`line.getStartIndex()` or `0`.
 
 Similarly, the end point ID can be specified as:  
-`line.getEndIndex()`, `line.PointIndex.End`, `line.End` (using line as the object name), or  
-`sw::Line::PointIndex::End`, `sw::Line::End`, or `1`.
+`line.getEndIndex()` or `1`.
 
 The examples will use the first option.
 
@@ -68,8 +66,8 @@ The [SFML] transformations are based on the origin and may cause unexpected effe
 **Note: the bounds take into account the width of the line.**
 
 ## Information
-- `getPoint(unsigned int pointIndex)`  
-returns an [sf::Vector2f] representing the position of the point specified by pointIndex, which is an unsigned int and can take all of the same values as the pointIndex in setPoint() above.
+- `getPoint(std::size_t pointIndex)`  
+returns an [sf::Vector2f] representing the position of the point specified by pointIndex, which is an std::size_t and can take the same values as the pointIndex in setPoint() above.
 
 - `getColor()`  
 returns an [sf::Color] representing the line's current colour.
@@ -86,17 +84,12 @@ returns the texture rectangle.
 #include <SelbaWard/Line.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Line simple example");
+    sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Line simple example");
     sw::Line line({ 5.f, 5.f }, { 600.f, 450.f });
     sw::Line thickLine({ 300.f, 500.f }, { 400.f, 20.f }, 50, sf::Color::Red);
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(thickLine);
         window.draw(line);
@@ -117,13 +110,13 @@ The code above displays:
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
-[sf::RectangleShape]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RectangleShape.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::FloatRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
-[sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RectangleShape]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::FloatRect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
-<sub>(Line v1.2)</sub>
+<sub>(Line v1.3)</sub>
