@@ -130,29 +130,24 @@ Selba Ward also includes [[Bitmap Text|Bitmap-Text]] that is a drawable text cla
 #include <iostream>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(250, 40), "Bitmap Font/Bitmap Text simple example");
+    sf::RenderWindow window(sf::VideoMode({ 250u, 40u }), "Bitmap Font/Bitmap Text simple example");
     sw::BitmapFont font;
     sw::BitmapText text;
     sf::Texture fontTexture;
     if (!fontTexture.loadFromFile("resources/Selba Ward Bitmap Font 0001.png")) // available from https://github.com/Hapaxia/SelbaWard/tree/master/examples/resources
     {
-        std::cout << "Could not load font texture." << std::endl;
+        std::cerr << "Could not load font texture." << std::endl;
         return EXIT_FAILURE;
     }
     font.setExternalTexture(fontTexture);
-    font.setNumberOfTilesPerRow(16);
-    font.setDefaultTextureRect({ 0, 0, 8, 8 });
+    font.setNumberOfTilesPerRow(16u);
+    font.setDefaultTextureRect({ { 0, 0 }, { 8, 8 } });
     text.setBitmapFont(font);
     text.setString("This is a bitmap font.");
-    text.setPosition({ 10, 20 });
+    text.setPosition({ 10.f, 20.f });
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(text);
         window.display();
@@ -180,8 +175,8 @@ Note: the texture for this example is available, along with more examples, in [t
 
 [SFML]: http://www.sfml-dev.org
 
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
-[sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
+[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Rect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 [Selba Ward Setup]: https://github.com/Hapaxia/SelbaWard/wiki/Setup
 
 <sub>(Bitmap Font v1.1)</sub>
