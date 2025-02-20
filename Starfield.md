@@ -51,18 +51,13 @@ takes an [sf::Vector2f] and moves the stars in the direction of this vector. The
 #include <SelbaWard/Starfield.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(480, 270), "Starfield simple example");
+    sf::RenderWindow window(sf::VideoMode({ 480u, 270u }), "Starfield simple example");
     sw::Starfield starfield(sf::Vector2f(window.getSize()), 300u); // size of the window and 300 stars
     sf::Clock clock;
     const float speed{ 300.f }; // speed of movement
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         const float frameTime{ clock.restart().asSeconds() };
         starfield.move({ -speed * frameTime, 0.f }); // move stars left
         window.clear();
@@ -90,10 +85,10 @@ The example animates (scrolls with parallax) the starfield, which cannot be seen
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
-[sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 <sub>(Starfield v1.1)</sub>
