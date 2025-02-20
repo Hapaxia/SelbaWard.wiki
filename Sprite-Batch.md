@@ -167,7 +167,7 @@ int main()
 	sf::Texture texture;
 	if (!texture.loadFromFile("resources/Card Face - SFML.png"))
 		return EXIT_FAILURE;
-	sf::RenderWindow window(sf::VideoMode(150u, 200u), "Sprite Batch simple example");
+	sf::RenderWindow window(sf::VideoMode({ 150u, 200u }), "Sprite Batch simple example");
 	sw::SpriteBatch spriteBatch;
 	spriteBatch.setTexture(texture);
 	spriteBatch.setNumberOfSprites(165u); // 165 sprites
@@ -175,11 +175,11 @@ int main()
 	for (std::size_t i{ 0u }; i < spriteBatch.getNumberOfSprites(); ++i)
 	{
 		spriteBatch.setTextureRect(i, { { (static_cast<int>(i) % 11) * spriteSize.x, (static_cast<int>(i) / 11) * spriteSize.y }, spriteSize });
-		spriteBatch.setPosition(i, sf::Vector2f(spriteBatch.getTextureRect(i).getPosition()) * 1.1f);
+		spriteBatch.setPosition(i, sf::Vector2f(spriteBatch.getTextureRect(i).position) * 1.1f);
 	}
 	while (window.isOpen())
 	{
-		sf::Event event; while (window.pollEvent(event)) if (event.type == sf::Event::Closed) window.close();
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
 		window.clear();
 		window.draw(spriteBatch); // a single draw call
 		window.display();
@@ -200,20 +200,20 @@ int main()
 	sf::Texture texture;
 	if (!texture.loadFromFile("resources/Card Face - SFML.png"))
 		return EXIT_FAILURE;
-	sf::RenderWindow window(sf::VideoMode(150u, 200u), "Sprite Batch simple example");
-	std::vector<sf::Sprite> sprites(165u); // 165 sprites
+	sf::RenderWindow window(sf::VideoMode({ 150u, 200u }), "Sprite Batch simple example 2");
+	std::vector<sf::Sprite> sprites(165u, sf::Sprite(texture)); // 165 sprites
 	const sf::Vector2i spriteSize{ 10, 10 };
 	for (std::size_t i{ 0u }; i < sprites.size(); ++i)
 	{
 		sprites[i].setTextureRect({ { (static_cast<int>(i) % 11) * spriteSize.x, (static_cast<int>(i) / 11) * spriteSize.y }, spriteSize });
-		sprites[i].setPosition(sf::Vector2f(sprites[i].getTextureRect().getPosition()) * 1.1f);
+		sprites[i].setPosition(sf::Vector2f(sprites[i].getTextureRect().position) * 1.1f);
 	}
 	sw::SpriteBatch spriteBatch;
 	spriteBatch.setTexture(texture);
 	spriteBatch.batchSprites(sprites); // batches all 165 sprites
 	while (window.isOpen())
 	{
-		sf::Event event; while (window.pollEvent(event)) if (event.type == sf::Event::Closed) window.close();
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
 		window.clear();
 		window.draw(spriteBatch); // a single draw call
 		window.display();
@@ -249,16 +249,16 @@ The code above displays something similar to:
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Drawable.php
-[sf::Transformable]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Transformable.php
-[sf::RenderWindow]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1RenderWindow.php
-[sf::RenderTarget]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1RenderTarget.php
-[sf::Sprite]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Sprite.php
-[sf::Vector2i]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Vector2.php
-[sf::Vector2u]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Vector2.php
-[sf::Vector2f]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Vector2.php
-[sf::Color]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Color.php
-[sf::IntRect]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Rect.php
-[sf::FloatRect]: https://www.sfml-dev.org/documentation/2.6.1/classsf_1_1Rect.php
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderTarget]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Sprite]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2i]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2u]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::IntRect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::FloatRect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
-<sub>(Sprite Batch v1.0)</sub>
+<sub>(Sprite Batch v1.1)</sub>
