@@ -208,6 +208,7 @@ Note: the texture for this example is available, along with more examples, in [t
 [sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 [sf::Vector2i]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 [sf::Vector2u]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 [sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 <sub>(Tile Map v2.0)</sub>
