@@ -38,13 +38,13 @@ sw::GallerySprite::Exhibit (hereafter shortened to just Exhibit) has two members
 - `addExhibit(Exhibit exhibit)`  
 adds an exhibit to the gallery. Also returns the exhibit number. Note that specifying only an [sf::FloatRect] here would implicitly create an exhibit with that rectangle and a zero anchor.
 
-- `setExhibit(unsigned int exhibitNumber, Exhibit exhibit)`  
+- `setExhibit(std::size_t exhibitNumber, Exhibit exhibit)`  
 changes the exhibit specified by exhibitNumber to the supplied exhibit.
 
-- `setRect(unsigned int exhibitNumber, sf::FloatRect rect)`  
+- `setRect(std::size_t exhibitNumber, sf::FloatRect rect)`  
 changes just the texture rectangle of the exhibit specified by exhibitNumber to the supplied rectangle ([sf::FloatRect]).
 
-- `setAnchor(unsigned int exhibitNumber, sf::Vector2f anchor)`  
+- `setAnchor(std::size_t exhibitNumber, sf::Vector2f anchor)`  
 changes just the anchor of the exhibit specified by exhibitNumber to the supplied anchor ([sf::Vector2f]).
 
 ### Visual Representation
@@ -53,11 +53,11 @@ Gallery Sprite updates automatically whenever something is modified.
 - `setColor()`  
 sets the colour of the Gallery Sprite. This colour, as with a standard [sf::Sprite], is 'multiplied' with the texture. Note that if no texture exists, this becomes the colour of the resulting rectangle.
 
-- `setScaleFromTargetSize(sf::Vector2f targetSize, unsigned int exhibitNumber)`  
+- `setScaleFromTargetSize(sf::Vector2f targetSize, std::size_t exhibitNumber)`  
 sets the scale of the Gallery Sprite so that the exhibit specified by exhibitNumber would be displayed at the targetSize. If exhibitNumber is omitted, the current exhibit is used).
 
 ### Main
-- `set(unsigned int exhibitNumber)`  
+- `set(std::size_t exhibitNumber)`  
 sets the current exhibit to the exhibit specified by exhibitNumber
 
 ### Offset Operators
@@ -83,20 +83,20 @@ decreases the exhibit number by the number subtracted from it.
 returns an const reference to the [sf::Texture] used by the Gallery Sprite.
 
 ### Exhibits
-- `getExhibit(unsigned int exhibitNumber)`  
+- `getExhibit(std::size_t exhibitNumber)`  
 returns the Exhibit (sw::GallerySprite::Exhibit) specified by exhibitNumber. If exhibitNumber is omitted, exhibit zero is returned. Note that this is a copy of the stored exhibit.
 
-- `getRect(unsigned int exhibitNumber)`  
+- `getRect(std::size_t exhibitNumber)`  
 returns the texture rectangle ([sf::FloatRect]) of the exhibit specified by exhibitNumber. If exhibitNumber is omitted, exhibit zero is used. Note that this is a copy of the stored rectangle.
 
-- `getAnchor(unsigned int exhibitNumber)`  
+- `getAnchor(std::size_t exhibitNumber)`  
 returns the anchor ([sf::Vector2f]) of the exhibit specified by exhibitNumber. If exhibitNumber is omitted, exhibit zero is used. Note that this is a copy of the stored anchor.
 
 ### Visual Representation
 - `getColor()`  
 returns an [sf::Color] representing the colour of the Gallery Sprite.
 
-- `getSize(unsigned int exhibitNumber)`  
+- `getSize(std::size_t exhibitNumber)`  
 returns an [sf::Vector2f] representing the size of the exhibit specified by exhibitNumber (exhibit number zero being the entire texture). If exhibitNumber is omitted, the current exhibit is used.
 
 ### Main
@@ -104,7 +104,7 @@ returns an [sf::Vector2f] representing the size of the exhibit specified by exhi
 returns an unsigned int representing the number of the current exhibit
 
 - `getNumberOfExhibits()`  
-returns an unsigned int representing the number of exhibits available. Note that exhibit number zero is not included.
+returns an std::size_t representing the number of exhibits available. Note that exhibit number zero is not included.
 
 ### Boundaries
 - `getLocalBounds()`  
@@ -122,24 +122,19 @@ returns a bool representing if the point ([sf::Vector2f]) is inside the sprite o
 #include <SelbaWard/GallerySprite.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(150, 100), "Gallery Sprite simple example");
+    sf::RenderWindow window(sf::VideoMode({ 150u, 100u }), "Gallery Sprite simple example");
     sf::Texture texture;
     if (!texture.loadFromFile("resources/Simple Tileset.png"))
         return EXIT_FAILURE;
     sw::GallerySprite sprite(texture); // create Gallery Sprite that uses 'texture'
-    sprite.addExhibit({ { 0.f, 0.f, 32.f, 32.f } }); // add exhibit (number 1) representing top-left tile
-    sprite.addExhibit({ { 32.f, 0.f, 32.f, 32.f } }); // add exhibit (number 2) representing top-right tile
-    sprite.addExhibit({ { 0.f, 32.f, 32.f, 32.f } }); // add exhibit (number 3) representing bottom-left tile
-    sprite.addExhibit({ { 32.f, 32.f, 32.f, 32.f } }); // add exhibit (number 4) representing bottom-right tile
+    sprite.addExhibit({ { { 0.f, 0.f }, { 32.f, 32.f } } }); // add exhibit (number 1) representing top-left tile
+    sprite.addExhibit({ { { 32.f, 0.f }, { 32.f, 32.f } } }); // add exhibit (number 2) representing top-right tile
+    sprite.addExhibit({ { { 0.f, 32.f }, { 32.f, 32.f } } }); // add exhibit (number 3) representing bottom-left tile
+    sprite.addExhibit({ { { 32.f, 32.f }, { 32.f, 32.f } } }); // add exhibit (number 4) representing bottom-right tile
     sf::Clock clock;
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         sprite.set(clock.getElapsedTime().asMilliseconds() / 250 % 5); // sets exhibit based on clock, which cycles through exhibits
         window.clear();
         window.draw(sprite);
@@ -175,13 +170,13 @@ Note: the texture for this example is available, along with more examples, in [t
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
-[sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
-[sf::FloatRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
-[sf::Sprite]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Sprite.php
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::FloatRect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Sprite]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 <sub>(GallerySprite v1.1)</sub>
