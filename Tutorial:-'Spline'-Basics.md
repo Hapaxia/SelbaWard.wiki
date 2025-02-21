@@ -27,13 +27,6 @@ Spline is a C++ class for displaying a spline to a render window. A Spline is a 
 
 This allows the ability to draw polylines of any thickness with any amount of curvature.
 
-
-
-
-
-
-_Note that this tutorial makes use of C++11 features and Spline itself uses C++11 features so a C++11 compatible compiler is required._
-
 ### Starting Point
 We're going to need a basic program to use as a starting point. The following program includes SFML and then uses it to create a window with a loop that continues until the window is closed, also processing the window's events:
 ```c++
@@ -41,26 +34,15 @@ We're going to need a basic program to use as a starting point. The following pr
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Spline Basics Tutorial");
+    sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Gallery Sprite Basics Tutorial");
 	
 	while (window.isOpen())
 	{
-	    sf::Event event;
-		while (window.pollEvent(event))
-		{
-			switch (event.type)
-			{
-			case sf::Event::Closed:
-				window.close();
-				break;
-			}
-		}
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
 		
 		window.clear();
 		window.display();
 	}
-	
-	return EXIT_SUCCESS;
 }
 ```
 This is a simple, working SFML render window used for graphical displays and is the minimal required. If you use SFML, you should already be aware of this "skeleton" program.
@@ -72,7 +54,7 @@ To include Spline, we simply add:
 `#include <SelbaWard/Spline.hpp>`
 
 To create an instance of a Spline object, we simply use:  
-`sw::Spline spline;`  
+`sw::Spline spline{};`  
 and "spline" becomes the name of our new Spline object.
 
 ### Drawing
@@ -88,8 +70,8 @@ Any number of vertices can be added to a Spline. The positions of the vertices d
 
 Let's add two vertices:  
 ```c++
-spline.addVertex(sf::Vector2f(100.f, 500.f));
-spline.addVertex(sf::Vector2f(700.f, 500.f));
+spline.addVertex(sf::Vector2f{ 100.f, 500.f });
+spline.addVertex(sf::Vector2f{ 700.f, 500.f });
 ```
 
 > Vertices are added by passing the position of that vertex to the addVertex method; as you can see, that position is an [sf::Vector2f] - a two dimensional vector provided by SFML.
@@ -314,8 +296,8 @@ That concludes the tutorial on the basics.
 
 int main()
 {
-	sf::RenderWindow window(sf::VideoMode(800, 600), "Spline Basics Tutorial");
-	sw::Spline spline;
+	sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Spline Basics Tutorial");
+	sw::Spline spline{};
 
 	spline.addVertex({ 100.f, 500.f });
 	spline.addVertex({ 700.f, 500.f });
@@ -348,16 +330,7 @@ int main()
 
 	while (window.isOpen())
 	{
-		sf::Event event;
-		while (window.pollEvent(event))
-		{
-			switch (event.type)
-			{
-			case sf::Event::Closed:
-				window.close();
-				break;
-			}
-		}
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
 
 		window.clear();
 		window.draw(spline);
@@ -365,7 +338,6 @@ int main()
 		window.draw(spline3);
 		window.display();
 	}
-	return EXIT_SUCCESS;
 }
 
 ```
