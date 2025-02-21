@@ -24,8 +24,6 @@ Gallery Sprite is a C++ class for displaying a sprite to a render window.
 
 It works similarly to a standard SFML sprite but has some extra functionality that allows switching amongst different images by storing texture rectangles and linked anchor points internally.
 
-_Note that this tutorial makes use of C++11 features and Gallery Sprite itself uses C++11 features so a C++11 compatible compiler is required._
-
 ### Starting Point
 We're going to need a basic program to use as a starting point. The following program includes SFML and then uses it to create a window with a loop that continues until the window is closed, also processing the window's events:
 ```c++
@@ -33,29 +31,18 @@ We're going to need a basic program to use as a starting point. The following pr
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Gallery Sprite Basics Tutorial");
+    sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Gallery Sprite Basics Tutorial");
 	
 	while (window.isOpen())
 	{
-	    sf::Event event;
-		while (window.pollEvent(event))
-		{
-			switch (event.type)
-			{
-			case sf::Event::Closed:
-				window.close();
-				break;
-			}
-		}
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
 		
-		window.clear();
+		window.clear(sf::Color(128u, 128u, 128u));
 		window.display();
 	}
-	
-	return EXIT_SUCCESS;
 }
 ```
-This is a simple, working SFML render window used for graphical displays and is the minimal required. If you use SFML, you should already be aware of this "skeleton" program.
+This is a simple, working SFML render window used for graphical displays and is the minimal required. If you use SFML, you should already be aware of this "skeleton" program. We are clearing with a mid-grey colour to help with visualisation later on.
 
 ### First Steps
 The first things we need to do are include Gallery Sprite and create a Gallery Sprite object.
@@ -64,7 +51,7 @@ To include Gallery Sprite, we simply add:
 `#include <SelbaWard/GallerySprite.hpp>`
 
 To create an instance of a Gallery Sprite object, we simply use:  
-`sw::GallerySprite sprite;`  
+`sw::GallerySprite sprite{};`  
 and "sprite" becomes the name of our new Gallery Sprite object.
 
 ### Texture
@@ -76,7 +63,7 @@ Note that the image shown here was scaled up so it can be seen clearly.
 
 We create and load the texture as normal:
 ```c++
-sf::Texture texture;
+sf::Texture texture{};
 if (!texture.loadFromFile("PATH/Person Walk Animation SpriteSheet.png"))
     return EXIT_FAILURE;
 ```
@@ -113,16 +100,16 @@ An _Exhibit_ is two things:
 #### Adding Exhibits
 The walk animation image we are using for this example has eight frames so we need to add eight exhibits:
 ```c++
-sprite.addExhibit({ {  1.f, 1.f, 12.f, 21.f }, { 0.f, 0.f } });
-sprite.addExhibit({ { 14.f, 1.f,  9.f, 20.f }, { 0.f, 0.f } });
-sprite.addExhibit({ { 24.f, 1.f,  6.f, 21.f }, { 0.f, 0.f } });
-sprite.addExhibit({ { 31.f, 1.f,  9.f, 22.f }, { 0.f, 0.f } });
-sprite.addExhibit({ { 41.f, 1.f, 12.f, 21.f }, { 0.f, 0.f } });
-sprite.addExhibit({ { 54.f, 1.f,  9.f, 20.f }, { 0.f, 0.f } });
-sprite.addExhibit({ { 64.f, 1.f,  6.f, 21.f }, { 0.f, 0.f } });
-sprite.addExhibit({ { 71.f, 1.f,  9.f, 22.f }, { 0.f, 0.f } });
+sprite.addExhibit({ { {  1.f, 1.f }, { 12.f, 21.f } }, { 0.f, 0.f } });
+sprite.addExhibit({ { { 14.f, 1.f }, {  9.f, 20.f } }, { 0.f, 0.f } });
+sprite.addExhibit({ { { 24.f, 1.f }, {  6.f, 21.f } }, { 0.f, 0.f } });
+sprite.addExhibit({ { { 31.f, 1.f }, {  9.f, 22.f } }, { 0.f, 0.f } });
+sprite.addExhibit({ { { 41.f, 1.f }, { 12.f, 21.f } }, { 0.f, 0.f } });
+sprite.addExhibit({ { { 54.f, 1.f }, {  9.f, 20.f } }, { 0.f, 0.f } });
+sprite.addExhibit({ { { 64.f, 1.f }, {  6.f, 21.f } }, { 0.f, 0.f } });
+sprite.addExhibit({ { { 71.f, 1.f }, {  9.f, 22.f } }, { 0.f, 0.f } });
 ```
-> The outer set of braces/curly brackets contain the Exhibit, the first inner set (before the comma) contains the [sf::FloatRect][sf::Rect] values (x, y, width, height) for the rectangle and the second inner set (after the comma) contains the [sf::Vector2f][sf::Vector2] values (x, y) for the anchor.
+> The outer set of braces/curly brackets contain the Exhibit, the first inner set (before the comma) contains the [sf::FloatRect][sf::Rect] which in turn contains the 2 [sf::Vector2f][sf::Vector2]s (position and size) for the rectangle and the second inner set (after the comma) contains the [sf::Vector2f][sf::Vector2] values (x, y) for the anchor.
 We have set the anchor to (0, 0) explicitly here to show how they are added.
 We will be changing them later.
 If you don't need the anchor to be anything other than (0, 0), you can omit it here and just provide the rectangle.
@@ -131,9 +118,9 @@ Note that the final program will omit these anchors as they will be set separate
 #### Setting the Exhibit
 To choose which exhibit that the Gallery Sprite should show, you use the Gallery Sprite's _set_ method.
 To set the sprite to use the first exhibit, we use:  
-`sprite.set(1);`
+`sprite.set(1u);`
 
-> You can also set the exhibit index by assigned the index directly to the sprite e.g. `sprite = 1;` (from v1.2 only)
+> You can also set the exhibit index by assigned the index directly to the sprite e.g. `sprite = 1u;`
 
 If you run the program now, you will see the first frame of the animation displayed tight in the top-left corner of the window.
 
@@ -144,25 +131,25 @@ In this example, however, we will be setting the index directly.
 
 ### Animating
 To animate through the exhibits, we can simply set which exhibit to show based on a clock; we can use an [sf::Clock] for this:  
-`sf::Clock clock;`
+`sf::Clock clock{};`
 
 > The clock, as with all the code so far apart from the draw call, should be created _outside_ and _before_ the window loop (`while (window.isOpen())`)
 
 Now, inside the main window loop (but, of course, outside of the event loop), we update the sprite based on the clock. We do this before the window is updated (clear, draw, display).
 
 First we set up a value representing how long - in milliseconds - each frame should last:  
-`constexpr unsigned int numberOfMillisecondsPerFrame{ 500u };`
+`constexpr std::size_t numberOfMillisecondsPerFrame{ 500u };`
 
 > This value of 500 means that each frame will be shown for half of a second before the next one is shown. This is slow for an animation but it useful for seeing each frame clearly.
 
 Then, we calculate which exhibit to use and set it for sprite:  
-`sprite.set((clock.getElapsedTime().asMilliseconds() / numberOfMillisecondsPerFrame) % sprite.getNumberOfExhibits + 1);`
+`sprite.set(((clock.getElapsedTime().asMilliseconds() / numberOfMillisecondsPerFrame) % sprite.getNumberOfExhibits()) + 1u);`
 
 > Using the % operator here allows us to cycle through the number of exhibits.
 Note also the **+1** that modifies the index to begin at one instead of zero.
 If an exhibit index of zero is used, the entire texture is shown.
 
-> Note also that since we're setting the exhibit here for every cycle of the loop, we no longer need the exhibit setting earlier on so the `sprite.set(1);` from earlier can be removed.
+> Note also that since we're setting the exhibit here for every cycle of the loop, we no longer need the exhibit setting earlier on so the `sprite.set(1u);` from earlier can be removed.
 
 Run the program now and you can see the animation.
 
@@ -175,8 +162,8 @@ That is, we are going to add a large rectangle onto which the person can walk.
 
 We are going to use an [sf::RectangleShape] to represent the floor and it will cover the bottom half of the window:  
 ```c++
-sf::RectangleShape floor;
-floor.setFillColor(sf::Color(64, 64, 64));
+sf::RectangleShape floor{};
+floor.setFillColor(sf::Color(64u, 64u, 64u));
 floor.setSize(sf::Vector2f(window.getSize()));
 floor.setScale({ 1.f, 0.5f });
 floor.setPosition({ 0.f, window.getSize().y / 2.f });
@@ -211,14 +198,14 @@ This means that, currently, the origin is always at the top-left of the sprite, 
 Okay, good.  
 After noticing that the entire animation fits _under_ the floor's top, we can set the anchors to the correct position - the point in each exhibit that should be on the floor directly below the centre of the body:  
 ```c++
-sprite.setAnchor(1, { 6.f, 21.f });
-sprite.setAnchor(2, { 5.f, 20.f });
-sprite.setAnchor(3, { 3.f, 21.f });
-sprite.setAnchor(4, { 5.f, 22.f });
-sprite.setAnchor(5, { 6.f, 21.f });
-sprite.setAnchor(6, { 5.f, 20.f });
-sprite.setAnchor(7, { 3.f, 21.f });
-sprite.setAnchor(8, { 5.f, 22.f });
+sprite.setAnchor(1u, { 6.f, 21.f });
+sprite.setAnchor(2u, { 5.f, 20.f });
+sprite.setAnchor(3u, { 3.f, 21.f });
+sprite.setAnchor(4u, { 5.f, 22.f });
+sprite.setAnchor(5u, { 6.f, 21.f });
+sprite.setAnchor(6u, { 5.f, 20.f });
+sprite.setAnchor(7u, { 3.f, 21.f });
+sprite.setAnchor(8u, { 5.f, 22.f });
 ```
 
 > This code _must_ go _after_ adding the exhibits.
@@ -246,14 +233,14 @@ That concludes the tutorial on the basics.
 
 int main()
 {
-    sf::Texture texture;
+    sf::Texture texture{};
     if (!texture.loadFromFile("PATH/Person Walk Animation SpriteSheet.png"))
         return EXIT_FAILURE;
 
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Gallery Sprite Basics Tutorial");
+    sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Gallery Sprite Basics Tutorial");
 
-    sf::RectangleShape floor;
-    floor.setFillColor(sf::Color(64, 64, 64));
+    sf::RectangleShape floor{};
+    floor.setFillColor(sf::Color(64u, 64u, 64u));
     floor.setSize(sf::Vector2f(window.getSize()));
     floor.setScale({ 1.f, 0.5f });
     floor.setPosition({ 0.f, window.getSize().y / 2.f });
@@ -262,49 +249,38 @@ int main()
     sprite.setScale({ 10.f, 10.f });
     sprite.setPosition(sf::Vector2f(window.getSize() / 2u));
 
-    sprite.addExhibit({ {  1.f, 1.f, 12.f, 21.f } });
-    sprite.addExhibit({ { 14.f, 1.f,  9.f, 20.f } });
-    sprite.addExhibit({ { 24.f, 1.f,  6.f, 21.f } });
-    sprite.addExhibit({ { 31.f, 1.f,  9.f, 22.f } });
-    sprite.addExhibit({ { 41.f, 1.f, 12.f, 21.f } });
-    sprite.addExhibit({ { 54.f, 1.f,  9.f, 20.f } });
-    sprite.addExhibit({ { 64.f, 1.f,  6.f, 21.f } });
-    sprite.addExhibit({ { 71.f, 1.f,  9.f, 22.f } });
+    sprite.addExhibit({ { {  1.f, 1.f }, { 12.f, 21.f } } });
+    sprite.addExhibit({ { { 14.f, 1.f }, {  9.f, 20.f } } });
+    sprite.addExhibit({ { { 24.f, 1.f }, {  6.f, 21.f } } });
+    sprite.addExhibit({ { { 31.f, 1.f }, {  9.f, 22.f } } });
+    sprite.addExhibit({ { { 41.f, 1.f }, { 12.f, 21.f } } });
+    sprite.addExhibit({ { { 54.f, 1.f }, {  9.f, 20.f } } });
+    sprite.addExhibit({ { { 64.f, 1.f }, {  6.f, 21.f } } });
+    sprite.addExhibit({ { { 71.f, 1.f }, {  9.f, 22.f } } });
 
-    sprite.setAnchor(1, { 6.f, 21.f });
-    sprite.setAnchor(2, { 5.f, 20.f });
-    sprite.setAnchor(3, { 3.f, 21.f });
-    sprite.setAnchor(4, { 5.f, 22.f });
-    sprite.setAnchor(5, { 6.f, 21.f });
-    sprite.setAnchor(6, { 5.f, 20.f });
-    sprite.setAnchor(7, { 3.f, 21.f });
-    sprite.setAnchor(8, { 5.f, 22.f });
+    sprite.setAnchor(1u, { 6.f, 21.f });
+    sprite.setAnchor(2u, { 5.f, 20.f });
+    sprite.setAnchor(3u, { 3.f, 21.f });
+    sprite.setAnchor(4u, { 5.f, 22.f });
+    sprite.setAnchor(5u, { 6.f, 21.f });
+    sprite.setAnchor(6u, { 5.f, 20.f });
+    sprite.setAnchor(7u, { 3.f, 21.f });
+    sprite.setAnchor(8u, { 5.f, 22.f });
 
-    sf::Clock clock;
+    sf::Clock clock{};
 
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            switch (event.type)
-            {
-            case sf::Event::Closed:
-                window.close();
-                break;
-            }
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
 
-        constexpr unsigned int numberOfMillisecondsPerFrame{ 100u };
-        sprite.set((clock.getElapsedTime().asMilliseconds() / numberOfMillisecondsPerFrame) % sprite.getNumberOfExhibits() + 1);
+        constexpr std::size_t numberOfMillisecondsPerFrame{ 100u };
+        sprite.set(((clock.getElapsedTime().asMilliseconds() / numberOfMillisecondsPerFrame) % sprite.getNumberOfExhibits()) + 1u);
 
-        window.clear(sf::Color(128, 128, 128));
+        window.clear(sf::Color(128u, 128u, 128u));
         window.draw(floor);
         window.draw(sprite);
         window.display();
     }
-
-    return EXIT_SUCCESS;
 }
 
 ```
