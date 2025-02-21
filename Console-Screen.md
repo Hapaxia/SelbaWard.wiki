@@ -865,16 +865,16 @@ returns a reference to the actual Cs::Cell stored in the class at index. Note th
 #include <SelbaWard/PaletteEnums.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(320, 300), "Console Screen simple example", sf::Style::Default);
-    sf::Texture csTexture;
+    sf::RenderWindow window(sf::VideoMode({ 320u, 300u }), "Console Screen simple example", sf::Style::Default);
+    sf::Texture csTexture{};
     if (!csTexture.loadFromFile("resources/Windows Console ASCII.png"))
         return EXIT_FAILURE;
-    Cs cs({ 16, 9 });
-    cs.setTexture(csTexture, 16, { 8, 12 }); // texture, number of tiles per row, tile size
+    Cs cs({ 16u, 9u });
+    cs.setTexture(csTexture, 16u, { 8u, 12u }); // texture, number of tiles per row, tile size
     cs.setSize({ 256.f, 216.f }); // scaled x2
-    cs.setOrigin(cs.getLocalBounds().width / 2.f, cs.getLocalBounds().height / 2.f);
+    cs.setOrigin(cs.getLocalBounds().size / 2.f);
     cs.setPosition(sf::Vector2f(window.getSize() / 2u));
-    cs.setRotation(20);
+    cs.setRotation(sf::degrees(20.f));
     cs.crash(); // randomise cells' values and colours
     cs << Cs::Direct::Begin << Cs::Bg(sw::Palette::Default::Blue) <<
         Cs::Fg(sw::Palette::Default::Cyan) << Cs::Location(5, 2) << "Selba" <<
@@ -884,17 +884,11 @@ int main()
     cs << Cs::Location(3, 5) << "Console" << Cs::Location(7, 6) << "Screen";
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(cs);
         window.display();
     }
-    return EXIT_SUCCESS;
 }
 ```
 The code above displays:  
@@ -928,15 +922,15 @@ Note: the texture for this example is available, along with more examples, in [t
 [swalias]: https://github.com/Hapaxia/SelbaWard/wiki/Setup#namespace
 [changelog]: https://github.com/Hapaxia/SelbaWard/blob/master/changelogs/ConsoleScreen.md
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Drawable.php
-[sf::Transformable]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Transformable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Vector2u]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Vector2i]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Color.php
-[sf::IntRect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
-[sf::Rect]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Rect.php
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2u]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2i]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::IntRect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Rect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 <sub>(ConsoleScreen v2.4)</sub>
