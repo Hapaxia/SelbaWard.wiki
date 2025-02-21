@@ -29,17 +29,17 @@ We're going to need a basic program to use as a starting point. The following pr
 
 int main()
 {
-	sf::Texture csTexture;
+	sf::Texture csTexture{};
 	if (!csTexture.loadFromFile("PATH/Windows Console ASCII.png"))
 		return EXIT_FAILURE;
 
-	sf::RenderWindow window(sf::VideoMode(800, 600), "Console Screen tutorial - Cursor");
+	sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Console Screen tutorial - Cursor");
 
-	Cs cs;
+	Cs cs{};
 	cs.setTexture(csTexture);
-	cs.setTextureTileSize({ 8, 12 });
-	cs.setNumberOfTextureTilesPerRow(16);
-	cs.setMode({ 40, 22 });
+	cs.setTextureTileSize({ 8u, 12u });
+	cs.setNumberOfTextureTilesPerRow(16u);
+	cs.setMode({ 40u, 22u });
 	cs.setSize(cs.getPerfectSize());
 	cs.setScale({ 2.f, 2.f });
 	cs.setOrigin(cs.getSize() / 2.f);
@@ -47,27 +47,30 @@ int main()
 
 	while (window.isOpen())
 	{
-		sf::Event event;
-		while (window.pollEvent(event))
+		while (const auto event{ window.pollEvent() })
 		{
-			switch (event.type)
-			{
-			case sf::Event::Closed:
+			if (event->is<sf::Event::Closed>())
 				window.close();
-				break;
+			else if (const auto keyPressed{ event->getIf<sf::Event::KeyPressed>() })
+			{
+				switch (keyPressed->code)
+				{
+				case sf::Keyboard::Key::Escape:
+					window.close();
+					break;
+				}
 			}
 		}
 
-		window.clear(sf::Color(128, 128, 128));
+		window.clear(sf::Color(128u, 128u, 128u));
 		window.draw(cs);
 		window.display();
 	}
-
-	return EXIT_SUCCESS;
 }
 ```
 > This starting point is based on the [[Basics tutorial|Tutorial:-'Console-Screen'-Basics]] but with all the output to the Console Screen removed so that this is just an empty Console Screen, ready to use.
 > Note that the window's title has been altered here to match the current tutorial.
+> Note also that we've also expanded the event loop and added a keypress section to allow Escape to also close the window. We will be using this section later on in this tutorial.
 
 ### What It Is
 If you run the 'Starting Point' code above, you'll see a black Console Screen and a small, single white horizontal line near the top-left corner of that screen; this is the cursor. It represents a 'current location' within the screen and is where any following 'printing' will begin.
@@ -168,12 +171,12 @@ Then, we output a table of arbitrary numbers inside a double-lined frame:
 	cs << Cs::CursorCommand::Tab << Cs::Char('\xC9') << std::string(7u, '\xCD') << Cs::Char('\xCB') << std::string(7u, '\xCD') << Cs::Char('\xCB') << std::string(7u, '\xCD') << Cs::Char('\xBB') << Cs::CursorCommand::Newline;
 	cs << Cs::CursorCommand::Tab << "\xBA Col A" << Cs::CursorCommand::Tab << "\xBA Col B" << Cs::CursorCommand::Tab << "\xBA Col C" << Cs::CursorCommand::Tab << Cs::Char('\xBA') << Cs::CursorCommand::Newline;
 	cs << Cs::CursorCommand::Tab << Cs::Char('\xCC') << std::string(7u, '\xCD') << Cs::Char('\xCE') << std::string(7u, '\xCD') << Cs::Char('\xCE') << std::string(7u, '\xCD') << Cs::Char('\xB9') << Cs::CursorCommand::Newline;
-	for (std::size_t row{ 0u }; row < 5; ++row)
+	for (std::size_t row{ 0u }; row < 5u; ++row)
 	{
 		cs << Cs::CursorCommand::Tab;
-		for (std::size_t column{ 0u }; column < 3; ++column)
+		for (std::size_t column{ 0u }; column < 3u; ++column)
 		{
-			cs << "\xBA " << Cs::Number(row * row * row * row + 8 - column * column * column) << Cs::CursorCommand::Tab;
+			cs << "\xBA " << Cs::Number(row * row * row * row + 8u - column * column * column) << Cs::CursorCommand::Tab;
 		}
 		cs << Cs::Char('\xBA') << Cs::CursorCommand::Newline;
 	}
@@ -217,7 +220,7 @@ Showing the cursor is also very simple:
 There is no need to add code to show or hide the cursor just yet; we are going to alternate between them using a clock to simulate the flashing of actual console screens.
 
 First, we create an SFML clock:  
-`sf::Clock clock;`
+`sf::Clock clock{};`
 
 > This goes just before the main window loop (the while(window.isOpen()) loop)
 
@@ -259,7 +262,7 @@ You can now switch off double-height printing:
 
 ### Scrolling
 
-> This is about how the screen automatically scrolls when you move the cursor off the edge of the screen in certain places (and how moving too far upwards sets the cursor to "home"
+> This is about how the screen automatically scrolls when you move the cursor off the edge of the screen in certain places (and how moving too far upwards sets the cursor to "home")
 
 When the cursor attempts to travel to a location outside of the screen, it will be placed into a location determined by the attempt.
 If the cursor is too far to the right, it will be placed on the next line, starting from the left and however 'too-far' it was, will be how far from the left it will be.
@@ -279,21 +282,21 @@ If the cursor attempts to be located below the bottom row, it is placed on the b
 > If the cursor attempts to be located at (5, 25), it will be placed at (5, 21) and the screen will be scrolled upwards by 4 rows.
 > Remember that the bottom row is row 21 (in our example screen).
 
-> There is another thing to note: scrolling past the right edge on the bottom row will result in in being placed on the bottom row at the column determined by its 'too-far' amount and the screen will also be scrolled by the number of rows required.
-> The most common time this happens is when you move to the right from the bottom-right cell; this happens when you print to that cell. This causes the screen to scroll upwards and the cursor goes to the left of the bottom row (the same row is was but is _effectively_ on the row below since the screen was scrolled upwards.
+> There is another thing to note: scrolling past the right edge on the bottom row will result in it being placed on the bottom row at the column determined by its 'too-far' amount and the screen will also be scrolled by the number of rows required.
+> The most common time this happens is when you move to the right from the bottom-right cell; this happens when you print to that cell. This causes the screen to scroll upwards and the cursor goes to the left of the bottom row (the same row it was but is _effectively_ on the row below since the screen was scrolled upwards).
 
-We will now add some interactivity to our example so that we can see these effects. This following code is to be added to the event loop under the KeyPressed case. In the event.key.code switch, we already have an sf::Keyboard::Escape case. These four cases are additional cases for that switch:
+We will now add some interactivity to our example so that we can see these effects. This following code is to be added to the event loop inside the keyPressed if block. In the keyPressed->code switch, we already have an sf::Keyboard::Key::Escape case. These four cases are additional cases for that switch:
 ```cpp
-case sf::Keyboard::Right:
+case sf::Keyboard::Key::Right:
 	cs << Cs::CursorCommand::Right;
 	break;
-case sf::Keyboard::Left:
+case sf::Keyboard::Key::Left:
 	cs << Cs::CursorCommand::Left;
 	break;
-case sf::Keyboard::Up:
+case sf::Keyboard::Key::Up:
 	cs << Cs::CursorCommand::Up;
 	break;
-case sf::Keyboard::Down:
+case sf::Keyboard::Key::Down:
 	cs << Cs::CursorCommand::Down;
 	break;
 ```
@@ -306,12 +309,12 @@ Try moving the cursor off the top and see the cursor moved to its top-left.
 Try moving the cursor off the bottom of the screen and see it scrolled to accomodate the move.
 Try also moving the cursor off the right of the screen while on the bottom row to see the screen scroll there too.
 
-> It's very important to remember that any cell that is 'scrolled off the edge screen' is lost forever.
+> It's very important to remember that any cell that is 'scrolled off the edge of the screen' is lost forever.
 
 ### Double Height Scrolling
 If the cursor is still in double-print mode, the cursor attempts to behave as if it is actually two-cells tall.
 
-> Double-print mode is set by changing the stretch type in the print properties. This will be discussed further in a future tutorial.
+> Double-print mode is set by changing the stretch type (as shown earlier) in the print properties. This will be discussed further in a future tutorial.
 
 If, in double-print mode, the cursor moves past the right or left edge, it will 'wrap' as before but move up or down by 2 rows instead of just 1. This is similar to how double-height printing affects the newline command.
 
@@ -322,7 +325,7 @@ Since the screen is scrolled to accommodate the space needed for another 'row of
 
 We will add a key event to allow switching between standard- and double-print mode:
 ```cpp
-case sf::Keyboard::D:
+case sf::Keyboard::Key::D:
 	cs << ((cs.getStretchType() == Cs::StretchType::None) ? Cs::StretchType::Both : Cs::StretchType::None);
 	break;
 ```
@@ -341,7 +344,7 @@ This can actually be disabled manually, which removes any automatic scrolling. T
 
 Let us add another key command to switch between enabled automatic scrolling and disabled automatic scrolling:
 ```cpp
-case sf::Keyboard::S:
+case sf::Keyboard::Key::S:
 	cs.setScrollAutomatically(!cs.getScrollAutomatically());
 	break;
 ```
@@ -352,7 +355,7 @@ You will find that it behaves the same for the top, left and right edges but dif
 This is because it cannot move into the space allocated for it by a scroll. It instead moves to the 'end' of the screen (the bottom-right cell - opposite of 'home').
 
 > Basically, when automatic scrolling is disabled, the bottom edge and bottom-right corner behave in the same way as the top edge and top-left corner.
-> You can also note that even if the cursor is not occupying the bottom row, it may still be 'ended' if in double-print mode, if only actual row is below the double-height cursor.
+> You can also note that even if the cursor is not occupying the bottom row, it may still be 'ended' if in double-print mode, if only an actual row is below the double-height cursor.
 
 > Remember, that after every printed character, the cursor is moved to the right. Knowing how the cursor moves around also lets you know how printing works since it follows the same path as if, in our program, we just kept moving right for each character.
 
@@ -390,13 +393,13 @@ int main()
 	if (!csTexture.loadFromFile("PATH/Windows Console ASCII.png"))
 		return EXIT_FAILURE;
 
-	sf::RenderWindow window(sf::VideoMode(800, 600), "Console Screen tutorial - Cursor");
+	sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Console Screen tutorial - Cursor");
 
 	Cs cs;
 	cs.setTexture(csTexture);
-	cs.setTextureTileSize({ 8, 12 });
+	cs.setTextureTileSize({ 8u, 12u });
 	cs.setNumberOfTextureTilesPerRow(16);
-	cs.setMode({ 40, 22 });
+	cs.setMode({ 40u, 22u });
 	cs.setSize(cs.getPerfectSize());
 	cs.setScale({ 2.f, 2.f });
 	cs.setOrigin(cs.getSize() / 2.f);
@@ -421,12 +424,12 @@ int main()
 	cs << Cs::CursorCommand::Tab << Cs::Char('\xC9') << std::string(7u, '\xCD') << Cs::Char('\xCB') << std::string(7u, '\xCD') << Cs::Char('\xCB') << std::string(7u, '\xCD') << Cs::Char('\xBB') << Cs::CursorCommand::Newline;
 	cs << Cs::CursorCommand::Tab << "\xBA Col A" << Cs::CursorCommand::Tab << "\xBA Col B" << Cs::CursorCommand::Tab << "\xBA Col C" << Cs::CursorCommand::Tab << Cs::Char('\xBA') << Cs::CursorCommand::Newline;
 	cs << Cs::CursorCommand::Tab << Cs::Char('\xCC') << std::string(7u, '\xCD') << Cs::Char('\xCE') << std::string(7u, '\xCD') << Cs::Char('\xCE') << std::string(7u, '\xCD') << Cs::Char('\xB9') << Cs::CursorCommand::Newline;
-	for (std::size_t row{ 0u }; row < 5; ++row)
+	for (std::size_t row{ 0u }; row < 5u; ++row)
 	{
 		cs << Cs::CursorCommand::Tab;
-		for (std::size_t column{ 0u }; column < 3; ++column)
+		for (std::size_t column{ 0u }; column < 3u; ++column)
 		{
-			cs << "\xBA " << Cs::Number(row * row * row * row + 8 - column * column * column) << Cs::CursorCommand::Tab;
+			cs << "\xBA " << Cs::Number(row * row * row * row + 8u - column * column * column) << Cs::CursorCommand::Tab;
 		}
 		cs << Cs::Char('\xBA') << Cs::CursorCommand::Newline;
 	}
@@ -441,61 +444,58 @@ int main()
 	sf::Clock clock;
 	while (window.isOpen())
 	{
-		sf::Event event;
-		while (window.pollEvent(event))
+		while (const auto event{ window.pollEvent() })
 		{
-			switch (event.type)
-			{
-			case sf::Event::Closed:
+			if (event->is<sf::Event::Closed>())
 				window.close();
-				break;
-			case sf::Event::KeyPressed:
-				switch (event.key.code)
+			else if (const auto keyPressed{ event->getIf<sf::Event::KeyPressed>() })
+			{
+				switch (keyPressed->code)
 				{
-				case sf::Keyboard::Escape:
+				case sf::Keyboard::Key::Escape:
 					window.close();
 					break;
+
 				// Move The Cursor
-				case sf::Keyboard::Right:
+				case sf::Keyboard::Key::Right:
 					cs << Cs::CursorCommand::Right;
 					break;
-				case sf::Keyboard::Left:
+				case sf::Keyboard::Key::Left:
 					cs << Cs::CursorCommand::Left;
 					break;
-				case sf::Keyboard::Up:
+				case sf::Keyboard::Key::Up:
 					cs << Cs::CursorCommand::Up;
 					break;
-				case sf::Keyboard::Down:
+				case sf::Keyboard::Key::Down:
 					cs << Cs::CursorCommand::Down;
 					break;
+
 				// Toggle Double-Height Printing
-				case sf::Keyboard::D:
+				case sf::Keyboard::Key::D:
 					cs << ((cs.getStretchType() == Cs::StretchType::None) ? Cs::StretchType::Both : Cs::StretchType::None);
 					break;
+
 				// Toggle Automatic Scrolling
-				case sf::Keyboard::S:
+				case sf::Keyboard::Key::S:
 					cs.setScrollAutomatically(!cs.getScrollAutomatically());
 					break;
+
 				// Print Random Character At Cursor Location
-				case sf::Keyboard::Space:
+				case sf::Keyboard::Key::Space:
 					cs << Cs::Char(rand() % 256u);
 					break;
-			}
-				break;
+				}
 			}
 		}
 
 		// Show And Hide (Flash) Cursor
 		cs.setShowCursor((clock.getElapsedTime() % sf::seconds(1.5f)) < sf::seconds(0.9f));
 
-		window.clear(sf::Color(128, 128, 128));
+		window.clear(sf::Color(128u, 128u, 128u));
 		window.draw(cs);
 		window.display();
 	}
-
-	return EXIT_SUCCESS;
 }
-
 ```
 
 ----
