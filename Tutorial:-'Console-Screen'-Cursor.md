@@ -517,6 +517,6 @@ int main()
 
 
 
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
-[sf::Vector2]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
+[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 [example/resources/]: https://github.com/Hapaxia/SelbaWard/tree/master/examples/resources
