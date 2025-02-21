@@ -177,6 +177,44 @@ returns an unsigned int representing the number of buffers currently in storage.
 returns an [sf::Vector2u] representing the 2D size of the buffer at the specified index.
 
 
+# Simple Example
+```c++
+#include <SFML/Graphics.hpp>
+#include <SelbaWard.hpp>
+int main()
+{
+	sf::RenderWindow window(sf::VideoMode({ 400u, 300u }), "Pixel Display simple example");
+	sw::PixelDisplay pixelDisplay{};
+	pixelDisplay.setResolution({ 80u, 60u });
+	pixelDisplay.setSize({ 400.f, 300.f });
+	pixelDisplay.setPalette({ sf::Color::Black, sf::Color::Green, sf::Color::Magenta, sf::Color::White });
+	pixelDisplay.clear();
+	sf::Clock clock{};
+	while (window.isOpen())
+	{
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
+		const float scaledTime{ clock.getElapsedTime().asSeconds() * 4.f };
+		for (std::size_t y{ 0u }; y < 32u; ++y)
+		{
+			for (std::size_t x{ 0u }; x < 80u; ++x)
+			{
+				const float angle{ std::cos(scaledTime + (y * 0.05f) + (x * 0.04f * std::sin(static_cast<float>(x) / 10.f))) };
+				pixelDisplay.setPixel(pixelDisplay.getIndex({ x, static_cast<std::size_t>(std::lround(29.5f - (angle * 29.5f))) }), y / 8u);
+			}
+		}
+		window.clear(sf::Color(32u, 16u, 64u));
+		window.draw(pixelDisplay);
+		window.display();
+	}
+}
+```
+The code above displays something similar to:  
+![Simple Example](https://i.imgur.com/eUpVIkR.gif)
+
+
+
+
+
 
 
 
