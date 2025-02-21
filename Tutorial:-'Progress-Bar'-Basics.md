@@ -20,8 +20,6 @@
 ### Introduction
 Progress Bar is a C++ class for displaying a progress bar to a render window.
 
-_Note that this tutorial makes use of C++11 features and Progress Bar itself uses C++11 features so a C++11 compatible compiler is required._
-
 ### Starting Point
 We're going to need a basic program to use as a starting point. The following program includes SFML and then uses it to create a window with a loop that continues until the window is closed, also processing the window's events:
 ```c++
@@ -29,30 +27,21 @@ We're going to need a basic program to use as a starting point. The following pr
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Progress Bar tutorial - Basics", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Progress Bar tutorial - Basics");
 	
 	while (window.isOpen())
 	{
-	    sf::Event event;
-		while (window.pollEvent(event))
-		{
-		    if (event.type == sf::Event::Closed)
-			{
-			    window.close();
-			}
-		}
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
 		
-		window.clear(sf::Color(128, 128, 128));
+		window.clear(sf::Color(128u, 128u, 128u));
 		window.display();
 	}
-	
-	return EXIT_SUCCESS;
 }
 ```
 This is a simple, working SFML render window used for graphical displays and is the minimal required. If you use SFML, you should already be aware of this "skeleton" program. Note that we clear the window with a medium grey colour; this is because the Progress Bar starts out with a black background so the background would not be visible on a window with a background that is black, which is the default colour when clearing a window.
 
 ### First Steps
-The first things we need to do are include Progres Bar and create a Progress Bar object.
+The first things we need to do are include Progress Bar and create a Progress Bar object.
 
 To include Progress Bar, we simply add:  
 `#include <SelbaWard/ProgressBar.hpp>`
@@ -156,7 +145,7 @@ That concludes the tutorial on the basics.
 
 int main()
 {
-	sf::RenderWindow window(sf::VideoMode(800, 600), "Progress Bar tutorial - Basics", sf::Style::Default);
+	sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Progress Bar tutorial - Basics");
 
 	sw::ProgressBar progressBar;
 	progressBar.setShowBackgroundAndFrame(true);
@@ -171,21 +160,12 @@ int main()
 
 	while (window.isOpen())
 	{
-		sf::Event event;
-		while (window.pollEvent(event))
-		{
-			if (event.type == sf::Event::Closed)
-			{
-				window.close();
-			}
-		}
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
 
-		window.clear(sf::Color(128, 128, 128));
+		window.clear(sf::Color(128u, 128u, 128u));
 		window.draw(progressBar);
 		window.display();
 	}
-
-	return EXIT_SUCCESS;
 }
 
 ```
