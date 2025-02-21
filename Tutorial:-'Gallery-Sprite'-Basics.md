@@ -304,11 +304,11 @@ int main()
 
 
 
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Texture.php
-[sf::Vector2]: http://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Vector2.php
-[sf::Rect]: http://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Rect.php
-[sf::Clock]: http://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Clock.php
-[sf::RectangleShape]: http://www.sfml-dev.org/documentation/2.5.1/classsf_1_1RectangleShape.php
+[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Rect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Clock]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RectangleShape]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 [example/resources/]: https://github.com/Hapaxia/SelbaWard/tree/master/examples/resources
 
 [imgTexture]: https://i.imgur.com/U3xNTqw.png
