@@ -42,13 +42,13 @@ Suggestions welcome!
 ## Note
 Selba Ward is published under the zlib [licence][Licence].  
 <sup>
-These objects require C++ and [SFML] version 2.  
-Some objects may require C++11 or later.  
-All examples are likely to require C++11; this does not indicate that the object itself also requires it.
+These objects require C++ and [SFML] version 3.  
+[SFML] 3 requires C++17 so this should be minimum available when using Selba Ward.
 </sup>
 
-To use Selba Ward with the currently-in-development SFML 3 (SFML's master branch), you can use the [SFML3 branch][SFML3 Branch] of Selba Ward.
+To use Selba Ward with the previous version of SFML (2), you can use the [SFML2 branch][SFML2 Branch] of Selba Ward.  
+Note that this will no longer be updated.
 
 [SFML]: http://sfml-dev.org
 [Licence]: https://github.com/Hapaxia/SelbaWard/blob/master/licence.txt
-[SFML3 Branch]: https://github.com/Hapaxia/SelbaWard/tree/sfml3
+[SFML2 Branch]: https://github.com/Hapaxia/SelbaWard/tree/sfml2
