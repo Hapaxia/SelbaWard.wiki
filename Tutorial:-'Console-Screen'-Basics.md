@@ -203,7 +203,7 @@ int main()
 	cs.setNumberOfTextureTilesPerRow(16u);
 	cs.setMode({ 40u, 22u });
 	cs.setSize(cs.getPerfectSize());
-	cs.setScale({ 1.f, 1.f });
+	cs.setScale({ 2.f, 2.f });
 	cs.setOrigin(cs.getSize() / 2.f);
 	cs.setPosition(sf::Vector2f(window.getSize() / 2u));
 
