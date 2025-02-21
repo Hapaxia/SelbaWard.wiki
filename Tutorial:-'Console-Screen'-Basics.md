@@ -23,8 +23,6 @@ Console Screen is a C++ class for displaying a console-like screen to a render w
 
 These screens resemble those screens used by older, text-based computers and displays/windows used by command-line interfaces (aka Console, Shell, Command Line, Terminal).
 
-_Note that this tutorial makes use of C++11 features and Console Screen itself uses C++11 features so a C++11 compatible compiler is required._
-
 ### Starting Point
 We're going to need a basic program to use as a starting point. The following program includes SFML and then uses it to create a window with a loop that continues until the window is closed, also processing the window's events:
 ```c++
@@ -32,20 +30,13 @@ We're going to need a basic program to use as a starting point. The following pr
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Console Screen Basics Tutorial", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Console Screen Basics Tutorial");
 	
 	while (window.isOpen())
 	{
-	    sf::Event event;
-		while (window.pollEvent(event))
-		{
-		    if (event.type == sf::Event::Closed)
-			{
-			    window.close();
-			}
-		}
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
 		
-		window.clear(sf::Color(128, 128, 128));
+		window.clear(sf::Color(128u, 128u, 128u));
 		window.display();
 	}
 	
@@ -61,7 +52,7 @@ To include Console Screen, we simply add:
 `#include <SelbaWard/ConsoleScreen.hpp>`
 
 To create an instance of a Console Screen object, we simply use:  
-`Cs cs;`  
+`Cs cs{};`  
 and "cs" becomes the name of our new Console Screen object.
 
 ### Texture / Font
@@ -75,7 +66,7 @@ Note that the actual texture provided has a transparent background rather than a
 
 We create and load the texture as normal:
 ```c++
-sf::Texture csTexture;
+sf::Texture csTexture{};
 if (!csTexture.loadFromFile("PATH/Windows Console ASCII.png"))
     return EXIT_FAILURE;
 ```
@@ -87,12 +78,12 @@ Now that we have a texture, we need to tell Console Screen to use it:
 Console Screen needs to know how the texture is broken up into the parts that it needs so you needs to specify the how the grid in the texture is formed.
 
 First, we need to specify the size of each part (or tile). Remember that this is the size of that tile in the texture, not necessarily the size that it will be drawn. For the texture we are using, the tiles are 8 x 12 pixels.  
-`cs.setTextureTileSize({ 8, 12 });`
+`cs.setTextureTileSize({ 8u, 12u });`
 
 > The texture tile size is set to a default size of 8x8 until it is changed.
 
 We also need to specify how many tiles that are on each row in the texture. If you have a look at the texture we are using in this case, you can see that there are 16 tiles per row.  
-`cs.setNumberOfTextureTilesPerRow(16);`
+`cs.setNumberOfTextureTilesPerRow(16u);`
 
 > The number of texture tiles per row is set to a default value of 16 until it is changed. This means that we didn't technically need to change this here but it's good practice to make sure you set things how you need them. The value used for the default might be changed in the future.
 
@@ -144,7 +135,7 @@ The default "mode" is 80 x 45; the mode specifies how many columns and rows into
 Our goal is to have the cells displayed at double-size. That is, double height and double width. First, though, we need to reduce the number of cells. We can simply halve the columns because they are currently at 80 so we'll change the columns to 40. However, we can't halve 45 so, instead, we will round down and change the rows to 22.
 
 We change the mode to the number of cells we want.  
-`cs.setMode({ 40, 22 });`
+`cs.setMode({ 40u, 22u });`
 
 At the moment, our program shows a screen with fewer cells since we've reduced the mode. However, we want the screen size to be doubled so that each cell is double-sized.
 
@@ -200,17 +191,17 @@ That concludes the tutorial on the basics.
 
 int main()
 {
-	sf::Texture csTexture;
+	sf::Texture csTexture{};
 	if (!csTexture.loadFromFile("PATH/Windows Console ASCII.png"))
 		return EXIT_FAILURE;
 
-	sf::RenderWindow window(sf::VideoMode(800, 600), "Console Screen Basics Tutorial", sf::Style::Default);
+	sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Console Screen Basics Tutorial");
 
-	Cs cs;
+	Cs cs{};
 	cs.setTexture(csTexture);
-	cs.setTextureTileSize({ 8, 12 });
-	cs.setNumberOfTextureTilesPerRow(16);
-	cs.setMode({ 40, 22 });
+	cs.setTextureTileSize({ 8u, 12u });
+	cs.setNumberOfTextureTilesPerRow(16u);
+	cs.setMode({ 40u, 22u });
 	cs.setSize(cs.getPerfectSize());
 	cs.setScale({ 1.f, 1.f });
 	cs.setOrigin(cs.getSize() / 2.f);
@@ -222,21 +213,12 @@ int main()
 
 	while (window.isOpen())
 	{
-		sf::Event event;
-		while (window.pollEvent(event))
-		{
-			if (event.type == sf::Event::Closed)
-			{
-				window.close();
-			}
-		}
-
-		window.clear(sf::Color(128, 128, 128));
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
+		
+		window.clear(sf::Color(128u, 128u, 128u));
 		window.draw(cs);
 		window.display();
 	}
-
-	return EXIT_SUCCESS;
 }
 
 ```
