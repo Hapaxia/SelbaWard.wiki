@@ -1,10 +1,12 @@
 # Inclusion
-All drawable classes can be used independant of each other; they don't rely on the other drawable classes.
+All drawable classes can be used independent of each other; they don't rely on the other drawable classes.
 
 All drawable classes require the small header, Common.hpp.
 
+For information on building/linking, feel free to read the information in the [[Tutorials Introduction|Tutorials-Introduction]].
+
 # Namespace
-The standard way to specify the namespace for the drawables is to use the shortcut, sw  
+The standard way to specify the namespace for the drawables is to use the shortcut, **sw**  
 e.g. `sw::Line`
 
 However, it's possible that there may be other libraries that use this namespace so, to avoid clashes, you can do the following:
@@ -15,7 +17,7 @@ However, it's possible that there may be other libraries that use this namespace
 Note: you can use the full namespace even if you are having no problems with naming clashes and have not done step 1, if you would prefer to do so.
 
 # SFML
-All of these drawables are designed to work with [SFML] v2, which is required.  
+All of these drawables are designed to work with [SFML] v3, which is required.  
 Using the latest version is recommended and can be downloaded [here][SFML Downloads] (the official site).
 
 Since it uses the Graphics module, you will need to link to (at least) the following libraries:  
@@ -30,7 +32,7 @@ If you are linking statically, you will need to link to the static versions (-s)
 
 
 
-[SFML]: http://www.sfml-dev.org/
-[SFML Tutorials]: http://www.sfml-dev.org/tutorials/
-[SFML Downloads]: http://www.sfml-dev.org/download.php
-[SFML FAQ]: http://www.sfml-dev.org/faq.php#build-link-static
+[SFML]: https://www.sfml-dev.org/
+[SFML Tutorials]: https://www.sfml-dev.org/tutorials/3.0/
+[SFML Downloads]: https://www.sfml-dev.org/download/
+[SFML FAQ]: https://www.sfml-dev.org/faq/build-use/#link-static
