@@ -20,10 +20,10 @@ An empty spline (no vertices):
 `sw::Spline spline;`
 
 A spline with an initial number of vertices:  
-`sw::Spline spline(unsigned int numberOfVertices);`
+`sw::Spline spline(std::size_t numberOfVertices);`
 
 A spline with an initial number of vertices that all default to the specified position:  
-`sw::Spline spline(unsigned int numberOfVertices, sf::Vector2f position);`
+`sw::Spline spline(std::size_t numberOfVertices, sf::Vector2f position);`
 
 A spline with a set of vertices' positions ([sf::Vector2f]) passed via the initializer list:  
 `sw::Spline spline(std::initializer_list<sf::Vector2f>);`
@@ -36,7 +36,7 @@ where **window** is an [sf::RenderWindow].
 Note: actually, **window** could be any [sf::RenderTarget].
 
 ## Vertex Type
-Spline has its own vertex type which stores its position and two offsets: front handle and back handle. The spline is made up of multiple of these vertices, which can be used to display a polyline (when handles are both zero) or a polybezier
+Spline has its own vertex type which stores its position and two offsets: front handle and back handle. The spline is made up of multiple of these vertices, which can be used to display a polyline (when handles are both zero) or a polybezier.
 
 Each vertex also stores its own thickness, colour and range (for random normal offsets). These are multiplied by the global values for each of these. When vertices are interpolated, these values are also interpolated at that point.
 
@@ -61,7 +61,7 @@ changes the global colour of the spline to the specified [sf::Color]. This colou
 - `setPrimitiveType(sf::PrimitiveType)`  
 changes the [sf::PrimitiveType] used to display the (standard thin) spline
 
-- `reserveVertices(unsigned int)`  
+- `reserveVertices(std::size_t)`  
 reserves the memory for a specific (or expected maximum) sized spline. If reservations are required, reserveVertices() should be called after setting interpolation steps
 
 - `reverseVertices()`  
@@ -91,7 +91,7 @@ changes the cap type of the end point for thick Splines. The type for capType is
 - `setRoundedThickEndCapInterpolationLevel(interpolationLevel)`  
 changes the interpolation level of the end cap for thick Splines. This is the number of points along the arc (semi-circle) on the cap. Note that this does not include the start and end point of the arc so zero interpolation level is visually equivalent to a cap with type None.
 
-- `setInterpolationSteps(unsigned int)`  
+- `setInterpolationSteps(std::size_t)`  
 informs the Spline how many times each line segment (between two vertices) should be interpolated. Starting with start and end points for a segment, if interpolation steps is set to 5, there will be 7 points for that segment. Interpolation is unnoticable when the spline is a continous, solid line and linearly interpolated
 
 - `setMaxCornerPointLength(float)`  
@@ -116,19 +116,19 @@ scales the entire Spline from/to **origin** by **scaleFactor**. If **scaleThickn
 moves the entire Spline by **offset** ([sf::Vector2f]). note that this permanently modifies the actual vertices.
 
 ### Vertices
-- `addVertex(unsigned int index, sf::Vector2f position)`  
+- `addVertex(std::size_t index, sf::Vector2f position)`  
 inserts a vertex with the specified position before the vertex at the specified index. If index is omitted, the vertex is added to the end. If position is omitted, the position is (0, 0)
 
-- `addVertices(unsigned int index, sf::vector<sf::Vector2f>& positions)`  
+- `addVertices(std::size_t index, sf::vector<sf::Vector2f>& positions)`  
 inserts vertices with specified positions before the vertex at the specified index. If index is omitted, the vertices are added to the end
 
-- `addVertices(unsigned int numberOfVertices, unsigned int index, sf::Vector2f position)`  
+- `addVertices(std::size_t numberOfVertices, std::size_t index, sf::Vector2f position)`  
 inserts **numberOfVertices** vertices with the specified position before the vertex at the specified index. If index is omitted, the vertices are added to the end. If position is omitted, the position is (0, 0)
 
-- `removeVertex(unsigned int index)`  
+- `removeVertex(std::size_t index)`  
 removes the vertex with the specified index
 
-- `removeVertices(unsigned int index, unsigned int numberOfVertices)`  
+- `removeVertices(std::size_t index, std::size_t numberOfVertices)`  
 removes multiple vertices starting from the specified index. If numberOfVertices is omitted, all vertices from the specified index until the end are removed
 
 - `[index]`  
@@ -136,41 +136,41 @@ Direct access to a Spline's vertex is possible using the [] operator.
 Note: no checks are performed and using an invalid index results in undefined behaviour
 
 ### Position
-- `setPosition(unsigned int index, sf::Vector2f position)`  
+- `setPosition(std::size_t index, sf::Vector2f position)`  
 sets the position of the vertex at the specified index to the specified position. If position is omitted, position is (0, 0)
 
-- `setPositions(unsigned int index, unsigned int numberOfVertices, sf::Vector2f position)`  
+- `setPositions(std::size_t index, std::size_t numberOfVertices, sf::Vector2f position)`  
 sets the positions of the vertices starting at the specified index to the specified position. If numberOfVertices is zero, all vertices from the specified index until the end will have their positions changed. If position is omitted, position is (0, 0)
 
 - `setPositions(std::vector<sf::Vector2f>& positions, unsigned int index)`  
 sets the positions of the vertices starting at the specified index to the specified positions. If index is omitted, it begins from the first vertex
 
 ### Handles
-- `setFrontHandle(unsigned int index, sf::Vector2f offset)`  
+- `setFrontHandle(std::size_t index, sf::Vector2f offset)`  
 sets the front handle of the vertex at the specified index to the specified offset. If a handle lock is enabled, the back handle of the same vertex may also be affected
 
-- `setBackHandle(unsigned int index, sf::Vector2f offset)`  
+- `setBackHandle(std::size_t index, sf::Vector2f offset)`  
 sets the back handle of the vertex at the specified index to the specified offset. If a handle lock is enabled, the front handle of the same vertex may also be affected
 
 - `smoothHandles()`  
 adjusts handles so that the spline becomes a smooth curve that passes through the vertices' positions
 
-- `resetHandles(unsigned int index, unsigned int numberOfVertices)`  
+- `resetHandles(std::size_t index, std::size_t numberOfVertices)`  
 resets both handles of the vertices starting from the specified index. If numberOfVertices is omitted, all vertices from the index to the end are affected. If index is also omitted, all handles are reset
 
 - `setHandlesVisible(bool)`  
 enables or disables the visual representation of the handles
 
 ### Thickness
-- `setThickness(unsigned int index, thickness)`  
+- `setThickness(std::size_t index, thickness)`  
 sets the thickness of the vertex at the specified index to the specified thickness. This thickness is multiplied with the global thickness. This method is templated so the thickness parameter can be any type (it's casted to a float).
 
 ### Colour
-- `setColor(unsigned int index, color)`  
+- `setColor(std::size_t index, color)`  
 sets the colour of the vertex at the specified index to the specified color ([sf::Color]). This colour is multiplied with the global colour.
 
 ### Random Normal Offset Range
-- `setRandomNormalOffsetRange(unsigned int index, randomNormalOffsetRange)`  
+- `setRandomNormalOffsetRange(std::size_t index, randomNormalOffsetRange)`  
 sets the range for the random normal offset of the vertex at the specified index to the specified range. This range is multiplied with the global range. This method is templated so the range parameter can be any type (it's casted to a float).
 
 ### External Splines
@@ -234,32 +234,32 @@ returns bool of the current state of handle visibility
 - `getThickness()`  
 returns a float representing the global thickness setting of the spline. A zero value is returned for "infinitely thin" splines (does not generate thick spline using a triangle strip).
 
-- `getThickness(unsigned int index)`  
+- `getThickness(std::size_t index)`  
 returns a float representing the thickness value of the vertex specified by index.
 
 - `getColor()`  
 returns an [sf::Color] representing the global colour of the spline.
 
-- `getColor(unsigned int index)`  
+- `getColor(std::size_t index)`  
 returns an [sf::Color] representing the colour value of the vertex specified by index.
 
 - `getThickCornerType()`  
 returns a value of type sw::Spline::ThickCornerType that represents the type of corners used for the visual representation of the spline. See setThickCornerType above for more information.
 
 - `getRoundedThickCornerInterpolationLevel()`  
-returns an unsigned int representing the level of interpolation applied to corner of a thick spline. See setRoundedThickCornerInterpolationLevel above.
+returns an std::size_t representing the level of interpolation applied to corner of a thick spline. See setRoundedThickCornerInterpolationLevel above.
 
 - `getThickStartCapType()`  
 returns a value of type sw::Spline::ThickCapType that represents the type of cap used at the start vertex in the visual representation of the spline. See setThickStartCapType above.
 
 - `getRoundedThickStartCapInterpolationLevel()`  
-returns an unsigned int representing the level of interpolation applied to the cap used at the start vertex in a thick spline. See setRoundedThickStartCapInterpolationLevel() above.
+returns an std::size_t representing the level of interpolation applied to the cap used at the start vertex in a thick spline. See setRoundedThickStartCapInterpolationLevel() above.
 
 - `getThickEndCapType()`  
 returns a value of type sw::Spline::ThickCapType that represents the type of cap used at the end vertex in the visual representation of the spline. See setThickEndCapType above.
 
 - `getRoundedThickEndCapInterpolationLevel()`  
-returns an unsigned int representing the level of interpolation applied to the cap used at the end vertex in a thick spline. See setRoundedThickEndCapInterpolationLevel() above.
+returns an std::size_t representing the level of interpolation applied to the cap used at the end vertex in a thick spline. See setRoundedThickEndCapInterpolationLevel() above.
 
 - `getMaxCornerPointLength()`  
 returns a float representing the maximum allowed length of a point corner of a thick spline when the thick corner type is PointLimit or PointClip. See setThickCornerType and setMaxCornerPointLength above.
@@ -267,7 +267,7 @@ returns a float representing the maximum allowed length of a point corner of a t
 - `getRandomNormalOffsetRange()`  
 returns a float representing the global range (for random normal offsets) setting of the spline.
 
-- `getRandomNormalOffsetRange(unsigned int index)`  
+- `getRandomNormalOffsetRange(std::size_t index)`  
 returns a float representing the range (for random normal offsets) value of the vertex specified by index.
 
 - `getRandomNormalOffsetsActivated()`  
@@ -304,13 +304,13 @@ returns an unsigned int representing the number of interpolated positions in the
 returns a bool representing if the Spline is closed or open (i.e. not closed).
 
 #### Vertex
-- `getPosition(unsigned int index)`  
+- `getPosition(std::size_t index)`  
 returns an [sf::Vector2f] representing the position of the vertex at the specified index
 
-- `getFrontHandle(unsigned int index)`  
+- `getFrontHandle(std::size_t index)`  
 returns an [sf::Vector2f] representing the front handle offset of the vertex at the specified index
 
-- `getBackHandle(unsigned int index)`  
+- `getBackHandle(std::size_t index)`  
 returns an [sf::Vector2f] representing the back handle offset of the vertex at the specified index
 
 ### Export
@@ -328,22 +328,16 @@ returns an **std::vector** of [sf::Vector2f]s containing all of the interpolated
 #include <SelbaWard/Spline.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Spline simple example");
+    sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Spline simple example");
     sw::Spline spline{ { 100.f, 50.f }, { 150.f, 45.f }, { 200.f, 60.f }, { 30.f, 70.f }, { 40.f, 300.f }, { 600.f, 400.f }, { 700.f, 10.f } };
     spline.update();
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(spline);
         window.display();
     }
-    return EXIT_SUCCESS;
 }
 ```
 The code above displays:  
@@ -355,7 +349,7 @@ The code above displays:
 #include <SelbaWard/Spline.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Spline (lightning) simple example");
+    sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Spline (lightning) simple example");
     sw::Spline spline{ { 100.f, 50.f }, { 150.f, 45.f }, { 200.f, 60.f }, { 30.f, 70.f }, { 40.f, 300.f }, { 600.f, 400.f }, { 700.f, 10.f } };
     spline.setRandomNormalOffsetsActivated(true); // required as of v1.6 if random normal offsets are used.
     spline.setRandomNormalOffsetRange(20.f);
@@ -363,17 +357,11 @@ int main()
     spline.update();
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(spline);
         window.display();
     }
-    return EXIT_SUCCESS;
 }
 ```
 The code above displays:  
@@ -386,7 +374,7 @@ The code above displays:
 #include <SelbaWard/Spline.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Spline (smoothed) simple example");
+    sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Spline (smoothed) simple example");
     sw::Spline spline{ { 100.f, 50.f }, { 150.f, 45.f }, { 200.f, 60.f }, { 30.f, 70.f }, { 40.f, 300.f }, { 600.f, 400.f }, { 700.f, 10.f } };
     spline.setBezierInterpolation(); // enable Bezier spline
     spline.setInterpolationSteps(20); // curvature resolution
@@ -394,17 +382,11 @@ int main()
     spline.update();
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(spline);
         window.display();
     }
-    return EXIT_SUCCESS;
 }
 ```
 The code above displays:  
@@ -417,23 +399,17 @@ The code above displays:
 #include <SelbaWard/Spline.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick) simple example", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode({ 400u, 400u }), "Spline (thick) simple example", sf::Style::Default);
     sw::Spline spline{ { 150.f, 300.f }, { 150.f, 100.f }, { 300.f, 200.f } }; // 3 vertices
     spline.setThickness(40); // very thick spline
     spline.update();
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(spline);
         window.display();
     }
-    return EXIT_SUCCESS;
 }
 ```
 The code above displays:  
@@ -446,7 +422,7 @@ The code above displays:
 #include <SelbaWard/Spline.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick and rounded) simple example", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode({ 400u, 400u }), "Spline (thick and rounded) simple example", sf::Style::Default);
     sw::Spline spline{ { 150.f, 300.f },{ 150.f, 100.f },{ 300.f, 200.f } }; // 3 vertices
     spline.setThickness(40); // very thick spline
     spline.setThickCornerType(sw::Spline::ThickCornerType::Round); // rounded corners
@@ -455,19 +431,12 @@ int main()
     spline.update();
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(spline);
         window.display();
     }
-    return EXIT_SUCCESS;
 }
-
 ```
 The code above displays:  
 ![Simple Example 3b](https://i.imgur.com/JzyDo0i.png)
@@ -479,27 +448,21 @@ The code above displays:
 #include <SelbaWard/Spline.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick and smoothed) simple example", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode({ 400u, 400u }), "Spline (thick and smoothed) simple example", sf::Style::Default);
     sw::Spline spline{ { 150.f, 300.f },{ 150.f, 100.f },{ 300.f, 200.f } }; // 3 vertices
-    spline.setFrontHandle(0, { -100.f, -50.f }); // forward handle of first vertex (toward middle vertex)
-    spline.setBackHandle(2, { -50.f, 100.f }); // backward handle of last vertex (towards middle vertex)
+    spline.setFrontHandle(0u, { -100.f, -50.f }); // forward handle of first vertex (toward middle vertex)
+    spline.setBackHandle(2u, { -50.f, 100.f }); // backward handle of last vertex (towards middle vertex)
     spline.setBezierInterpolation(); // enable curvature
     spline.setInterpolationSteps(30u);
     spline.setThickness(40); // very thick spline
     spline.update();
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(spline);
         window.display();
     }
-    return EXIT_SUCCESS;
 }
 ```
 The code above displays:  
@@ -512,10 +475,10 @@ The code above displays:
 #include <SelbaWard/Spline.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(400, 400), "Spline (thick, smoothed and rounded) simple example", sf::Style::Default);
+    sf::RenderWindow window(sf::VideoMode({ 400u, 400u }), "Spline (thick, smoothed and rounded) simple example", sf::Style::Default);
     sw::Spline spline{ { 150.f, 300.f },{ 150.f, 100.f },{ 300.f, 200.f } }; // 3 vertices
-    spline.setFrontHandle(0, { -100.f, -50.f }); // forward handle of first vertex (toward middle vertex)
-    spline.setBackHandle(2, { -50.f, 100.f }); // backward handle of last vertex (towards middle vertex)
+    spline.setFrontHandle(0u, { -100.f, -50.f }); // forward handle of first vertex (toward middle vertex)
+    spline.setBackHandle(2u, { -50.f, 100.f }); // backward handle of last vertex (towards middle vertex)
     spline.setBezierInterpolation(); // enable curvature
     spline.setInterpolationSteps(30u);
     spline.setThickness(40); // very thick spline
@@ -525,17 +488,11 @@ int main()
     spline.update();
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(spline);
         window.display();
     }
-    return EXIT_SUCCESS;
 }
 ```
 The code above displays:  
@@ -548,33 +505,27 @@ The code above displays:
 #include <SelbaWard/Spline.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(320, 300), "Spline (closed) simple example", sf::Style::Default, contextSettings);
+    sf::RenderWindow window(sf::VideoMode({ 320u, 300u }), "Spline (closed) simple example", sf::Style::Default);
     sw::Spline spline{ { 100.f, 250.f }, { 100.f, 50.f }, { 250.f, 150.f } }; // 3 vertices via initializer list
-    spline.setFrontHandle(0, { -100.f, -50.f }); // forward handle of first vertex (toward middle vertex)
-    spline.setBackHandle(2, { -100.f, 25.f }); // backward handle of last vertex (towards middle vertex)
+    spline.setFrontHandle(0u, { -100.f, -50.f }); // forward handle of first vertex (toward middle vertex)
+    spline.setBackHandle(2u, { -100.f, 25.f }); // backward handle of last vertex (towards middle vertex)
     spline.setBezierInterpolation(); // enable curvature
     spline.setInterpolationSteps(30u); // smooth
     spline.setThickness(40); // very thick spline
     spline.setClosed(true); // automatically close spline
     spline.update();
     sw::Spline splineInner{ spline };
-    splineInner.setThickness(spline.getThickness() / 3);
+    splineInner.setThickness(spline.getThickness() / 3.f);
     splineInner.setColor(sf::Color::Magenta);
     splineInner.update();
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(spline);
         window.draw(splineInner);
         window.display();
     }
-    return EXIT_SUCCESS;
 }
 ```
 The code above displays:  
@@ -590,18 +541,18 @@ Adding anti-alias to the window in the code above displays:
 int main()
 {
     sf::ContextSettings contextSettings;
-    contextSettings.antialiasingLevel = 16;
-    sf::RenderWindow window(sf::VideoMode(320, 300), "Spline (per vertex) simple example", sf::Style::Default, contextSettings);
+    contextSettings.antiAliasingLevel = 16u;
+    sf::RenderWindow window(sf::VideoMode({ 320u, 300u }), "Spline (per vertex) simple example", sf::Style::Default, sf::State::Windowed, contextSettings);
     sw::Spline spline{ { 100.f, 250.f }, { 100.f, 50.f }, { 250.f, 100.f }, { 200.f, 175.f } }; // 4 vertices via initializer list
-    spline.setFrontHandle(0, { -100.f, -50.f });
-    spline.setFrontHandle(1, { 50, 0.f });
-    spline.setFrontHandle(2, { 75.f, 50.f });
-    spline.setFrontHandle(3, { -25.f, 25.f });
-    spline.setColor(0, sf::Color::Red); // first vertex red
-    spline.setColor(1, sf::Color::Green); // first vertex green
-    spline.setColor(2, sf::Color::Blue); // first vertex blue
-    spline.setThickness(1, 0.5); // second vertex half thickness
-    spline.setThickness(2, 0.75); // third vertex three quarters thickness
+    spline.setFrontHandle(0u, { -100.f, -50.f });
+    spline.setFrontHandle(1u, { 50.f, 0.f });
+    spline.setFrontHandle(2u, { 75.f, 50.f });
+    spline.setFrontHandle(3u, { -25.f, 25.f });
+    spline.setColor(0u, sf::Color::Red); // first vertex red
+    spline.setColor(1u, sf::Color::Green); // first vertex green
+    spline.setColor(2u, sf::Color::Blue); // first vertex blue
+    spline.setThickness(1u, 0.5); // second vertex half thickness
+    spline.setThickness(2u, 0.75); // third vertex three quarters thickness
     spline.setThickness(3, 0.25); // fourth vertex quarter thickness
     spline.setBezierInterpolation();
     spline.setInterpolationSteps(30u);
@@ -609,23 +560,17 @@ int main()
     spline.setClosed(true);
     spline.update();
     sw::Spline splineInner{ spline };
-    splineInner.setThickness(spline.getThickness() / 3);
+    splineInner.setThickness(spline.getThickness() / 3.f);
     splineInner.setColor(sf::Color::Magenta); // multiply all vertex colours with magenta
     splineInner.update();
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         window.clear();
         window.draw(spline);
         window.draw(splineInner);
         window.display();
     }
-    return EXIT_SUCCESS;
 }
 ```
 The code above displays:  
@@ -645,11 +590,11 @@ Note: more Selba Ward examples are available in [the examples folder](https://gi
 
 
 [SFML]: http://www.sfml-dev.org
-[sf::Drawable]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1Drawable.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1RenderWindow.php
-[sf::RenderTarget]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1RenderTarget.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1Vector2.php
-[sf::Color]: http://www.sfml-dev.org/documentation/2.4.2/classsf_1_1Color.php
-[sf::PrimitiveType]: https://www.sfml-dev.org/documentation/2.4.2/group__graphics.php#ga5ee56ac1339984909610713096283b1b
+[sf::Drawable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderTarget]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Color]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::PrimitiveType]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 <sub>(Spline v1.7)</sub>
