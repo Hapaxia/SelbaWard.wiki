@@ -36,7 +36,7 @@ int main()
 	cs.setNumberOfTextureTilesPerRow(16u);
 	cs.setMode({ 40u, 22u });
 	cs.setSize(cs.getPerfectSize());
-	cs.setScale({ 1.f, 1.f });
+	cs.setScale({ 2.f, 2.f });
 	cs.setOrigin(cs.getSize() / 2.f);
 	cs.setPosition(sf::Vector2f(window.getSize() / 2u));
 
@@ -276,12 +276,12 @@ int main()
 	cs.clear();
 	cs << "Welcome to the new world!" << Cs::CursorCommand::Newline;
 
-	cs << Cs::Color(11u) << "Hello " << Cs::Color(12u) << "World" << Cs::Color(9u) << "!" << Cs::CursorCommand::Newline;
+	cs << Cs::Color(11) << "Hello " << Cs::Color(12) << "World" << Cs::Color(9) << "!" << Cs::CursorCommand::Newline;
 	cs << Cs::ColorType::Background;
-	cs << Cs::Color(14u) << "Yellow" << Cs::Color(0u) << " and " << Cs::Color(13u) << "Cyan" << Cs::Color(0u) << Cs::CursorCommand::Newline;
-	cs << Cs::Color(12u) << "blue on green" << Cs::CursorCommand::Newline << Cs::Color(15) << Cs::ColorType::Foreground << Cs::Color(10u) << "red on white" << Cs::CursorCommand::Newline;
-	cs << Cs::ColorPair(0u, 14u) << "Black on yellow" << Cs::CursorCommand::Newline;
-	cs << Cs::ColorPair(9u, 0u) << "blue " << Cs::Fg(8u) << "grey " << Cs::Fg(10u) << "red " << Cs::Bg(7u) << "light grey background" << Cs::CursorCommand::Newline;
+	cs << Cs::Color(14) << "Yellow" << Cs::Color(0) << " and " << Cs::Color(13) << "Cyan" << Cs::Color(0) << Cs::CursorCommand::Newline;
+	cs << Cs::Color(12) << "blue on green" << Cs::CursorCommand::Newline << Cs::Color(15) << Cs::ColorType::Foreground << Cs::Color(10) << "red on white" << Cs::CursorCommand::Newline;
+	cs << Cs::ColorPair(0, 14) << "Black on yellow" << Cs::CursorCommand::Newline;
+	cs << Cs::ColorPair(9, 0) << "blue " << Cs::Fg(8) << "grey " << Cs::Fg(10) << "red " << Cs::Bg(7) << "light grey background" << Cs::CursorCommand::Newline;
 	cs << Cs::ColorPair(sw::Palette::Default::Blue, sw::Palette::Default::Black) << "blue " << Cs::Fg(sw::Palette::Default::Gray) << "grey " << Cs::Fg(sw::Palette::Default::Red) << "red " << Cs::Bg(sw::Palette::Default::DarkWhite) << "light grey background" << Cs::CursorCommand::Newline;
 
 	// ColorCommand::Opposite
