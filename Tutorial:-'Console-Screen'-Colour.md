@@ -24,19 +24,19 @@ We're going to need a basic program to use as a starting point. The following pr
 
 int main()
 {
-	sf::Texture csTexture;
+	sf::Texture csTexture{};
 	if (!csTexture.loadFromFile("PATH/Windows Console ASCII.png"))
 		return EXIT_FAILURE;
 
-	sf::RenderWindow window(sf::VideoMode(800, 600), "Console Screen tutorial - Colour", sf::Style::Default);
+	sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Console Screen Basics Tutorial");
 
-	Cs cs;
+	Cs cs{};
 	cs.setTexture(csTexture);
-	cs.setTextureTileSize({ 8, 12 });
-	cs.setNumberOfTextureTilesPerRow(16);
-	cs.setMode({ 40, 22 });
+	cs.setTextureTileSize({ 8u, 12u });
+	cs.setNumberOfTextureTilesPerRow(16u);
+	cs.setMode({ 40u, 22u });
 	cs.setSize(cs.getPerfectSize());
-	cs.setScale({ 2.f, 2.f });
+	cs.setScale({ 1.f, 1.f });
 	cs.setOrigin(cs.getSize() / 2.f);
 	cs.setPosition(sf::Vector2f(window.getSize() / 2u));
 
@@ -46,19 +46,12 @@ int main()
 
 	while (window.isOpen())
 	{
-		sf::Event event;
-		while (window.pollEvent(event))
-		{
-			if (event.type == sf::Event::Closed)
-				window.close();
-		}
-
-		window.clear(sf::Color(128, 128, 128));
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
+		
+		window.clear(sf::Color(128u, 128u, 128u));
 		window.draw(cs);
 		window.display();
 	}
-
-	return EXIT_SUCCESS;
 }
 ```
 > This starting point is the final program from the [[Basics tutorial|Tutorial:-'Console-Screen'-Basics]] so you can continue from there (our new output will follow the previous output).
@@ -70,13 +63,13 @@ The foreground colour can be considered the colour of the text, assuming that ou
 > The colour is multiplied by the texture so text fonts are usually best being white although, technically, they can be any colour or even multi-coloured.
 
 To change the foreground colour, we simply stream a Console Screen Color into the Console Screen object. The Color can be constructed from a palette index (number of the colour in the stored palette):  
-`cs << Cs::Color(12);`
+`cs << Cs::Color(12u);`
 
 To see the change in colour, we can output some more text:  
 `cs << "Hello";`
 
 Since we can chain everything that is streamed, we can put the colour change and the text into one chain. In fact, we can even chain multiple colours and texts as well as a new-line cursor command so we change the above two outputs to:  
-`cs << Cs::Color(11) << "Hello " << Cs::Color(12) << "World" << Cs::Color(9) << "!" << Cs::CursorCommand::Newline;`
+`cs << Cs::Color(11u) << "Hello " << Cs::Color(12u) << "World" << Cs::Color(9u) << "!" << Cs::CursorCommand::Newline;`
 
 If you run the program now, you will see that below the white "Welcome to the new world!" from the starting point, there is now a sentence saying "Hello world!" in different colours: hello in magenta, world in green and the exclamation mark in blue.
 
@@ -91,19 +84,19 @@ To change the background colour, we can change the ColorType:
 > A streamed Cs::Color changes the colour of the current destination, which can be the foreground or the background. The destination defaults to foreground. The destination can be changed using Cs::ColorType.
 
 Now, any Color streamed will change the background instead of the foreground:  
-`cs << Cs::Color(14) << "Yellow" << Cs::Color(0) << " and " << Cs::Color(13) << "Cyan" << Cs::Color(0) << Cs::CursorCommand::Newline;`
+`cs << Cs::Color(14u) << "Yellow" << Cs::Color(0u) << " and " << Cs::Color(13u) << "Cyan" << Cs::Color(0u) << Cs::CursorCommand::Newline;`
 
 On running the program, you will notice that the words "yellow" and "cyan" both have the backgrounds of their cells in those colours whereas the rest of the text has a black background. Notice that we changed the background back to black at the end so that the next output won't still have a blue background.
 
 Of course, we can change both colours in the same stream by using ColorType:  
-`cs << Cs::Color(12) << "blue on green" << Cs::CursorCommand::Newline << Cs::Color(15) << Cs::ColorType::Foreground << Cs::Color(10) << "red on white" << Cs::CursorCommand::Newline;`
+`cs << Cs::Color(12u) << "blue on green" << Cs::CursorCommand::Newline << Cs::Color(15u) << Cs::ColorType::Foreground << Cs::Color(10u) << "red on white" << Cs::CursorCommand::Newline;`
 
-Following through the chain, you should be able to work out what that line of code does: the destination colour is still background from the previous section so Cs::Color(12) changes the background to green and the foreground colour is still blue from the previous line, it outputs "blue on green" in blue text on a green background and moves to a new line, since the destination is still background, Cs::Color(15) changes the background to white, Cs::ColorType::Foreground changes the destination to foreground and then Cs::Color(10) changes the foreground to red, it outputs "red on white" in red text on a white background and finally moves to a new line.
+Following through the chain, you should be able to work out what that line of code does: the destination colour is still background from the previous section so Cs::Color(12u) changes the background to green and the foreground colour is still blue from the previous line, it outputs "blue on green" in blue text on a green background and moves to a new line, since the destination is still background, Cs::Color(15u) changes the background to white, Cs::ColorType::Foreground changes the destination to foreground and then Cs::Color(10u) changes the foreground to red, it outputs "red on white" in red text on a white background and finally moves to a new line.
 
 ### Color Pair
 
 Instead of specifying foreground and background colours separately, we can specify them together using Cs::ColorPair:  
-`cs << Cs::ColorPair(0, 14) << "Black on yellow" << Cs::CursorCommand::Newline;`
+`cs << Cs::ColorPair(0u, 14u) << "Black on yellow" << Cs::CursorCommand::Newline;`
 
 A ColorPair takes two parameters: the foreground Color and the background Color.
 
@@ -113,7 +106,7 @@ A ColorPair takes two parameters: the foreground Color and the background Color.
 There are shortcuts that change the colour of a specified destination colour directly without the need to change the current destination using ColorType.
 
 To change the foreground directly, we pass a Color (or palette index) to Cs::Fg and to change the background directly, we pass a Color (or palette index) to Cs::Bg:  
-`cs << Cs::ColorPair(9, 0) << "blue " << Cs::Fg(8) << "dark grey " << Cs::Fg(10) << "red " << Cs::Bg(7) << "light grey background" << Cs::CursorCommand::Newline;`
+`cs << Cs::ColorPair(9u, 0u) << "blue " << Cs::Fg(8u) << "dark grey " << Cs::Fg(10u) << "red " << Cs::Bg(7u) << "light grey background" << Cs::CursorCommand::Newline;`
 
 As you can see, you can easily mix ColorPairs, Fgs and Bgs within the stream as required.
 
@@ -192,14 +185,14 @@ When updating the screen, the foreground colour of any cells with a Color matchi
 > Cells continue to contain the colour commands until changed. The resulting colour is only calculated during an update. This means that if its opposite colour is changed, the command may result in a differing colour.
 > By default, updates are perfomed automatically whenever a change is applied.
 
-We then changed the background to red, print "F" and add a new line cursor command:  
+We then change the background to red, print "F" and add a new line cursor command:  
 `cs << Cs::Bg(sw::Palette::Default::Red) << "F" << Cs::CursorCommand::Newline;`
 
 This shows that how the Invert command is dependant on the colour of its opposite.
 
 We can see this more fully if we output each of the palette colours as backgrounds while leaving the foreground to Invert. We output the palette ID in the foreground colour:
 ```c++
-for (unsigned int i{ 0u }; i < cs.getPaletteSize(); ++i)
+for (std::size_t i{ 0u }; i < cs.getPaletteSize(); ++i)
 	cs << Cs::Bg(i) << std::to_string(i);
 cs << Cs::CursorCommand::Newline;
 ```
@@ -209,7 +202,7 @@ Note that we've added a newline too.
 Looking at the palette output, you can see that number 7 seems invisible. This is because the background colour is mid-grey and inverting mid-grey, you get... mid-grey!
 
 One other possible value for ColorCommand is "Contrast".
-A Color set to Contrast will take its opposite colour (as above), choose black or white depending on which is furthest from that colour and then find the closest matching colour to that chosen black or white (if they aren't stored in the palette.
+A Color set to Contrast will take its opposite colour (as above), choose black or white depending on which is furthest from that colour and then find the closest matching colour to that chosen black or white (if they aren't stored in the palette).
 
 Again, we can see it in action by outputting the palette as background and using Contrast for the foreground.
 
@@ -218,7 +211,7 @@ First, we set the foreground colour to contrast:
 
 Then, we output the palette as before:
 ```c++
-for (unsigned int i{ 0u }; i < cs.getPaletteSize(); ++i)
+for (std::size_t i{ 0u }; i < cs.getPaletteSize(); ++i)
 	cs << Cs::Bg(i) << std::to_string(i);
 cs << Cs::CursorCommand::Newline;
 ```
@@ -263,17 +256,17 @@ That concludes the tutorial on colour.
 
 int main()
 {
-	sf::Texture csTexture;
+	sf::Texture csTexture{};
 	if (!csTexture.loadFromFile("PATH/Windows Console ASCII.png"))
 		return EXIT_FAILURE;
 
-	sf::RenderWindow window(sf::VideoMode(800, 600), "Console Screen tutorial - Colour");
+	sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Console Screen tutorial - Colour");
 
-	Cs cs;
+	Cs cs{};
 	cs.setTexture(csTexture);
-	cs.setTextureTileSize({ 8, 12 });
-	cs.setNumberOfTextureTilesPerRow(16);
-	cs.setMode({ 40, 22 });
+	cs.setTextureTileSize({ 8u, 12u });
+	cs.setNumberOfTextureTilesPerRow(16u);
+	cs.setMode({ 40u, 22u });
 	cs.setSize(cs.getPerfectSize());
 	cs.setScale({ 2.f, 2.f });
 	cs.setOrigin(cs.getSize() / 2.f);
@@ -283,12 +276,12 @@ int main()
 	cs.clear();
 	cs << "Welcome to the new world!" << Cs::CursorCommand::Newline;
 
-	cs << Cs::Color(11) << "Hello " << Cs::Color(12) << "World" << Cs::Color(9) << "!" << Cs::CursorCommand::Newline;
+	cs << Cs::Color(11u) << "Hello " << Cs::Color(12u) << "World" << Cs::Color(9u) << "!" << Cs::CursorCommand::Newline;
 	cs << Cs::ColorType::Background;
-	cs << Cs::Color(14) << "Yellow" << Cs::Color(0) << " and " << Cs::Color(13) << "Cyan" << Cs::Color(0) << Cs::CursorCommand::Newline;
-	cs << Cs::Color(12) << "blue on green" << Cs::CursorCommand::Newline << Cs::Color(15) << Cs::ColorType::Foreground << Cs::Color(10) << "red on white" << Cs::CursorCommand::Newline;
-	cs << Cs::ColorPair(0, 14) << "Black on yellow" << Cs::CursorCommand::Newline;
-	cs << Cs::ColorPair(9, 0) << "blue " << Cs::Fg(8) << "grey " << Cs::Fg(10) << "red " << Cs::Bg(7) << "light grey background" << Cs::CursorCommand::Newline;
+	cs << Cs::Color(14u) << "Yellow" << Cs::Color(0u) << " and " << Cs::Color(13u) << "Cyan" << Cs::Color(0u) << Cs::CursorCommand::Newline;
+	cs << Cs::Color(12u) << "blue on green" << Cs::CursorCommand::Newline << Cs::Color(15) << Cs::ColorType::Foreground << Cs::Color(10u) << "red on white" << Cs::CursorCommand::Newline;
+	cs << Cs::ColorPair(0u, 14u) << "Black on yellow" << Cs::CursorCommand::Newline;
+	cs << Cs::ColorPair(9u, 0u) << "blue " << Cs::Fg(8u) << "grey " << Cs::Fg(10u) << "red " << Cs::Bg(7u) << "light grey background" << Cs::CursorCommand::Newline;
 	cs << Cs::ColorPair(sw::Palette::Default::Blue, sw::Palette::Default::Black) << "blue " << Cs::Fg(sw::Palette::Default::Gray) << "grey " << Cs::Fg(sw::Palette::Default::Red) << "red " << Cs::Bg(sw::Palette::Default::DarkWhite) << "light grey background" << Cs::CursorCommand::Newline;
 
 	// ColorCommand::Opposite
@@ -300,13 +293,13 @@ int main()
 	// ColorCommand::Invert
 	cs << Cs::ColorPair(Cs::ColorCommand::Invert, sw::Palette::Default::Blue) << "E";
 	cs << Cs::Bg(sw::Palette::Default::Red) << "F" << Cs::CursorCommand::Newline;
-	for (unsigned int i{ 0u }; i < cs.getPaletteSize(); ++i)
+	for (std::size_t i{ 0u }; i < cs.getPaletteSize(); ++i)
 		cs << Cs::Bg(i) << std::to_string(i);
 	cs << Cs::CursorCommand::Newline;
 
 	// ColorCommand::Contrast
 	cs << Cs::Fg(Cs::ColorCommand::Contrast);
-	for (unsigned int i{ 0u }; i < cs.getPaletteSize(); ++i)
+	for (std::size_t i{ 0u }; i < cs.getPaletteSize(); ++i)
 		cs << Cs::Bg(i) << std::to_string(i);
 	cs << Cs::CursorCommand::Newline;
 	
@@ -317,19 +310,12 @@ int main()
 
 	while (window.isOpen())
 	{
-		sf::Event event;
-		while (window.pollEvent(event))
-		{
-			if (event.type == sf::Event::Closed)
-				window.close();
-		}
-
-		window.clear(sf::Color(128, 128, 128));
+		while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
+		
+		window.clear(sf::Color(128u, 128u, 128u));
 		window.draw(cs);
 		window.display();
 	}
-
-	return EXIT_SUCCESS;
 }
 ```
 
