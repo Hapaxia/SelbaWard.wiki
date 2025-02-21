@@ -5,6 +5,7 @@ A replacement for the standard [SFML] sprite, which includes the same functional
 
 ## Familiarity
 This class is designed to be able to replace a standard [SFML] sprite with no changes to the code. This means that you can change from sf::Sprite to sw::Sprite3d and continue as normal.
+> Sprite 3D has stuck with degrees-only for rotation (at least for now) as it is more common in 3D graphics to use degrees as well as it would involve having to provide some way to provide 3 sf::Angles at once for the rotation. e.g. sf::Vector3<sf::Angle> but this may be messy.
 
 The base usage based on sf::Sprite is not listed here. For more information on using sf::Sprite, please read [the official tutorial][sf::Sprite tutorial] and [the official documentation][sf::Sprite].
 
@@ -37,12 +38,14 @@ As with the standard SFML sprite, Sprite 3D can be drawn using the standard draw
 `window.draw(sprite);`  
 where **window** is an [sf::RenderWindow].
 
-Sprite 3D also falls victim to some of the same pitfalls as the standard sprite, such as the [White Square Problem](http://www.sfml-dev.org/tutorials/2.3/graphics-sprite.php#the-white-square-problem).
+Sprite 3D also falls victim to some of the same pitfalls as the standard sprite, such as the [White Square Problem](https://www.sfml-dev.org/tutorials/3.0/graphics/sprite/#the-white-square-problem).
 
 ## Manipulation
 Sprite 3D has all the [standard SFML transformations][sf::Transformable] (scale, move, setPosition, setColor etc.) and all the [standard SFML sprite][sf::Sprite] methods (setTexture(), setTextureRect(), getGlobalBounds() etc.).
 
-setTexture() can also take an addition parameter: `bool resetBackOffset`. This is similar to resetRect but only affects the back texture.
+setTexture() can also take an additional parameter: `bool resetBackOffset`. This is similar to resetRect but only affects the back texture.
+
+setTexture() can also be called without parameters. This clears/nullifies the texture and solid colours will be used instead.
 
 getGlobalBounds() return the actual axis-aligned bounding rectangle of the transformed sprite, rather than than the bounding rectangle of the transformed local bounding rectangle.
 
@@ -68,10 +71,10 @@ set the texture offset position for the back texture
 - `getBackTextureOffset()`  
 return an [sf::Vector2i] of the texture offset of the back texture
 
-- `setBackFlipEnabled(bool)`  
+- `setFlipBack(bool)`  
 sets whether or not to correct (flip) the back face. If the bool is omitted, it's assumed to be true
 
-- `getBackFlipEnabled()`  
+- `getFlipBack()`  
 returns a bool that is true if back face corrections are enabled (see above)
 
 **Rotation**
@@ -106,6 +109,9 @@ sets the origin's 3D position (includes a z position)
 - `setOrigin3d(sf::Vector3f)`  
 also sets the origin's 3D position (identical to `setOrigin(sf::Vector3f)`)
 
+- `getOrigin3d()`  
+returns an [sf::Vector3f] that represents the origin's 3D position.
+
 - `getMostExtremeAngle()`
 returns a float that represents the most extreme angle. That is, the pitch or yaw angle that is closest to 90°, which represents how 'turned away from the viewer' the sprite is.
 
@@ -124,10 +130,10 @@ sets the level of subdivision. This value is how many times each quad of the bas
 - `getSubdivision()`  
 return an unsigned int of the current subdivision level
 
-- `setDynamicSubdivisionEnabled(bool)`  
+- `setDynamicSubdivision(bool)`  
 enables dynamic subdivision if the bool is true or omitted. If the bool is false, dynamic subdivision is disabled
 
-- `getDynamicSubdivisionEnabled()`  
+- `getDynamicSubdivision()`  
 returns a bool that is true if dynamic subdivision is enabled
 
 - `setDynamicRange(unsigned int maximum, unsigned int minimum)`  
@@ -152,7 +158,7 @@ resets the mesh to its default two triangles. Mesh density is set to zero and (a
 **Other**
 
 - `getSprite()`  
-returns a [standard SFML sprite][sf::Sprite] formed similarly to itself (ignores all extra features - back textures, 3D rotation etc.)
+returns a [standard SFML sprite][sf::Sprite] formed similarly to itself (ignores all extra features - back textures, 3D rotation etc.). Note that a texture must have been assigned before getting an [sf::Sprite]. In debug mode, an assert will be hit but otherwise, it's undefined behaviour to do so.
 
 - `setDepth(float)`  
 sets the apparent depth of the 3D effect. Initial value is 10
@@ -166,23 +172,18 @@ returns a float of the current depth (see above)
 #include <SelbaWard/Sprite3d.hpp>
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(200, 200), "Selba Ward - Sprite 3D: simple example");
     sf::Texture frontTexture, backTexture;
     if (!frontTexture.loadFromFile("resources/Card Face - SFML.png") ||
         !backTexture.loadFromFile("resources/Card Back - SFML.png"))
         return EXIT_FAILURE;
+    sf::RenderWindow window(sf::VideoMode({ 200u, 200u }), "Selba Ward - Sprite 3D: simple example");
     sw::Sprite3d sprite(frontTexture, backTexture);
-    sprite.setOrigin(sf::Vector2f(sprite.getLocalBounds().width, sprite.getLocalBounds().height) / 2.f);
+    sprite.setOrigin(sprite.getLocalBounds().size / 2.f);
     sprite.setPosition(sf::Vector2f(window.getSize() / 2u));
     sf::Clock clock;
     while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+        while (const auto event{ window.pollEvent() }) if (event->is<sf::Event::Closed>()) window.close();
         sprite.setRotation({ clock.getElapsedTime().asSeconds() * 46.5f, clock.getElapsedTime().asSeconds() * 35.4f, clock.getElapsedTime().asSeconds() * 24.3f });
         window.clear();
         window.draw(sprite);
@@ -210,17 +211,17 @@ Note: the textures for this example are available, along with more examples, in 
 
 [SFML]: http://www.sfml-dev.org
 
-[sf::Sprite]: http://www.sfml-dev.org/documentation/2.3.1/classsf_1_1Sprite.php
-[sf::Texture]: http://www.sfml-dev.org/documentation/2.3.1/classsf_1_1Texture.php
-[sf::Rect]: http://www.sfml-dev.org/documentation/2.3.1/classsf_1_1Rect.php
-[sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3.1/classsf_1_1RenderWindow.php
-[sf::Transformable]: http://www.sfml-dev.org/documentation/2.3.1/classsf_1_1Transformable.php
+[sf::Sprite]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Texture]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Rect]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::RenderWindow]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Transformable]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
-[sf::Vector3f]: http://www.sfml-dev.org/documentation/2.3.1/classsf_1_1Vector3.php
-[sf::Vector2f]: http://www.sfml-dev.org/documentation/2.3.1/classsf_1_1Vector2.php
-[sf::Vector2i]: http://www.sfml-dev.org/documentation/2.3.1/classsf_1_1Vector2.php
+[sf::Vector3f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::Vector2i]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
 
 
-[sf::Sprite tutorial]: http://www.sfml-dev.org/tutorials/2.3/graphics-sprite.php
+[sf::Sprite tutorial]: https://www.sfml-dev.org/tutorials/3.0/graphics/sprite/
 
-<sub>(Sprite 3D v1.1)</sub>
+<sub>(Sprite 3D v1.3)</sub>
