@@ -361,6 +361,6 @@ int main()
 
 
 
-[sf::Vector2f]: https://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Vector2.php
-[sf::PrimitiveType]: https://www.sfml-dev.org/documentation/2.5.1/group__graphics.php#ga5ee56ac1339984909610713096283b1b
+[sf::Vector2f]: https://www.sfml-dev.org/documentation/3.0.0/annotated.html
+[sf::PrimitiveType]: https://www.sfml-dev.org/documentation/3.0.0/group__graphics.html#ga5ee56ac1339984909610713096283b1b
 
