@@ -39,8 +39,6 @@ int main()
 		window.clear(sf::Color(128u, 128u, 128u));
 		window.display();
 	}
-	
-	return EXIT_SUCCESS;
 }
 ```
 This is a simple, working SFML render window used for graphical displays and is the minimal required. If you use SFML, you should already be aware of this "skeleton" program. Note that we clear the window with a medium grey colour; this is because the Console Screen starts out black so it would not be visible on a window with a background that is black, which is the default colour when clearing a window.
