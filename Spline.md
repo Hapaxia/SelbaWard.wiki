@@ -13,6 +13,8 @@ The Spline's corners and caps can be customised.
 
 Splines can be connected to other Splines and/or combined.
 
+> Since a Spline has a lot of features, it can also be useful as a control polyline - without ever drawing it! For example, you may want to use it to create a Bezier-interpolated perimeter for use with [[Polygon|Polygon]].
+
 # Usage
 
 ## Declaration
