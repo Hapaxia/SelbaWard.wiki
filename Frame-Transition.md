@@ -199,7 +199,7 @@ Note that similar information is available in the Frame Transition header file w
 The first (least significant bit) bit is the Type. This specifies whether the transition is of type TexCrop (0) or Zoom (1).
 
 The next 4 bits are the Fades: 2 bits each - Frame A's fade first 2 bits, Frame B's fade second 2 bits. Each 2 bits represent a number from 0 to 3: 0 is "None", 1 is "Off", 2 is "Step", and 3 is "Linear".  
-e.g. 1001 would be: Frame A = None, Frame B = Step.
+e.g. 1001 would be: Frame A = Off, Frame B = Step.
 
 The next bits depend on the type. There are 8 bits per type and they are split into 6 bits and 2 bits for both types.
 
@@ -210,7 +210,7 @@ The second bit is End crop.
 Both bits together represent Both crops (Start and End).  
 The third bit represent Shuffle crop; this must not be used with the Start and/or End bits.
 
-The next 2 bits are the direction: a value from 0 to 3. 0 is "Right", 1 is "Left", 2 is "Up" and 3 is "Up".
+The next 2 bits are the direction: a value from 0 to 3. 0 is "Right", 1 is "Left", 2 is "Down" and 3 is "Up".
 
 **When type is Zoom**  
 The next 6 bits are the zoom (z direction): 3 bits for each frame - Frame A's zoom is first 3 bits and Frame B's zoom is second 3 bits.  
