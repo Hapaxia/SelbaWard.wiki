@@ -66,7 +66,7 @@ Its size can be specified at creation or left empty, creating a frame of a defau
 `sw::FrameTransition frameTransition;`  
 creates a Frame Transition that has its default size (see above).
 
-`sw::Starfield starfield(sf::Vector2f size);`  
+`sw::FrameTransition frameTransition(sf::Vector2f size);`  
 creates a Frame Transition of the specified size.
 
 ## Drawing
